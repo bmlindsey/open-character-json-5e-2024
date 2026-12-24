@@ -817,6 +817,7 @@
           {
             "name": "Bronze Bite",
             "type": "other",
+            "mode": "melee",
             "attackBonus": {
               "value": 5
             },
@@ -932,6 +933,7 @@
         "attacks": [
           {
             "name": "Crushing Wave",
+            "mode": "melee",
             "attackBonus": {
               "value": 7
             },
@@ -1899,6 +1901,7 @@
           }
         ],
         "type": "melee-weapon",
+        "mode": "melee",
         "ready": true,
         "properties": [
           {

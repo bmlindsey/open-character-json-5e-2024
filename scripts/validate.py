@@ -301,6 +301,12 @@ def consistency(doc):
             if ability in ABILITIES and f"{path}/value" not in adjustments:
                 check(entry["modifier"]["value"] == (entry["score"]["value"] - 10) // 2, path, "does not fit the score")
 
+    # Attacks: a range alone does not say how the attack is made
+    for root, numbers in [("/statistics", stats)] + creatures:
+        for index, attack in enumerate(numbers.get("attacks", [])):
+            unclear = attack.get("type") in ("melee-weapon", "ranged-weapon") and "range" in attack and "mode" not in attack
+            expect(not unclear, f"{root}/attacks/{index}", "has a range and no mode, so it may be a melee or a ranged attack")
+
     # Proficiency: only compared where nothing explains a difference
     bonus, proficiencies = stats["proficiencyBonus"]["value"], doc["proficiencies"]
     added = {"none": 0, "half": bonus // 2, "proficient": bonus, "expertise": 2 * bonus}

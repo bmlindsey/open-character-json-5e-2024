@@ -13,6 +13,12 @@ Changes to the draft since it was first published on 24 December 2026. A record 
 | `abilities.increases`, with `amount` | `abilities.changes`, with `operation` and `value` |
 | `save: { "ability": "wisdom", "dc": 13 }` | `save: { "abilities": ["wisdom"], "dc": { "value": 13 } }` |
 | `save` in `statistics.saveDcs` | `saves`, a list |
+| `type: "ranged-weapon"` for a thrown Melee weapon, such as a javelin or handaxe | `type: "melee-weapon"` with `mode: "ranged"`. A dart stays `ranged-weapon` |
+| One attack entry with both a `reach` and a `range` | Two entries, with `mode: "melee"` and `mode: "ranged"` |
+| `costs` on a spell left out the normal spell slot | `costs` lists every way to pay. Add `{ "pay": "spell-slot", "minimumSlotLevel": … }` where slots also work |
+| Origin kind `other` for something a spell brought | Origin kind `spell` |
 | `retained` inside a form's `statistics` | `retained` on the form itself |
 
-New and optional: `statistics.jumpDistances`, `statistics.featureValues`, `name` and `when` in `saveDcs`, `also` in a cost, and `divide` in a derivation. A cost must now name its pool or item. Numbers that cannot be negative, such as a Hit Point maximum, are checked.
+New and optional: `mode` on an attack, `statistics.jumpDistances`, `statistics.featureValues`, `name` and `when` in `saveDcs`, `also` in a cost, and `divide` in a derivation. A cost must now name its pool or item. Numbers that cannot be negative, such as a Hit Point maximum, are checked.
+
+The naming advice in section 3 is more detailed. It is still advice, so no id has become invalid, but ids that differ from it are worth correcting.
