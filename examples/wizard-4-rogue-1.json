@@ -1,0 +1,2287 @@
+{
+  "$schema": "../schemas/character.schema.json",
+  "format": "open-character-json",
+  "schemaVersion": "0.1.0",
+  "ruleset": "5e-2024",
+  "id": "b0a6f1d2-7a43-4f0c-8f0e-52f1c3a9d802",
+  "meta": {
+    "createdAt": "2026-12-24T18:00:00Z",
+    "modifiedAt": "2026-12-24T19:00:00Z",
+    "revision": 7,
+    "generator": {
+      "name": "Hand-written example"
+    }
+  },
+  "sources": {
+    "srd-5.2": {
+      "name": "System Reference Document 5.2.1",
+      "version": "5.2.1",
+      "url": "https://www.dndbeyond.com/srd",
+      "license": "CC-BY-4.0",
+      "ruleset": "5e-2024"
+    },
+    "lanternworks": {
+      "name": "Lanternworks",
+      "version": "1.0.0",
+      "license": "MIT",
+      "homebrew": true,
+      "ruleset": "5e-2024"
+    }
+  },
+  "identity": {
+    "name": "Ilsaren Vey",
+    "pronouns": "she/her",
+    "alignment": "neutral-good",
+    "appearance": {
+      "age": "140",
+      "hair": "Silver",
+      "description": "Ink-stained gloves and a coat with too many pockets."
+    },
+    "personality": "Asks one question too many.",
+    "backstory": "Left an archive after finding a page that should not have existed."
+  },
+  "species": {
+    "ref": {
+      "id": "srd-5.2:species/elf",
+      "name": "Elf"
+    },
+    "creatureType": {
+      "id": "srd-5.2:creature-type/humanoid",
+      "name": "Humanoid"
+    },
+    "size": "medium"
+  },
+  "background": {
+    "ref": {
+      "id": "srd-5.2:background/sage",
+      "name": "Sage"
+    }
+  },
+  "progression": {
+    "method": "xp",
+    "experiencePoints": 6900,
+    "classes": [
+      {
+        "class": {
+          "id": "srd-5.2:class/wizard",
+          "name": "Wizard"
+        },
+        "level": 4,
+        "subclass": {
+          "id": "srd-5.2:subclass/wizard/evoker",
+          "name": "Evoker"
+        }
+      },
+      {
+        "class": {
+          "id": "srd-5.2:class/rogue",
+          "name": "Rogue"
+        },
+        "level": 1
+      }
+    ],
+    "history": [
+      {
+        "class": {
+          "id": "srd-5.2:class/wizard",
+          "name": "Wizard"
+        },
+        "hitPoints": {
+          "method": "maximum",
+          "value": 6
+        }
+      },
+      {
+        "class": {
+          "id": "srd-5.2:class/rogue",
+          "name": "Rogue"
+        },
+        "hitPoints": {
+          "method": "fixed",
+          "value": 5
+        }
+      },
+      {
+        "class": {
+          "id": "srd-5.2:class/wizard",
+          "name": "Wizard"
+        },
+        "hitPoints": {
+          "method": "fixed",
+          "value": 4
+        }
+      },
+      {
+        "class": {
+          "id": "srd-5.2:class/wizard",
+          "name": "Wizard"
+        },
+        "hitPoints": {
+          "method": "rolled",
+          "value": 3
+        }
+      },
+      {
+        "class": {
+          "id": "srd-5.2:class/wizard",
+          "name": "Wizard"
+        },
+        "hitPoints": {
+          "method": "fixed",
+          "value": 4
+        }
+      }
+    ]
+  },
+  "abilities": {
+    "generation": "standard-array",
+    "base": {
+      "strength": 8,
+      "dexterity": 14,
+      "constitution": 13,
+      "intelligence": 15,
+      "wisdom": 12,
+      "charisma": 10
+    },
+    "increases": [
+      {
+        "ability": "intelligence",
+        "amount": 2,
+        "maximum": 20,
+        "origin": {
+          "kind": "background",
+          "id": "srd-5.2:background/sage"
+        }
+      },
+      {
+        "ability": "constitution",
+        "amount": 1,
+        "maximum": 20,
+        "origin": {
+          "kind": "background",
+          "id": "srd-5.2:background/sage"
+        }
+      },
+      {
+        "ability": "intelligence",
+        "amount": 1,
+        "maximum": 20,
+        "origin": {
+          "kind": "feat",
+          "id": "srd-5.2:feat/ability-score-improvement",
+          "characterLevel": 5,
+          "entry": "asi-1"
+        }
+      },
+      {
+        "ability": "wisdom",
+        "amount": 1,
+        "maximum": 20,
+        "origin": {
+          "kind": "feat",
+          "id": "srd-5.2:feat/ability-score-improvement",
+          "characterLevel": 5,
+          "entry": "asi-1"
+        }
+      }
+    ]
+  },
+  "proficiencies": {
+    "savingThrows": [
+      {
+        "ability": "intelligence",
+        "origin": {
+          "kind": "class",
+          "id": "srd-5.2:class/wizard",
+          "characterLevel": 1
+        }
+      },
+      {
+        "ability": "wisdom",
+        "origin": {
+          "kind": "class",
+          "id": "srd-5.2:class/wizard",
+          "characterLevel": 1
+        }
+      }
+    ],
+    "skills": [
+      {
+        "ref": {
+          "id": "srd-5.2:skill/arcana",
+          "name": "Arcana"
+        },
+        "rank": "proficient",
+        "origin": {
+          "kind": "background",
+          "id": "srd-5.2:background/sage"
+        }
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:skill/history",
+          "name": "History"
+        },
+        "rank": "proficient",
+        "origin": {
+          "kind": "background",
+          "id": "srd-5.2:background/sage"
+        }
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:skill/investigation",
+          "name": "Investigation"
+        },
+        "rank": "proficient",
+        "origin": {
+          "kind": "class",
+          "id": "srd-5.2:class/wizard",
+          "characterLevel": 1
+        }
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:skill/insight",
+          "name": "Insight"
+        },
+        "rank": "proficient",
+        "origin": {
+          "kind": "class",
+          "id": "srd-5.2:class/wizard",
+          "characterLevel": 1
+        }
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:skill/perception",
+          "name": "Perception"
+        },
+        "rank": "proficient",
+        "origin": {
+          "kind": "species",
+          "id": "srd-5.2:trait/elf/keen-senses"
+        }
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:skill/stealth",
+          "name": "Stealth"
+        },
+        "rank": "proficient",
+        "origin": {
+          "kind": "class",
+          "id": "srd-5.2:class/rogue",
+          "characterLevel": 2
+        }
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:skill/stealth",
+          "name": "Stealth"
+        },
+        "rank": "expertise",
+        "origin": {
+          "kind": "feature",
+          "id": "srd-5.2:feature/rogue/expertise",
+          "characterLevel": 2
+        }
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:skill/investigation",
+          "name": "Investigation"
+        },
+        "rank": "expertise",
+        "origin": {
+          "kind": "feature",
+          "id": "srd-5.2:feature/rogue/expertise",
+          "characterLevel": 2
+        }
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:skill/arcana",
+          "name": "Arcana"
+        },
+        "rank": "expertise",
+        "origin": {
+          "kind": "feature",
+          "id": "srd-5.2:feature/wizard/scholar",
+          "characterLevel": 3
+        }
+      }
+    ],
+    "tools": [
+      {
+        "ref": {
+          "id": "srd-5.2:tool/calligraphers-supplies",
+          "name": "Calligrapher's Supplies"
+        },
+        "rank": "proficient",
+        "origin": {
+          "kind": "background",
+          "id": "srd-5.2:background/sage"
+        }
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:tool/thieves-tools",
+          "name": "Thieves' Tools"
+        },
+        "rank": "proficient",
+        "origin": {
+          "kind": "class",
+          "id": "srd-5.2:class/rogue",
+          "characterLevel": 2
+        }
+      }
+    ],
+    "weapons": [
+      {
+        "ref": {
+          "id": "srd-5.2:weapon-group/simple",
+          "name": "Simple"
+        },
+        "origin": {
+          "kind": "class",
+          "id": "srd-5.2:class/wizard",
+          "characterLevel": 1
+        }
+      }
+    ],
+    "armor": [
+      {
+        "ref": {
+          "id": "srd-5.2:armor-group/light",
+          "name": "Light"
+        },
+        "origin": {
+          "kind": "class",
+          "id": "srd-5.2:class/rogue",
+          "characterLevel": 2
+        }
+      }
+    ],
+    "languages": [
+      {
+        "ref": {
+          "id": "srd-5.2:language/common",
+          "name": "Common"
+        },
+        "origin": {
+          "kind": "creation"
+        }
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:language/elvish",
+          "name": "Elvish"
+        },
+        "origin": {
+          "kind": "creation"
+        }
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:language/draconic",
+          "name": "Draconic"
+        },
+        "origin": {
+          "kind": "creation"
+        }
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:language/thieves-cant",
+          "name": "Thieves' Cant"
+        },
+        "origin": {
+          "kind": "feature",
+          "id": "srd-5.2:feature/rogue/thieves-cant",
+          "characterLevel": 2
+        }
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:language/sylvan",
+          "name": "Sylvan"
+        },
+        "origin": {
+          "kind": "feature",
+          "id": "srd-5.2:feature/rogue/thieves-cant",
+          "characterLevel": 2
+        }
+      }
+    ]
+  },
+  "feats": [
+    {
+      "key": "magic-initiate",
+      "ref": {
+        "id": "srd-5.2:feat/magic-initiate",
+        "name": "Magic Initiate"
+      },
+      "origin": {
+        "kind": "background",
+        "id": "srd-5.2:background/sage"
+      }
+    },
+    {
+      "key": "asi-1",
+      "ref": {
+        "id": "srd-5.2:feat/ability-score-improvement",
+        "name": "Ability Score Improvement"
+      },
+      "origin": {
+        "kind": "feature",
+        "id": "srd-5.2:feature/wizard/ability-score-improvement",
+        "characterLevel": 5
+      }
+    }
+  ],
+  "features": [
+    {
+      "ref": {
+        "id": "srd-5.2:feature/wizard/spellcasting",
+        "name": "Spellcasting"
+      },
+      "origin": {
+        "kind": "class",
+        "id": "srd-5.2:class/wizard",
+        "characterLevel": 1
+      }
+    },
+    {
+      "ref": {
+        "id": "srd-5.2:feature/wizard/ritual-adept",
+        "name": "Ritual Adept"
+      },
+      "origin": {
+        "kind": "class",
+        "id": "srd-5.2:class/wizard",
+        "characterLevel": 1
+      }
+    },
+    {
+      "ref": {
+        "id": "srd-5.2:feature/wizard/arcane-recovery",
+        "name": "Arcane Recovery"
+      },
+      "origin": {
+        "kind": "class",
+        "id": "srd-5.2:class/wizard",
+        "characterLevel": 1
+      },
+      "costs": [
+        {
+          "pay": "resource",
+          "resource": "arcane-recovery"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "id": "srd-5.2:feature/rogue/expertise",
+        "name": "Expertise"
+      },
+      "origin": {
+        "kind": "class",
+        "id": "srd-5.2:class/rogue",
+        "characterLevel": 2
+      }
+    },
+    {
+      "ref": {
+        "id": "srd-5.2:feature/rogue/sneak-attack",
+        "name": "Sneak Attack"
+      },
+      "origin": {
+        "kind": "class",
+        "id": "srd-5.2:class/rogue",
+        "characterLevel": 2
+      }
+    },
+    {
+      "ref": {
+        "id": "srd-5.2:feature/rogue/thieves-cant",
+        "name": "Thieves' Cant"
+      },
+      "origin": {
+        "kind": "class",
+        "id": "srd-5.2:class/rogue",
+        "characterLevel": 2
+      }
+    },
+    {
+      "ref": {
+        "id": "srd-5.2:feature/rogue/weapon-mastery",
+        "name": "Weapon Mastery"
+      },
+      "origin": {
+        "kind": "class",
+        "id": "srd-5.2:class/rogue",
+        "characterLevel": 2
+      }
+    },
+    {
+      "ref": {
+        "id": "srd-5.2:feature/wizard/scholar",
+        "name": "Scholar"
+      },
+      "origin": {
+        "kind": "class",
+        "id": "srd-5.2:class/wizard",
+        "characterLevel": 3
+      }
+    },
+    {
+      "ref": {
+        "id": "srd-5.2:feature/wizard/evoker/evocation-savant",
+        "name": "Evocation Savant"
+      },
+      "origin": {
+        "kind": "subclass",
+        "id": "srd-5.2:subclass/wizard/evoker",
+        "characterLevel": 4
+      }
+    },
+    {
+      "ref": {
+        "id": "srd-5.2:feature/wizard/evoker/potent-cantrip",
+        "name": "Potent Cantrip"
+      },
+      "origin": {
+        "kind": "subclass",
+        "id": "srd-5.2:subclass/wizard/evoker",
+        "characterLevel": 4
+      }
+    },
+    {
+      "ref": {
+        "id": "srd-5.2:trait/elf/darkvision",
+        "name": "Darkvision"
+      },
+      "origin": {
+        "kind": "species",
+        "id": "srd-5.2:species/elf"
+      }
+    },
+    {
+      "ref": {
+        "id": "srd-5.2:trait/elf/elven-lineage",
+        "name": "Elven Lineage"
+      },
+      "origin": {
+        "kind": "species",
+        "id": "srd-5.2:species/elf"
+      }
+    },
+    {
+      "ref": {
+        "id": "srd-5.2:trait/elf/fey-ancestry",
+        "name": "Fey Ancestry"
+      },
+      "origin": {
+        "kind": "species",
+        "id": "srd-5.2:species/elf"
+      }
+    },
+    {
+      "ref": {
+        "id": "srd-5.2:trait/elf/keen-senses",
+        "name": "Keen Senses"
+      },
+      "origin": {
+        "kind": "species",
+        "id": "srd-5.2:species/elf"
+      }
+    },
+    {
+      "ref": {
+        "id": "srd-5.2:trait/elf/trance",
+        "name": "Trance"
+      },
+      "origin": {
+        "kind": "species",
+        "id": "srd-5.2:species/elf"
+      }
+    }
+  ],
+  "options": [
+    {
+      "key": "lineage",
+      "feature": {
+        "id": "srd-5.2:trait/elf/elven-lineage",
+        "name": "Elven Lineage"
+      },
+      "selected": [
+        {
+          "id": "srd-5.2:option/elven-lineage/high-elf",
+          "name": "High Elf"
+        }
+      ],
+      "origin": {
+        "kind": "species",
+        "id": "srd-5.2:species/elf"
+      }
+    }
+  ],
+  "weaponMasteries": [
+    {
+      "weapon": {
+        "id": "srd-5.2:weapon/dagger",
+        "name": "Dagger"
+      },
+      "origin": {
+        "kind": "feature",
+        "id": "srd-5.2:feature/rogue/weapon-mastery",
+        "characterLevel": 2
+      }
+    },
+    {
+      "weapon": {
+        "id": "srd-5.2:weapon/light-crossbow",
+        "name": "Light Crossbow"
+      },
+      "origin": {
+        "kind": "feature",
+        "id": "srd-5.2:feature/rogue/weapon-mastery",
+        "characterLevel": 2
+      }
+    }
+  ],
+  "spellcasting": {
+    "sources": [
+      {
+        "key": "wizard",
+        "kind": "spellcasting",
+        "ability": "intelligence",
+        "list": {
+          "id": "srd-5.2:class/wizard",
+          "name": "Wizard"
+        },
+        "origin": {
+          "kind": "class",
+          "id": "srd-5.2:class/wizard",
+          "characterLevel": 1
+        }
+      },
+      {
+        "key": "initiate",
+        "kind": "granted",
+        "ability": "intelligence",
+        "list": {
+          "id": "srd-5.2:class/wizard",
+          "name": "Wizard"
+        },
+        "origin": {
+          "kind": "feat",
+          "id": "srd-5.2:feat/magic-initiate",
+          "characterLevel": 1,
+          "entry": "magic-initiate"
+        }
+      },
+      {
+        "key": "high-elf",
+        "kind": "granted",
+        "ability": "intelligence",
+        "origin": {
+          "kind": "species",
+          "id": "srd-5.2:option/elven-lineage/high-elf",
+          "characterLevel": 1,
+          "entry": "lineage"
+        }
+      }
+    ],
+    "spells": [
+      {
+        "ref": {
+          "id": "srd-5.2:spell/fire-bolt",
+          "name": "Fire Bolt"
+        },
+        "source": "wizard",
+        "level": 0
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/light",
+          "name": "Light"
+        },
+        "source": "wizard",
+        "level": 0
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/mage-hand",
+          "name": "Mage Hand"
+        },
+        "source": "wizard",
+        "level": 0
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/minor-illusion",
+          "name": "Minor Illusion"
+        },
+        "source": "wizard",
+        "level": 0
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/detect-magic",
+          "name": "Detect Magic"
+        },
+        "source": "wizard",
+        "level": 1,
+        "prepared": "none",
+        "inSpellbook": true
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/find-familiar",
+          "name": "Find Familiar"
+        },
+        "source": "wizard",
+        "level": 1,
+        "prepared": "chosen",
+        "inSpellbook": true
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/mage-armor",
+          "name": "Mage Armor"
+        },
+        "source": "wizard",
+        "level": 1,
+        "prepared": "chosen",
+        "inSpellbook": true
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/magic-missile",
+          "name": "Magic Missile"
+        },
+        "source": "wizard",
+        "level": 1,
+        "prepared": "chosen",
+        "inSpellbook": true
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/shield",
+          "name": "Shield"
+        },
+        "source": "wizard",
+        "level": 1,
+        "prepared": "chosen",
+        "inSpellbook": true
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/sleep",
+          "name": "Sleep"
+        },
+        "source": "wizard",
+        "level": 1,
+        "prepared": "none",
+        "inSpellbook": true
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/comprehend-languages",
+          "name": "Comprehend Languages"
+        },
+        "source": "wizard",
+        "level": 1,
+        "prepared": "none",
+        "inSpellbook": true
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/identify",
+          "name": "Identify"
+        },
+        "source": "wizard",
+        "level": 1,
+        "prepared": "none",
+        "inSpellbook": true
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/web",
+          "name": "Web"
+        },
+        "source": "wizard",
+        "level": 2,
+        "prepared": "chosen",
+        "inSpellbook": true
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/mirror-image",
+          "name": "Mirror Image"
+        },
+        "source": "wizard",
+        "level": 2,
+        "prepared": "none",
+        "inSpellbook": true
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/invisibility",
+          "name": "Invisibility"
+        },
+        "source": "wizard",
+        "level": 2,
+        "prepared": "chosen",
+        "inSpellbook": true
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/hold-person",
+          "name": "Hold Person"
+        },
+        "source": "wizard",
+        "level": 2,
+        "prepared": "none",
+        "inSpellbook": true
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/burning-hands",
+          "name": "Burning Hands"
+        },
+        "source": "wizard",
+        "level": 1,
+        "prepared": "none",
+        "inSpellbook": true
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/shatter",
+          "name": "Shatter"
+        },
+        "source": "wizard",
+        "level": 2,
+        "prepared": "chosen",
+        "inSpellbook": true
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/message",
+          "name": "Message"
+        },
+        "source": "initiate",
+        "level": 0
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/mending",
+          "name": "Mending"
+        },
+        "source": "initiate",
+        "level": 0
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/feather-fall",
+          "name": "Feather Fall"
+        },
+        "source": "initiate",
+        "level": 1,
+        "prepared": "always",
+        "costs": [
+          {
+            "pay": "resource",
+            "resource": "free-feather-fall"
+          }
+        ]
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/prestidigitation",
+          "name": "Prestidigitation"
+        },
+        "source": "high-elf",
+        "level": 0
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/detect-magic",
+          "name": "Detect Magic"
+        },
+        "source": "high-elf",
+        "level": 1,
+        "prepared": "always",
+        "costs": [
+          {
+            "pay": "resource",
+            "resource": "free-detect-magic"
+          }
+        ]
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/misty-step",
+          "name": "Misty Step"
+        },
+        "source": "high-elf",
+        "level": 2,
+        "prepared": "always",
+        "costs": [
+          {
+            "pay": "resource",
+            "resource": "free-misty-step"
+          }
+        ]
+      }
+    ]
+  },
+  "resources": [
+    {
+      "key": "arcane-recovery",
+      "ref": {
+        "id": "srd-5.2:feature/wizard/arcane-recovery",
+        "name": "Arcane Recovery"
+      },
+      "origin": {
+        "kind": "class",
+        "id": "srd-5.2:class/wizard",
+        "characterLevel": 1
+      },
+      "maximum": {
+        "value": 1
+      },
+      "unit": "use",
+      "recovery": [
+        {
+          "on": "long-rest",
+          "amount": "all"
+        }
+      ]
+    },
+    {
+      "key": "free-feather-fall",
+      "ref": {
+        "id": "srd-5.2:spell/feather-fall",
+        "name": "Feather Fall"
+      },
+      "origin": {
+        "kind": "feat",
+        "id": "srd-5.2:feat/magic-initiate",
+        "characterLevel": 1,
+        "entry": "magic-initiate"
+      },
+      "maximum": {
+        "value": 1
+      },
+      "unit": "use",
+      "recovery": [
+        {
+          "on": "long-rest",
+          "amount": "all"
+        }
+      ]
+    },
+    {
+      "key": "free-detect-magic",
+      "ref": {
+        "id": "srd-5.2:spell/detect-magic",
+        "name": "Detect Magic"
+      },
+      "origin": {
+        "kind": "species",
+        "id": "srd-5.2:option/elven-lineage/high-elf",
+        "characterLevel": 3,
+        "entry": "lineage"
+      },
+      "maximum": {
+        "value": 1
+      },
+      "unit": "use",
+      "recovery": [
+        {
+          "on": "long-rest",
+          "amount": "all"
+        }
+      ]
+    },
+    {
+      "key": "free-misty-step",
+      "ref": {
+        "id": "srd-5.2:spell/misty-step",
+        "name": "Misty Step"
+      },
+      "origin": {
+        "kind": "species",
+        "id": "srd-5.2:option/elven-lineage/high-elf",
+        "characterLevel": 5,
+        "entry": "lineage"
+      },
+      "maximum": {
+        "value": 1
+      },
+      "unit": "use",
+      "recovery": [
+        {
+          "on": "long-rest",
+          "amount": "all"
+        }
+      ]
+    },
+    {
+      "key": "lantern-charges",
+      "ref": {
+        "id": "lanternworks:magic-item/lantern-of-quiet-hours",
+        "name": "Lantern of Quiet Hours"
+      },
+      "origin": {
+        "kind": "feature",
+        "id": "lanternworks:magic-item/lantern-of-quiet-hours",
+        "entry": "lantern"
+      },
+      "maximum": {
+        "value": 3
+      },
+      "unit": "charge",
+      "recovery": [
+        {
+          "on": "dawn",
+          "amount": "all"
+        }
+      ]
+    }
+  ],
+  "equipment": {
+    "items": [
+      {
+        "key": "armor",
+        "ref": {
+          "id": "srd-5.2:armor/leather-armor",
+          "name": "Leather Armor"
+        },
+        "quantity": 1,
+        "carry": "worn",
+        "attuned": false
+      },
+      {
+        "key": "cloak",
+        "ref": {
+          "id": "srd-5.2:magic-item/cloak-of-protection",
+          "name": "Cloak of Protection"
+        },
+        "quantity": 1,
+        "carry": "worn",
+        "attuned": true
+      },
+      {
+        "key": "dagger",
+        "ref": {
+          "id": "srd-5.2:weapon/dagger",
+          "name": "Dagger"
+        },
+        "quantity": 2,
+        "carry": "worn",
+        "attuned": false
+      },
+      {
+        "key": "crossbow",
+        "ref": {
+          "id": "srd-5.2:weapon/light-crossbow",
+          "name": "Light Crossbow"
+        },
+        "quantity": 1,
+        "carry": "carried",
+        "attuned": false
+      },
+      {
+        "key": "pack",
+        "ref": {
+          "id": "srd-5.2:gear/backpack",
+          "name": "Backpack"
+        },
+        "quantity": 1,
+        "carry": "worn",
+        "attuned": false
+      },
+      {
+        "key": "bolts",
+        "ref": {
+          "id": "srd-5.2:gear/bolts",
+          "name": "Bolts"
+        },
+        "quantity": 20,
+        "carry": "carried",
+        "attuned": false,
+        "containedIn": "pack"
+      },
+      {
+        "key": "spellbook",
+        "ref": {
+          "id": "srd-5.2:gear/spellbook",
+          "name": "Spellbook"
+        },
+        "quantity": 1,
+        "carry": "carried",
+        "attuned": false,
+        "containedIn": "pack"
+      },
+      {
+        "key": "lantern",
+        "ref": {
+          "id": "lanternworks:magic-item/lantern-of-quiet-hours",
+          "name": "Lantern of Quiet Hours"
+        },
+        "quantity": 1,
+        "carry": "carried",
+        "attuned": false,
+        "origin": {
+          "kind": "other",
+          "note": "Found in the sealed reading room"
+        }
+      },
+      {
+        "key": "page",
+        "quantity": 1,
+        "carry": "carried",
+        "attuned": false,
+        "name": "The page that should not exist",
+        "containedIn": "spellbook"
+      }
+    ],
+    "currency": {
+      "gp": 84,
+      "sp": 6
+    }
+  },
+  "statistics": {
+    "characterLevel": 5,
+    "proficiencyBonus": {
+      "value": 3
+    },
+    "abilities": {
+      "strength": {
+        "score": {
+          "value": 8,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Base score",
+                "operation": "start",
+                "value": 8,
+                "input": "/abilities/base/strength"
+              }
+            ]
+          }
+        },
+        "modifier": -1
+      },
+      "dexterity": {
+        "score": {
+          "value": 14,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Base score",
+                "operation": "start",
+                "value": 14,
+                "input": "/abilities/base/dexterity"
+              }
+            ]
+          }
+        },
+        "modifier": 2
+      },
+      "constitution": {
+        "score": {
+          "value": 14,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Base score",
+                "operation": "start",
+                "value": 13,
+                "input": "/abilities/base/constitution"
+              },
+              {
+                "label": "Background increase",
+                "operation": "add",
+                "value": 1,
+                "input": "/abilities/increases/1/amount"
+              }
+            ]
+          }
+        },
+        "modifier": 2
+      },
+      "intelligence": {
+        "score": {
+          "value": 18,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Base score",
+                "operation": "start",
+                "value": 15,
+                "input": "/abilities/base/intelligence"
+              },
+              {
+                "label": "Background increase",
+                "operation": "add",
+                "value": 2,
+                "input": "/abilities/increases/0/amount"
+              },
+              {
+                "label": "Ability Score Improvement",
+                "operation": "add",
+                "value": 1,
+                "input": "/abilities/increases/2/amount"
+              }
+            ]
+          }
+        },
+        "modifier": 4
+      },
+      "wisdom": {
+        "score": {
+          "value": 13,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Base score",
+                "operation": "start",
+                "value": 12,
+                "input": "/abilities/base/wisdom"
+              },
+              {
+                "label": "Ability Score Improvement",
+                "operation": "add",
+                "value": 1,
+                "input": "/abilities/increases/3/amount"
+              }
+            ]
+          }
+        },
+        "modifier": 1
+      },
+      "charisma": {
+        "score": {
+          "value": 10,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Base score",
+                "operation": "start",
+                "value": 10,
+                "input": "/abilities/base/charisma"
+              }
+            ]
+          }
+        },
+        "modifier": 0
+      }
+    },
+    "savingThrows": {
+      "strength": {
+        "value": 0,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Strength modifier",
+              "operation": "start",
+              "value": -1,
+              "input": "/statistics/abilities/strength/modifier"
+            },
+            {
+              "label": "Cloak of Protection",
+              "operation": "add",
+              "value": 1,
+              "source": {
+                "id": "srd-5.2:magic-item/cloak-of-protection",
+                "name": "Cloak of Protection"
+              }
+            }
+          ],
+          "explanation": "Not proficient in Strength saving throws."
+        }
+      },
+      "dexterity": {
+        "value": 3,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Dexterity modifier",
+              "operation": "start",
+              "value": 2,
+              "input": "/statistics/abilities/dexterity/modifier"
+            },
+            {
+              "label": "Cloak of Protection",
+              "operation": "add",
+              "value": 1,
+              "source": {
+                "id": "srd-5.2:magic-item/cloak-of-protection",
+                "name": "Cloak of Protection"
+              }
+            }
+          ],
+          "explanation": "Not proficient in Dexterity saving throws."
+        }
+      },
+      "constitution": {
+        "value": 3,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Constitution modifier",
+              "operation": "start",
+              "value": 2,
+              "input": "/statistics/abilities/constitution/modifier"
+            },
+            {
+              "label": "Cloak of Protection",
+              "operation": "add",
+              "value": 1,
+              "source": {
+                "id": "srd-5.2:magic-item/cloak-of-protection",
+                "name": "Cloak of Protection"
+              }
+            }
+          ],
+          "explanation": "Not proficient in Constitution saving throws."
+        }
+      },
+      "intelligence": {
+        "value": 8,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Intelligence modifier",
+              "operation": "start",
+              "value": 4,
+              "input": "/statistics/abilities/intelligence/modifier"
+            },
+            {
+              "label": "Proficiency Bonus",
+              "operation": "add",
+              "value": 3,
+              "input": "/statistics/proficiencyBonus/value"
+            },
+            {
+              "label": "Cloak of Protection",
+              "operation": "add",
+              "value": 1,
+              "source": {
+                "id": "srd-5.2:magic-item/cloak-of-protection",
+                "name": "Cloak of Protection"
+              }
+            }
+          ],
+          "explanation": "Proficient in Intelligence saving throws."
+        }
+      },
+      "wisdom": {
+        "value": 5,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Wisdom modifier",
+              "operation": "start",
+              "value": 1,
+              "input": "/statistics/abilities/wisdom/modifier"
+            },
+            {
+              "label": "Proficiency Bonus",
+              "operation": "add",
+              "value": 3,
+              "input": "/statistics/proficiencyBonus/value"
+            },
+            {
+              "label": "Cloak of Protection",
+              "operation": "add",
+              "value": 1,
+              "source": {
+                "id": "srd-5.2:magic-item/cloak-of-protection",
+                "name": "Cloak of Protection"
+              }
+            }
+          ],
+          "explanation": "Proficient in Wisdom saving throws."
+        }
+      },
+      "charisma": {
+        "value": 1,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Charisma modifier",
+              "operation": "start",
+              "value": 0,
+              "input": "/statistics/abilities/charisma/modifier"
+            },
+            {
+              "label": "Cloak of Protection",
+              "operation": "add",
+              "value": 1,
+              "source": {
+                "id": "srd-5.2:magic-item/cloak-of-protection",
+                "name": "Cloak of Protection"
+              }
+            }
+          ],
+          "explanation": "Not proficient in Charisma saving throws."
+        }
+      }
+    },
+    "skills": {
+      "srd-5.2:skill/acrobatics": {
+        "ability": "dexterity",
+        "training": "none",
+        "value": 2,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Dexterity modifier",
+              "operation": "start",
+              "value": 2,
+              "input": "/statistics/abilities/dexterity/modifier"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/animal-handling": {
+        "ability": "wisdom",
+        "training": "none",
+        "value": 1,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Wisdom modifier",
+              "operation": "start",
+              "value": 1,
+              "input": "/statistics/abilities/wisdom/modifier"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/arcana": {
+        "ability": "intelligence",
+        "training": "expertise",
+        "value": 10,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Intelligence modifier",
+              "operation": "start",
+              "value": 4,
+              "input": "/statistics/abilities/intelligence/modifier"
+            },
+            {
+              "label": "Proficiency Bonus, doubled by Expertise",
+              "operation": "add",
+              "value": 6
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/athletics": {
+        "ability": "strength",
+        "training": "none",
+        "value": -1,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Strength modifier",
+              "operation": "start",
+              "value": -1,
+              "input": "/statistics/abilities/strength/modifier"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/deception": {
+        "ability": "charisma",
+        "training": "none",
+        "value": 0,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Charisma modifier",
+              "operation": "start",
+              "value": 0,
+              "input": "/statistics/abilities/charisma/modifier"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/history": {
+        "ability": "intelligence",
+        "training": "proficient",
+        "value": 7,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Intelligence modifier",
+              "operation": "start",
+              "value": 4,
+              "input": "/statistics/abilities/intelligence/modifier"
+            },
+            {
+              "label": "Proficiency Bonus",
+              "operation": "add",
+              "value": 3,
+              "input": "/statistics/proficiencyBonus/value"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/insight": {
+        "ability": "wisdom",
+        "training": "proficient",
+        "value": 4,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Wisdom modifier",
+              "operation": "start",
+              "value": 1,
+              "input": "/statistics/abilities/wisdom/modifier"
+            },
+            {
+              "label": "Proficiency Bonus",
+              "operation": "add",
+              "value": 3,
+              "input": "/statistics/proficiencyBonus/value"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/intimidation": {
+        "ability": "charisma",
+        "training": "none",
+        "value": 0,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Charisma modifier",
+              "operation": "start",
+              "value": 0,
+              "input": "/statistics/abilities/charisma/modifier"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/investigation": {
+        "ability": "intelligence",
+        "training": "expertise",
+        "value": 10,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Intelligence modifier",
+              "operation": "start",
+              "value": 4,
+              "input": "/statistics/abilities/intelligence/modifier"
+            },
+            {
+              "label": "Proficiency Bonus, doubled by Expertise",
+              "operation": "add",
+              "value": 6
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/medicine": {
+        "ability": "wisdom",
+        "training": "none",
+        "value": 1,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Wisdom modifier",
+              "operation": "start",
+              "value": 1,
+              "input": "/statistics/abilities/wisdom/modifier"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/nature": {
+        "ability": "intelligence",
+        "training": "none",
+        "value": 4,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Intelligence modifier",
+              "operation": "start",
+              "value": 4,
+              "input": "/statistics/abilities/intelligence/modifier"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/perception": {
+        "ability": "wisdom",
+        "training": "proficient",
+        "value": 4,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Wisdom modifier",
+              "operation": "start",
+              "value": 1,
+              "input": "/statistics/abilities/wisdom/modifier"
+            },
+            {
+              "label": "Proficiency Bonus",
+              "operation": "add",
+              "value": 3,
+              "input": "/statistics/proficiencyBonus/value"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/performance": {
+        "ability": "charisma",
+        "training": "none",
+        "value": 0,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Charisma modifier",
+              "operation": "start",
+              "value": 0,
+              "input": "/statistics/abilities/charisma/modifier"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/persuasion": {
+        "ability": "charisma",
+        "training": "none",
+        "value": 0,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Charisma modifier",
+              "operation": "start",
+              "value": 0,
+              "input": "/statistics/abilities/charisma/modifier"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/religion": {
+        "ability": "intelligence",
+        "training": "none",
+        "value": 4,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Intelligence modifier",
+              "operation": "start",
+              "value": 4,
+              "input": "/statistics/abilities/intelligence/modifier"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/sleight-of-hand": {
+        "ability": "dexterity",
+        "training": "none",
+        "value": 2,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Dexterity modifier",
+              "operation": "start",
+              "value": 2,
+              "input": "/statistics/abilities/dexterity/modifier"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/stealth": {
+        "ability": "dexterity",
+        "training": "expertise",
+        "value": 8,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Dexterity modifier",
+              "operation": "start",
+              "value": 2,
+              "input": "/statistics/abilities/dexterity/modifier"
+            },
+            {
+              "label": "Proficiency Bonus, doubled by Expertise",
+              "operation": "add",
+              "value": 6
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/survival": {
+        "ability": "wisdom",
+        "training": "none",
+        "value": 1,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Wisdom modifier",
+              "operation": "start",
+              "value": 1,
+              "input": "/statistics/abilities/wisdom/modifier"
+            }
+          ]
+        }
+      }
+    },
+    "passivePerception": {
+      "value": 14,
+      "derivation": {
+        "steps": [
+          {
+            "label": "Base",
+            "operation": "start",
+            "value": 10
+          },
+          {
+            "label": "Perception bonus",
+            "operation": "add",
+            "value": 4,
+            "input": "/statistics/skills/srd-5.2:skill~1perception/value"
+          }
+        ]
+      }
+    },
+    "hitPointMaximum": {
+      "value": 32,
+      "derivation": {
+        "steps": [
+          {
+            "label": "Wizard, character level 1",
+            "operation": "start",
+            "value": 6,
+            "input": "/progression/history/0/hitPoints/value"
+          },
+          {
+            "label": "Rogue, character level 2",
+            "operation": "add",
+            "value": 5,
+            "input": "/progression/history/1/hitPoints/value"
+          },
+          {
+            "label": "Wizard, character level 3",
+            "operation": "add",
+            "value": 4,
+            "input": "/progression/history/2/hitPoints/value"
+          },
+          {
+            "label": "Wizard, character level 4",
+            "operation": "add",
+            "value": 3,
+            "input": "/progression/history/3/hitPoints/value"
+          },
+          {
+            "label": "Wizard, character level 5",
+            "operation": "add",
+            "value": 4,
+            "input": "/progression/history/4/hitPoints/value"
+          },
+          {
+            "label": "Constitution modifier for 5 levels",
+            "operation": "add",
+            "value": 10
+          }
+        ],
+        "explanation": "Each level adds its die result and the Constitution modifier."
+      }
+    },
+    "armorClass": {
+      "value": 14,
+      "derivation": {
+        "steps": [
+          {
+            "label": "Leather Armor",
+            "operation": "start",
+            "value": 11,
+            "source": {
+              "id": "srd-5.2:armor/leather-armor",
+              "name": "Leather Armor"
+            }
+          },
+          {
+            "label": "Dexterity modifier",
+            "operation": "add",
+            "value": 2,
+            "input": "/statistics/abilities/dexterity/modifier"
+          },
+          {
+            "label": "Cloak of Protection",
+            "operation": "add",
+            "value": 1,
+            "source": {
+              "id": "srd-5.2:magic-item/cloak-of-protection",
+              "name": "Cloak of Protection"
+            }
+          }
+        ],
+        "alternatives": [
+          {
+            "label": "Mage Armor",
+            "value": 16,
+            "explanation": "13 plus the Dexterity modifier and the cloak. Needs the spell and no armor."
+          }
+        ],
+        "explanation": "Light armor adds the full Dexterity modifier. The cloak adds 1 while attuned."
+      }
+    },
+    "initiative": {
+      "value": 2,
+      "derivation": {
+        "steps": [
+          {
+            "label": "Dexterity modifier",
+            "operation": "start",
+            "value": 2,
+            "input": "/statistics/abilities/dexterity/modifier"
+          }
+        ]
+      }
+    },
+    "speeds": {
+      "walk": {
+        "value": 30
+      }
+    },
+    "senses": {
+      "darkvision": 60
+    },
+    "hitDice": {
+      "d6": 4,
+      "d8": 1
+    },
+    "spellcasting": [
+      {
+        "source": "wizard",
+        "saveDc": {
+          "value": 15,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Base",
+                "operation": "start",
+                "value": 8
+              },
+              {
+                "label": "Intelligence modifier",
+                "operation": "add",
+                "value": 4,
+                "input": "/statistics/abilities/intelligence/modifier"
+              },
+              {
+                "label": "Proficiency Bonus",
+                "operation": "add",
+                "value": 3,
+                "input": "/statistics/proficiencyBonus/value"
+              }
+            ]
+          }
+        },
+        "attackBonus": {
+          "value": 7,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Intelligence modifier",
+                "operation": "start",
+                "value": 4,
+                "input": "/statistics/abilities/intelligence/modifier"
+              },
+              {
+                "label": "Proficiency Bonus",
+                "operation": "add",
+                "value": 3,
+                "input": "/statistics/proficiencyBonus/value"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "source": "initiate",
+        "saveDc": {
+          "value": 15,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Base",
+                "operation": "start",
+                "value": 8
+              },
+              {
+                "label": "Intelligence modifier",
+                "operation": "add",
+                "value": 4,
+                "input": "/statistics/abilities/intelligence/modifier"
+              },
+              {
+                "label": "Proficiency Bonus",
+                "operation": "add",
+                "value": 3,
+                "input": "/statistics/proficiencyBonus/value"
+              }
+            ]
+          }
+        },
+        "attackBonus": {
+          "value": 7,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Intelligence modifier",
+                "operation": "start",
+                "value": 4,
+                "input": "/statistics/abilities/intelligence/modifier"
+              },
+              {
+                "label": "Proficiency Bonus",
+                "operation": "add",
+                "value": 3,
+                "input": "/statistics/proficiencyBonus/value"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "source": "high-elf",
+        "saveDc": {
+          "value": 15,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Base",
+                "operation": "start",
+                "value": 8
+              },
+              {
+                "label": "Intelligence modifier",
+                "operation": "add",
+                "value": 4,
+                "input": "/statistics/abilities/intelligence/modifier"
+              },
+              {
+                "label": "Proficiency Bonus",
+                "operation": "add",
+                "value": 3,
+                "input": "/statistics/proficiencyBonus/value"
+              }
+            ]
+          }
+        },
+        "attackBonus": {
+          "value": 7,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Intelligence modifier",
+                "operation": "start",
+                "value": 4,
+                "input": "/statistics/abilities/intelligence/modifier"
+              },
+              {
+                "label": "Proficiency Bonus",
+                "operation": "add",
+                "value": 3,
+                "input": "/statistics/proficiencyBonus/value"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "spellSlots": {
+      "1": 4,
+      "2": 3
+    },
+    "attunementLimit": 3,
+    "carryingCapacity": 120,
+    "attacks": [
+      {
+        "name": "Dagger",
+        "item": "dagger",
+        "ability": "dexterity",
+        "attackBonus": {
+          "value": 5,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Dexterity modifier",
+                "operation": "start",
+                "value": 2,
+                "input": "/statistics/abilities/dexterity/modifier"
+              },
+              {
+                "label": "Proficiency Bonus",
+                "operation": "add",
+                "value": 3,
+                "input": "/statistics/proficiencyBonus/value"
+              }
+            ]
+          }
+        },
+        "damage": [
+          {
+            "dice": "1d4",
+            "bonus": {
+              "value": 2,
+              "derivation": {
+                "steps": [
+                  {
+                    "label": "Dexterity modifier",
+                    "operation": "start",
+                    "value": 2,
+                    "input": "/statistics/abilities/dexterity/modifier"
+                  }
+                ]
+              }
+            },
+            "types": [
+              {
+                "id": "srd-5.2:damage-type/piercing",
+                "name": "Piercing"
+              }
+            ]
+          }
+        ],
+        "type": "melee-weapon",
+        "ready": true,
+        "properties": [
+          {
+            "id": "srd-5.2:weapon-property/finesse",
+            "name": "Finesse"
+          },
+          {
+            "id": "srd-5.2:weapon-property/light",
+            "name": "Light"
+          },
+          {
+            "id": "srd-5.2:weapon-property/thrown",
+            "name": "Thrown"
+          }
+        ],
+        "reach": 5,
+        "range": {
+          "normal": 20,
+          "long": 60
+        },
+        "mastery": {
+          "id": "srd-5.2:mastery/nick",
+          "name": "Nick"
+        }
+      },
+      {
+        "name": "Light Crossbow",
+        "item": "crossbow",
+        "ability": "dexterity",
+        "attackBonus": {
+          "value": 5,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Dexterity modifier",
+                "operation": "start",
+                "value": 2,
+                "input": "/statistics/abilities/dexterity/modifier"
+              },
+              {
+                "label": "Proficiency Bonus",
+                "operation": "add",
+                "value": 3,
+                "input": "/statistics/proficiencyBonus/value"
+              }
+            ]
+          }
+        },
+        "damage": [
+          {
+            "dice": "1d8",
+            "bonus": {
+              "value": 2,
+              "derivation": {
+                "steps": [
+                  {
+                    "label": "Dexterity modifier",
+                    "operation": "start",
+                    "value": 2,
+                    "input": "/statistics/abilities/dexterity/modifier"
+                  }
+                ]
+              }
+            },
+            "types": [
+              {
+                "id": "srd-5.2:damage-type/piercing",
+                "name": "Piercing"
+              }
+            ]
+          }
+        ],
+        "type": "ranged-weapon",
+        "ready": false,
+        "properties": [
+          {
+            "id": "srd-5.2:weapon-property/ammunition",
+            "name": "Ammunition"
+          },
+          {
+            "id": "srd-5.2:weapon-property/loading",
+            "name": "Loading"
+          },
+          {
+            "id": "srd-5.2:weapon-property/two-handed",
+            "name": "Two-Handed"
+          }
+        ],
+        "range": {
+          "normal": 80,
+          "long": 320
+        },
+        "mastery": {
+          "id": "srd-5.2:mastery/slow",
+          "name": "Slow"
+        }
+      },
+      {
+        "name": "Fire Bolt",
+        "ability": "intelligence",
+        "attackBonus": {
+          "value": 7,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Intelligence modifier",
+                "operation": "start",
+                "value": 4,
+                "input": "/statistics/abilities/intelligence/modifier"
+              },
+              {
+                "label": "Proficiency Bonus",
+                "operation": "add",
+                "value": 3,
+                "input": "/statistics/proficiencyBonus/value"
+              }
+            ]
+          }
+        },
+        "damage": [
+          {
+            "dice": "2d10",
+            "types": [
+              {
+                "id": "srd-5.2:damage-type/fire",
+                "name": "Fire"
+              }
+            ]
+          }
+        ],
+        "type": "ranged-spell",
+        "ready": true,
+        "spell": {
+          "id": "srd-5.2:spell/fire-bolt",
+          "name": "Fire Bolt"
+        },
+        "range": {
+          "normal": 120
+        }
+      }
+    ]
+  },
+  "state": {
+    "hitPoints": {
+      "current": 21,
+      "temporary": 0
+    },
+    "hitDiceSpent": {
+      "d6": 1
+    },
+    "heroicInspiration": true,
+    "exhaustion": 1,
+    "concentration": {
+      "spell": {
+        "id": "srd-5.2:spell/web",
+        "name": "Web"
+      },
+      "source": "wizard"
+    },
+    "spellSlots": {
+      "spent": {
+        "1": 2,
+        "2": 1
+      }
+    },
+    "resources": [
+      {
+        "resource": "arcane-recovery",
+        "spent": 1
+      },
+      {
+        "resource": "free-feather-fall",
+        "spent": 1
+      },
+      {
+        "resource": "lantern-charges",
+        "spent": 1
+      }
+    ],
+    "effective": [
+      {
+        "target": "/statistics/speeds/walk/value",
+        "value": 25,
+        "reason": "Exhaustion level 1"
+      }
+    ],
+    "recordedAt": "2026-12-24T19:00:00Z",
+    "note": "Midway through the second day in the archive"
+  },
+  "content": {
+    "lanternworks:magic-item/lantern-of-quiet-hours": {
+      "name": "Lantern of Quiet Hours",
+      "summary": "A lantern that muffles sound in its light.",
+      "mechanics": {
+        "activations": [
+          {
+            "type": "bonus-action"
+          }
+        ],
+        "range": {
+          "kind": "self"
+        },
+        "duration": {
+          "unit": "minute",
+          "amount": 10
+        },
+        "effects": [
+          "Sound made inside the lantern's Bright Light cannot be heard outside it."
+        ]
+      },
+      "description": "Spend a charge and the lantern swallows every sound its light touches. Its 3 charges return at dawn.",
+      "rights": {
+        "basis": "original",
+        "license": "MIT"
+      }
+    }
+  },
+  "extensions": {
+    "com.example.sheet": {
+      "theme": "parchment",
+      "pinnedSpells": [
+        "srd-5.2:spell/shield"
+      ]
+    }
+  }
+}

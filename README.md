@@ -1,0 +1,23 @@
+# Open Character JSON Specification for 5e (2024)
+
+An open JSON format for fifth-edition player characters under the 2024 rules. It belongs to no application. Version 0.1.0, working draft.
+
+- [`SPECIFICATION.md`](SPECIFICATION.md): what every section means
+- [`schemas/character.schema.json`](schemas/character.schema.json): the JSON Schema
+- [`examples/`](examples/): a level 1 Fighter, a Wizard 4 / Rogue 1, a Sorcerer 3 / Warlock 2, and a level 7 character built entirely from homebrew
+- [`tests/`](tests/): records that must fail, by structure (`invalid`) or by consistency (`semantic`)
+- [`CHANGELOG.md`](CHANGELOG.md) and [`NOTICE.md`](NOTICE.md)
+
+To check a record:
+
+```
+pip install "jsonschema[format]"
+python scripts/validate.py examples/fighter-1.json
+python scripts/validate.py --self-test
+```
+
+It can describe any 2024 character, from any source. The project itself publishes names and identifiers only, never rules text. See section 10 of the specification.
+
+Licensed under the [MIT License](LICENSE). Material from the SRD stays under CC-BY-4.0, as credited in [`NOTICE.md`](NOTICE.md).
+
+This is an independent, unofficial project. It is compatible with fifth edition.

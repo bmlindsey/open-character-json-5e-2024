@@ -1,0 +1,4681 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bmlindsey.github.io/open-character-json-5e-2024/schemas/0.1.0/character.schema.json",
+  "title": "Open Character JSON Specification for 5e (2024)",
+  "description": "A fifth-edition character under the 2024 rules. The specification document explains the rules a schema cannot check.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Location of this schema, for editors."
+    },
+    "format": {
+      "const": "open-character-json",
+      "description": "Marks the file as an Open Character JSON document."
+    },
+    "schemaVersion": {
+      "const": "0.1.0",
+      "description": "Exact version of the specification the document follows."
+    },
+    "ruleset": {
+      "const": "5e-2024",
+      "description": "Game rules the character uses."
+    },
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Stable identifier of the character. It does not change when the character is edited or moved."
+    },
+    "meta": {
+      "type": "object",
+      "description": "Information about the document rather than the character.",
+      "properties": {
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the record was first made."
+        },
+        "modifiedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the record was last changed."
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Counter raised by one on each save."
+        },
+        "generator": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Name shown to people."
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Version text."
+            },
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "description": "Web address."
+            },
+            "extensions": {
+              "$ref": "#/$defs/extensions",
+              "description": "Application data."
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false,
+          "description": "Application that wrote the file."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "object",
+      "description": "Every rules source used by a content id. The key is the part of the id before the colon.",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Name shown to people."
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Version text."
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Web address."
+          },
+          "authors": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "description": "Who wrote it."
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Who publishes the source."
+          },
+          "license": {
+            "type": "string",
+            "minLength": 1,
+            "description": "License, preferably an SPDX identifier.",
+            "examples": [
+              "CC-BY-4.0"
+            ]
+          },
+          "homebrew": {
+            "type": "boolean",
+            "description": "True when the source is not published rules."
+          },
+          "ruleset": {
+            "type": "string",
+            "anyOf": [
+              {
+                "enum": [
+                  "5e-2014",
+                  "5e-2024",
+                  "other"
+                ]
+              },
+              {
+                "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+              }
+            ],
+            "description": "Rules edition the source was written for."
+          },
+          "extensions": {
+            "$ref": "#/$defs/extensions",
+            "description": "Application data."
+          }
+        },
+        "required": [
+          "name",
+          "ruleset"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "identity": {
+      "type": "object",
+      "description": "Who the character is. Nothing here affects the rules.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Name shown to people."
+        },
+        "playerName": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Name of the player."
+        },
+        "pronouns": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Pronouns, as written by the player.",
+          "examples": [
+            "they/them"
+          ]
+        },
+        "alignment": {
+          "type": "string",
+          "anyOf": [
+            {
+              "enum": [
+                "lawful-good",
+                "neutral-good",
+                "chaotic-good",
+                "lawful-neutral",
+                "neutral",
+                "chaotic-neutral",
+                "lawful-evil",
+                "neutral-evil",
+                "chaotic-evil",
+                "unaligned"
+              ]
+            },
+            {
+              "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          ],
+          "description": "Alignment.",
+          "examples": [
+            "neutral-good"
+          ]
+        },
+        "faith": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Deity, pantheon or philosophy."
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "age": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Age."
+            },
+            "height": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Height."
+            },
+            "weight": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Weight."
+            },
+            "eyes": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Eyes."
+            },
+            "hair": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Hair."
+            },
+            "skin": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Skin."
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Description."
+            },
+            "portraitUrl": {
+              "type": "string",
+              "format": "uri",
+              "description": "Address of a portrait image."
+            },
+            "extensions": {
+              "$ref": "#/$defs/extensions",
+              "description": "Application data."
+            }
+          },
+          "additionalProperties": false,
+          "description": "How the character looks."
+        },
+        "personality": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Personality, ideals, bonds and flaws in any form."
+        },
+        "backstory": {
+          "type": "string",
+          "minLength": 1,
+          "description": "History before play."
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Free notes."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "species": {
+      "type": "object",
+      "description": "The species. Lineage and similar picks go in options.",
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/contentRef",
+          "description": "The content this entry is."
+        },
+        "creatureType": {
+          "$ref": "#/$defs/contentRef",
+          "description": "Creature type, which decides whether some spells work on the character."
+        },
+        "size": {
+          "type": "string",
+          "anyOf": [
+            {
+              "enum": [
+                "tiny",
+                "small",
+                "medium",
+                "large",
+                "huge",
+                "gargantuan"
+              ]
+            },
+            {
+              "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          ],
+          "description": "The character's size. Required by the rules as a choice for some species."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "required": [
+        "ref"
+      ],
+      "additionalProperties": false
+    },
+    "background": {
+      "type": "object",
+      "description": "The background. What it grants is recorded in the matching sections.",
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/contentRef",
+          "description": "The content this entry is."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "required": [
+        "ref"
+      ],
+      "additionalProperties": false
+    },
+    "progression": {
+      "type": "object",
+      "description": "Classes, experience and, optionally, the order in which levels were gained.",
+      "properties": {
+        "method": {
+          "type": "string",
+          "anyOf": [
+            {
+              "enum": [
+                "xp",
+                "milestone"
+              ]
+            },
+            {
+              "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          ],
+          "description": "Method used."
+        },
+        "experiencePoints": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Experience Points earned."
+        },
+        "classes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "class": {
+                "$ref": "#/$defs/contentRef",
+                "description": "Class."
+              },
+              "level": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Level in this class, not total level."
+              },
+              "subclass": {
+                "$ref": "#/$defs/contentRef",
+                "description": "Subclass, once chosen."
+              },
+              "extensions": {
+                "$ref": "#/$defs/extensions",
+                "description": "Application data."
+              }
+            },
+            "required": [
+              "class",
+              "level"
+            ],
+            "additionalProperties": false
+          },
+          "description": "One entry per class. Total level is the sum.",
+          "minItems": 1
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "class": {
+                "$ref": "#/$defs/contentRef",
+                "description": "Class."
+              },
+              "hitPoints": {
+                "type": "object",
+                "properties": {
+                  "method": {
+                    "type": "string",
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "maximum",
+                          "fixed",
+                          "rolled",
+                          "manual"
+                        ]
+                      },
+                      {
+                        "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+                      }
+                    ],
+                    "description": "How the value was obtained. 'maximum' is for character level 1."
+                  },
+                  "value": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Result for the die alone, before the Constitution modifier and other bonuses."
+                  },
+                  "extensions": {
+                    "$ref": "#/$defs/extensions",
+                    "description": "Application data."
+                  }
+                },
+                "required": [
+                  "method",
+                  "value"
+                ],
+                "additionalProperties": false,
+                "description": "Hit Points."
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Extra detail in words."
+              },
+              "extensions": {
+                "$ref": "#/$defs/extensions",
+                "description": "Application data."
+              }
+            },
+            "required": [
+              "class"
+            ],
+            "additionalProperties": false
+          },
+          "description": "One entry per character level, in the order gained.",
+          "minItems": 1
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "required": [
+        "classes"
+      ],
+      "additionalProperties": false
+    },
+    "abilities": {
+      "type": "object",
+      "description": "Where the scores came from: base scores and every permanent increase. The final scores are in statistics.",
+      "properties": {
+        "generation": {
+          "type": "string",
+          "anyOf": [
+            {
+              "enum": [
+                "standard-array",
+                "point-cost",
+                "random",
+                "manual"
+              ]
+            },
+            {
+              "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          ],
+          "description": "How the base scores were made."
+        },
+        "base": {
+          "type": "object",
+          "properties": {
+            "strength": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Value for Strength."
+            },
+            "dexterity": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Value for Dexterity."
+            },
+            "constitution": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Value for Constitution."
+            },
+            "intelligence": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Value for Intelligence."
+            },
+            "wisdom": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Value for Wisdom."
+            },
+            "charisma": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Value for Charisma."
+            }
+          },
+          "required": [
+            "strength",
+            "dexterity",
+            "constitution",
+            "intelligence",
+            "wisdom",
+            "charisma"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "description": "Scores before any increase."
+        },
+        "increases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ability": {
+                "$ref": "#/$defs/ability",
+                "description": "Ability concerned."
+              },
+              "amount": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Size of the change."
+              },
+              "maximum": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "The score cannot be raised above this by this increase."
+              },
+              "origin": {
+                "$ref": "#/$defs/origin",
+                "description": "What granted it.",
+                "examples": [
+                  {
+                    "kind": "background",
+                    "id": "srd-5.2:background/sage"
+                  }
+                ]
+              },
+              "extensions": {
+                "$ref": "#/$defs/extensions",
+                "description": "Application data."
+              }
+            },
+            "required": [
+              "ability",
+              "amount",
+              "maximum",
+              "origin"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Permanent increases, applied in order."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "required": [
+        "base"
+      ],
+      "additionalProperties": false
+    },
+    "proficiencies": {
+      "type": "object",
+      "description": "Everything the character is proficient with, and where each came from.",
+      "properties": {
+        "savingThrows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ability": {
+                "$ref": "#/$defs/ability",
+                "description": "Ability concerned."
+              },
+              "origin": {
+                "$ref": "#/$defs/origin",
+                "description": "What granted it.",
+                "examples": [
+                  {
+                    "kind": "background",
+                    "id": "srd-5.2:background/sage"
+                  }
+                ]
+              },
+              "extensions": {
+                "$ref": "#/$defs/extensions",
+                "description": "Application data."
+              }
+            },
+            "required": [
+              "ability",
+              "origin"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Saving throw proficiencies."
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ref": {
+                "$ref": "#/$defs/contentRef",
+                "description": "The content this entry is."
+              },
+              "rank": {
+                "$ref": "#/$defs/rank",
+                "description": "Level of training this grant gives."
+              },
+              "origin": {
+                "$ref": "#/$defs/origin",
+                "description": "What granted it.",
+                "examples": [
+                  {
+                    "kind": "background",
+                    "id": "srd-5.2:background/sage"
+                  }
+                ]
+              },
+              "extensions": {
+                "$ref": "#/$defs/extensions",
+                "description": "Application data."
+              }
+            },
+            "required": [
+              "ref",
+              "rank",
+              "origin"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Skill proficiencies and Expertise, one entry per grant."
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ref": {
+                "$ref": "#/$defs/contentRef",
+                "description": "The content this entry is."
+              },
+              "rank": {
+                "$ref": "#/$defs/rank",
+                "description": "Level of training this grant gives."
+              },
+              "origin": {
+                "$ref": "#/$defs/origin",
+                "description": "What granted it.",
+                "examples": [
+                  {
+                    "kind": "background",
+                    "id": "srd-5.2:background/sage"
+                  }
+                ]
+              },
+              "extensions": {
+                "$ref": "#/$defs/extensions",
+                "description": "Application data."
+              }
+            },
+            "required": [
+              "ref",
+              "rank",
+              "origin"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Tool proficiencies, one entry per grant."
+        },
+        "weapons": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ref": {
+                "$ref": "#/$defs/contentRef",
+                "description": "The content this entry is."
+              },
+              "origin": {
+                "$ref": "#/$defs/origin",
+                "description": "What granted it.",
+                "examples": [
+                  {
+                    "kind": "background",
+                    "id": "srd-5.2:background/sage"
+                  }
+                ]
+              },
+              "extensions": {
+                "$ref": "#/$defs/extensions",
+                "description": "Application data."
+              }
+            },
+            "required": [
+              "ref",
+              "origin"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Weapon groups or single weapons."
+        },
+        "armor": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ref": {
+                "$ref": "#/$defs/contentRef",
+                "description": "The content this entry is."
+              },
+              "origin": {
+                "$ref": "#/$defs/origin",
+                "description": "What granted it.",
+                "examples": [
+                  {
+                    "kind": "background",
+                    "id": "srd-5.2:background/sage"
+                  }
+                ]
+              },
+              "extensions": {
+                "$ref": "#/$defs/extensions",
+                "description": "Application data."
+              }
+            },
+            "required": [
+              "ref",
+              "origin"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Armor training, including Shields."
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ref": {
+                "$ref": "#/$defs/contentRef",
+                "description": "The content this entry is."
+              },
+              "origin": {
+                "$ref": "#/$defs/origin",
+                "description": "What granted it.",
+                "examples": [
+                  {
+                    "kind": "background",
+                    "id": "srd-5.2:background/sage"
+                  }
+                ]
+              },
+              "extensions": {
+                "$ref": "#/$defs/extensions",
+                "description": "Application data."
+              }
+            },
+            "required": [
+              "ref",
+              "origin"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Languages known."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "additionalProperties": false
+    },
+    "feats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "$ref": "#/$defs/key",
+            "description": "Local name of this entry."
+          },
+          "ref": {
+            "$ref": "#/$defs/contentRef",
+            "description": "The content this entry is."
+          },
+          "origin": {
+            "$ref": "#/$defs/origin",
+            "description": "What granted it.",
+            "examples": [
+              {
+                "kind": "background",
+                "id": "srd-5.2:background/sage"
+              }
+            ]
+          },
+          "extensions": {
+            "$ref": "#/$defs/extensions",
+            "description": "Application data."
+          }
+        },
+        "required": [
+          "key",
+          "ref",
+          "origin"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Every feat, including Origin, Fighting Style and Epic Boon feats and Ability Score Improvement."
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "$ref": "#/$defs/key",
+            "description": "Local name of this entry."
+          },
+          "feature": {
+            "$ref": "#/$defs/contentRef",
+            "description": "The feature, trait, feat or option that offers the choice."
+          },
+          "selected": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/selection"
+            },
+            "minItems": 1,
+            "description": "What was picked. Leave out when unselected is given."
+          },
+          "unselected": {
+            "type": "object",
+            "properties": {
+              "reason": {
+                "type": "string",
+                "anyOf": [
+                  {
+                    "enum": [
+                      "chosen-on-use",
+                      "not-yet-chosen",
+                      "declined",
+                      "unknown"
+                    ]
+                  },
+                  {
+                    "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+                  }
+                ],
+                "description": "Why.",
+                "examples": [
+                  "GM award"
+                ]
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Extra detail in words."
+              },
+              "extensions": {
+                "$ref": "#/$defs/extensions",
+                "description": "Application data."
+              }
+            },
+            "required": [
+              "reason"
+            ],
+            "additionalProperties": false,
+            "description": "Why nothing is picked."
+          },
+          "origin": {
+            "$ref": "#/$defs/origin",
+            "description": "What granted it.",
+            "examples": [
+              {
+                "kind": "background",
+                "id": "srd-5.2:background/sage"
+              }
+            ]
+          },
+          "costs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/cost"
+            },
+            "description": "Ways to pay for using the pick. Each entry is a separate choice."
+          },
+          "changes": {
+            "type": "string",
+            "minLength": 1,
+            "description": "When the pick can be changed, such as after a Long Rest."
+          },
+          "extensions": {
+            "$ref": "#/$defs/extensions",
+            "description": "Application data."
+          }
+        },
+        "required": [
+          "feature",
+          "origin"
+        ],
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "selected"
+            ]
+          },
+          {
+            "required": [
+              "unselected"
+            ]
+          }
+        ]
+      },
+      "description": "Choices that have no section of their own."
+    },
+    "weaponMasteries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "weapon": {
+            "$ref": "#/$defs/contentRef",
+            "description": "Kind of weapon.",
+            "examples": [
+              {
+                "id": "srd-5.2:weapon/dagger",
+                "name": "Dagger"
+              }
+            ]
+          },
+          "origin": {
+            "$ref": "#/$defs/origin",
+            "description": "What granted it.",
+            "examples": [
+              {
+                "kind": "background",
+                "id": "srd-5.2:background/sage"
+              }
+            ]
+          },
+          "extensions": {
+            "$ref": "#/$defs/extensions",
+            "description": "Application data."
+          }
+        },
+        "required": [
+          "weapon",
+          "origin"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Kinds of weapon whose mastery property the character can currently use."
+    },
+    "spellcasting": {
+      "type": "object",
+      "description": "Ways of casting, and the spells known through each.",
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "$ref": "#/$defs/key",
+                "description": "Local name of this entry."
+              },
+              "kind": {
+                "type": "string",
+                "anyOf": [
+                  {
+                    "enum": [
+                      "spellcasting",
+                      "pact-magic",
+                      "granted"
+                    ]
+                  },
+                  {
+                    "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+                  }
+                ],
+                "description": "'granted' covers spells from species, feats and other features that bring no slots."
+              },
+              "ability": {
+                "$ref": "#/$defs/ability",
+                "description": "Ability concerned."
+              },
+              "list": {
+                "$ref": "#/$defs/contentRef",
+                "description": "Class whose spell list the spells come from."
+              },
+              "origin": {
+                "$ref": "#/$defs/origin",
+                "description": "What granted it.",
+                "examples": [
+                  {
+                    "kind": "background",
+                    "id": "srd-5.2:background/sage"
+                  }
+                ]
+              },
+              "extensions": {
+                "$ref": "#/$defs/extensions",
+                "description": "Application data."
+              }
+            },
+            "required": [
+              "key",
+              "kind",
+              "origin"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Each separate way the character casts spells."
+        },
+        "spells": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ref": {
+                "$ref": "#/$defs/contentRef",
+                "description": "The content this entry is."
+              },
+              "source": {
+                "$ref": "#/$defs/key",
+                "description": "Key of an entry in spellcasting.sources."
+              },
+              "level": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Spell level; 0 is a cantrip."
+              },
+              "prepared": {
+                "enum": [
+                  "none",
+                  "chosen",
+                  "always"
+                ],
+                "description": "Not used for cantrips. 'always' spells do not count against the number prepared."
+              },
+              "inSpellbook": {
+                "type": "boolean",
+                "description": "True when the spell is written in the character's spellbook."
+              },
+              "costs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/cost"
+                },
+                "description": "Ways to pay for casting it other than its normal slot. Each entry is a separate choice."
+              },
+              "extensions": {
+                "$ref": "#/$defs/extensions",
+                "description": "Application data."
+              }
+            },
+            "required": [
+              "ref",
+              "source",
+              "level"
+            ],
+            "additionalProperties": false,
+            "if": {
+              "properties": {
+                "level": {
+                  "const": 0
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "prepared": false,
+                "inSpellbook": false
+              }
+            },
+            "else": {
+              "required": [
+                "prepared"
+              ]
+            }
+          },
+          "description": "Every spell available through each source."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "required": [
+        "sources",
+        "spells"
+      ],
+      "additionalProperties": false
+    },
+    "equipment": {
+      "type": "object",
+      "description": "Items and coins.",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "$ref": "#/$defs/key",
+                "description": "Local name of this entry."
+              },
+              "ref": {
+                "$ref": "#/$defs/contentRef",
+                "description": "The content this entry is."
+              },
+              "base": {
+                "$ref": "#/$defs/contentRef",
+                "description": "The ordinary item under a magic one, such as the longsword of a +1 weapon."
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The character's own name for the item, or the only name of an item with no ref."
+              },
+              "quantity": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "How many."
+              },
+              "carry": {
+                "type": "string",
+                "anyOf": [
+                  {
+                    "enum": [
+                      "worn",
+                      "held",
+                      "carried",
+                      "stored"
+                    ]
+                  },
+                  {
+                    "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+                  }
+                ],
+                "description": "'stored' items are not on the character."
+              },
+              "containedIn": {
+                "$ref": "#/$defs/key",
+                "description": "Key of the container item."
+              },
+              "carriedBy": {
+                "$ref": "#/$defs/key",
+                "description": "Key of the companion that has it. Absent means the character."
+              },
+              "attuned": {
+                "type": "boolean",
+                "description": "Whether the character is attuned to it."
+              },
+              "identified": {
+                "type": "boolean",
+                "description": "Whether the character knows what it is."
+              },
+              "notes": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Free notes."
+              },
+              "origin": {
+                "$ref": "#/$defs/origin",
+                "description": "What granted it.",
+                "examples": [
+                  {
+                    "kind": "background",
+                    "id": "srd-5.2:background/sage"
+                  }
+                ]
+              },
+              "extensions": {
+                "$ref": "#/$defs/extensions",
+                "description": "Application data."
+              }
+            },
+            "required": [
+              "key",
+              "quantity",
+              "carry",
+              "attuned"
+            ],
+            "additionalProperties": false,
+            "anyOf": [
+              {
+                "required": [
+                  "ref"
+                ]
+              },
+              {
+                "required": [
+                  "name"
+                ]
+              }
+            ]
+          },
+          "description": "Everything owned."
+        },
+        "currency": {
+          "type": "object",
+          "description": "Coins by type.",
+          "properties": {
+            "cp": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Copper Pieces."
+            },
+            "sp": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Silver Pieces."
+            },
+            "ep": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Electrum Pieces."
+            },
+            "gp": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Gold Pieces."
+            },
+            "pp": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Platinum Pieces."
+            },
+            "extensions": {
+              "$ref": "#/$defs/extensions",
+              "description": "Application data."
+            }
+          },
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "additionalProperties": false
+    },
+    "state": {
+      "type": "object",
+      "description": "What changes during play. Absent means not recorded, not full health.",
+      "properties": {
+        "hitPoints": {
+          "type": "object",
+          "properties": {
+            "current": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Current Hit Points."
+            },
+            "temporary": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Temporary Hit Points."
+            },
+            "maximumReduction": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Temporary lowering of the Hit Point maximum."
+            },
+            "extensions": {
+              "$ref": "#/$defs/extensions",
+              "description": "Application data."
+            }
+          },
+          "required": [
+            "current"
+          ],
+          "additionalProperties": false,
+          "description": "Hit Points."
+        },
+        "hitDiceSpent": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/die"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "Spent Hit Point Dice by die size."
+        },
+        "deathSaves": {
+          "type": "object",
+          "properties": {
+            "successes": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Successes so far. A third makes the character Stable and clears both counts."
+            },
+            "failures": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Failures so far. Three means dead."
+            },
+            "extensions": {
+              "$ref": "#/$defs/extensions",
+              "description": "Application data."
+            }
+          },
+          "required": [
+            "successes",
+            "failures"
+          ],
+          "additionalProperties": false,
+          "description": "Death Saving Throws since last at 0 Hit Points."
+        },
+        "stable": {
+          "type": "boolean",
+          "description": "At 0 Hit Points and not making Death Saving Throws."
+        },
+        "dead": {
+          "type": "boolean",
+          "description": "The character is dead."
+        },
+        "heroicInspiration": {
+          "type": "boolean",
+          "description": "Whether the character holds Heroic Inspiration."
+        },
+        "exhaustion": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Exhaustion level."
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ref": {
+                "$ref": "#/$defs/contentRef",
+                "description": "The content this entry is."
+              },
+              "cause": {
+                "type": "string",
+                "minLength": 1,
+                "description": "What caused it."
+              },
+              "ends": {
+                "type": "string",
+                "minLength": 1,
+                "description": "When it ends, in words."
+              },
+              "extensions": {
+                "$ref": "#/$defs/extensions",
+                "description": "Application data."
+              }
+            },
+            "required": [
+              "ref"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Active conditions other than Exhaustion."
+        },
+        "concentration": {
+          "type": "object",
+          "properties": {
+            "spell": {
+              "$ref": "#/$defs/contentRef",
+              "description": "Spell concerned."
+            },
+            "source": {
+              "$ref": "#/$defs/key",
+              "description": "Key of an entry in spellcasting.sources."
+            },
+            "extensions": {
+              "$ref": "#/$defs/extensions",
+              "description": "Application data."
+            }
+          },
+          "required": [
+            "spell"
+          ],
+          "additionalProperties": false,
+          "description": "Spell being concentrated on."
+        },
+        "spellSlots": {
+          "type": "object",
+          "properties": {
+            "spent": {
+              "type": "object",
+              "patternProperties": {
+                "^[1-9]\\d*$": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false,
+              "description": "Amount spent."
+            },
+            "created": {
+              "type": "object",
+              "patternProperties": {
+                "^[1-9]\\d*$": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false,
+              "description": "Unspent extra slots made by a feature such as Font of Magic."
+            },
+            "pactSpent": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Pact Magic slots spent."
+            },
+            "extensions": {
+              "$ref": "#/$defs/extensions",
+              "description": "Application data."
+            }
+          },
+          "additionalProperties": false,
+          "description": "Spell slots."
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "resource": {
+                "$ref": "#/$defs/key",
+                "description": "Key of an entry in the top-level resources."
+              },
+              "spent": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Amount spent."
+              },
+              "rolls": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                },
+                "description": "Dice already rolled and saved for later, when the pool holds results."
+              },
+              "extensions": {
+                "$ref": "#/$defs/extensions",
+                "description": "Application data."
+              }
+            },
+            "required": [
+              "resource",
+              "spent"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Amount spent from each pool."
+        },
+        "activeEffects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ref": {
+                "$ref": "#/$defs/contentRef",
+                "description": "The content this entry is."
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Name shown to people."
+              },
+              "cause": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Who or what caused it."
+              },
+              "ends": {
+                "type": "string",
+                "minLength": 1,
+                "description": "When it ends, in words."
+              },
+              "rollModifiers": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/rollModifier"
+                },
+                "description": "Effects on rolls."
+              },
+              "defenses": {
+                "$ref": "#/$defs/defenses",
+                "description": "Damage and condition defenses."
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Extra detail in words."
+              },
+              "extensions": {
+                "$ref": "#/$defs/extensions",
+                "description": "Application data."
+              }
+            },
+            "additionalProperties": false,
+            "anyOf": [
+              {
+                "required": [
+                  "ref"
+                ]
+              },
+              {
+                "required": [
+                  "name"
+                ]
+              }
+            ]
+          },
+          "description": "Temporary effects in force that are not conditions, such as Rage or a spell."
+        },
+        "effective": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target": {
+                "$ref": "#/$defs/pointer",
+                "description": "Value concerned."
+              },
+              "value": {
+                "type": "number",
+                "description": "Value."
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Why.",
+                "examples": [
+                  "GM award"
+                ]
+              },
+              "extensions": {
+                "$ref": "#/$defs/extensions",
+                "description": "Application data."
+              }
+            },
+            "required": [
+              "target",
+              "value",
+              "reason"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Current values that differ from statistics."
+        },
+        "recordedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When this state was true."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What moment this state describes."
+        },
+        "abilityReductions": {
+          "type": "object",
+          "properties": {
+            "strength": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Value for Strength."
+            },
+            "dexterity": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Value for Dexterity."
+            },
+            "constitution": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Value for Constitution."
+            },
+            "intelligence": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Value for Intelligence."
+            },
+            "wisdom": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Value for Wisdom."
+            },
+            "charisma": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Value for Charisma."
+            }
+          },
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "description": "Temporary lowering of scores."
+        },
+        "companions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "companion": {
+                "$ref": "#/$defs/key",
+                "description": "Key of an entry in companions."
+              },
+              "hitPoints": {
+                "type": "object",
+                "properties": {
+                  "current": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Current Hit Points."
+                  },
+                  "temporary": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Temporary Hit Points."
+                  },
+                  "maximumReduction": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Temporary lowering of the Hit Point maximum."
+                  },
+                  "extensions": {
+                    "$ref": "#/$defs/extensions",
+                    "description": "Application data."
+                  }
+                },
+                "required": [
+                  "current"
+                ],
+                "additionalProperties": false,
+                "description": "Hit Points."
+              },
+              "hitDiceSpent": {
+                "type": "object",
+                "propertyNames": {
+                  "$ref": "#/$defs/die"
+                },
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "description": "Spent Hit Point Dice by die size."
+              },
+              "dead": {
+                "type": "boolean",
+                "description": "The character is dead."
+              },
+              "exhaustion": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Exhaustion level."
+              },
+              "conditions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ref": {
+                      "$ref": "#/$defs/contentRef",
+                      "description": "The content this entry is."
+                    },
+                    "cause": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "What caused it."
+                    },
+                    "ends": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "When it ends, in words."
+                    },
+                    "extensions": {
+                      "$ref": "#/$defs/extensions",
+                      "description": "Application data."
+                    }
+                  },
+                  "required": [
+                    "ref"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "Active conditions other than Exhaustion."
+              },
+              "activeEffects": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ref": {
+                      "$ref": "#/$defs/contentRef",
+                      "description": "The content this entry is."
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Name shown to people."
+                    },
+                    "cause": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Who or what caused it."
+                    },
+                    "ends": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "When it ends, in words."
+                    },
+                    "rollModifiers": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/rollModifier"
+                      },
+                      "description": "Effects on rolls."
+                    },
+                    "defenses": {
+                      "$ref": "#/$defs/defenses",
+                      "description": "Damage and condition defenses."
+                    },
+                    "note": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Extra detail in words."
+                    },
+                    "extensions": {
+                      "$ref": "#/$defs/extensions",
+                      "description": "Application data."
+                    }
+                  },
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "name"
+                      ]
+                    }
+                  ]
+                },
+                "description": "Temporary effects in force that are not conditions, such as Rage or a spell."
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Extra detail in words."
+              },
+              "extensions": {
+                "$ref": "#/$defs/extensions",
+                "description": "Application data."
+              }
+            },
+            "required": [
+              "companion"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Current condition of each companion."
+        },
+        "activeForm": {
+          "type": "object",
+          "description": "Shape currently taken, such as by Wild Shape.",
+          "properties": {
+            "form": {
+              "$ref": "#/$defs/key",
+              "description": "Key of an entry in forms."
+            },
+            "ends": {
+              "type": "string",
+              "minLength": 1,
+              "description": "When it ends, in words."
+            },
+            "extensions": {
+              "$ref": "#/$defs/extensions",
+              "description": "Application data."
+            }
+          },
+          "required": [
+            "form"
+          ],
+          "additionalProperties": false
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "additionalProperties": false
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "$ref": "#/$defs/key",
+            "description": "Local name of this entry."
+          },
+          "ref": {
+            "$ref": "#/$defs/contentRef",
+            "description": "The content this entry is."
+          },
+          "origin": {
+            "$ref": "#/$defs/origin",
+            "description": "What granted it.",
+            "examples": [
+              {
+                "kind": "background",
+                "id": "srd-5.2:background/sage"
+              }
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Short description in the writer's own words.",
+            "examples": [
+              "Moves quietly in heavy boots."
+            ]
+          },
+          "costs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/cost"
+            },
+            "description": "Ways to pay for using it. Each entry is a separate choice."
+          },
+          "extensions": {
+            "$ref": "#/$defs/extensions",
+            "description": "Application data."
+          }
+        },
+        "required": [
+          "ref",
+          "origin"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Class, subclass, species and other features the character has. Feats and options are listed in their own sections."
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "$ref": "#/$defs/key",
+            "description": "Local name of this entry."
+          },
+          "ref": {
+            "$ref": "#/$defs/contentRef",
+            "description": "The content this entry is."
+          },
+          "origin": {
+            "$ref": "#/$defs/origin",
+            "description": "What granted it.",
+            "examples": [
+              {
+                "kind": "background",
+                "id": "srd-5.2:background/sage"
+              }
+            ]
+          },
+          "maximum": {
+            "$ref": "#/$defs/statistic",
+            "description": "Most the pool holds."
+          },
+          "unit": {
+            "type": "string",
+            "anyOf": [
+              {
+                "enum": [
+                  "use",
+                  "point",
+                  "charge",
+                  "die",
+                  "hit-point"
+                ]
+              },
+              {
+                "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+              }
+            ],
+            "description": "What the pool counts."
+          },
+          "die": {
+            "$ref": "#/$defs/die",
+            "description": "Die size."
+          },
+          "recovery": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "on": {
+                  "type": "string",
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "short-rest",
+                        "long-rest",
+                        "turn",
+                        "dawn",
+                        "initiative",
+                        "payment",
+                        "other"
+                      ]
+                    },
+                    {
+                      "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+                    }
+                  ],
+                  "description": "Event that restores the pool."
+                },
+                "cost": {
+                  "$ref": "#/$defs/cost",
+                  "description": "What is paid, when on is payment."
+                },
+                "roll": {
+                  "type": "object",
+                  "properties": {
+                    "die": {
+                      "$ref": "#/$defs/die",
+                      "description": "Die size."
+                    },
+                    "minimum": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "description": "Lowest result that succeeds."
+                    },
+                    "extensions": {
+                      "$ref": "#/$defs/extensions",
+                      "description": "Application data."
+                    }
+                  },
+                  "required": [
+                    "die",
+                    "minimum"
+                  ],
+                  "additionalProperties": false,
+                  "description": "A roll that must succeed for anything to come back."
+                },
+                "amount": {
+                  "oneOf": [
+                    {
+                      "const": "all"
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^\\d+d\\d+([+-]\\d+)?$"
+                    }
+                  ],
+                  "description": "Size of the change."
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Extra detail in words."
+                },
+                "extensions": {
+                  "$ref": "#/$defs/extensions",
+                  "description": "Application data."
+                }
+              },
+              "required": [
+                "on",
+                "amount"
+              ],
+              "additionalProperties": false
+            },
+            "description": "How spent amounts come back."
+          },
+          "extensions": {
+            "$ref": "#/$defs/extensions",
+            "description": "Application data."
+          }
+        },
+        "required": [
+          "key",
+          "ref",
+          "origin",
+          "maximum",
+          "unit",
+          "recovery"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Limited uses, point pools and item charges. Each pool is defined once, here."
+    },
+    "companions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "$ref": "#/$defs/key",
+            "description": "Local name of this entry."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Name shown to people."
+          },
+          "ref": {
+            "$ref": "#/$defs/contentRef",
+            "description": "The content this entry is."
+          },
+          "relationship": {
+            "type": "string",
+            "anyOf": [
+              {
+                "enum": [
+                  "familiar",
+                  "mount",
+                  "summon",
+                  "companion",
+                  "other"
+                ]
+              },
+              {
+                "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+              }
+            ],
+            "description": "How the creature is tied to the character."
+          },
+          "origin": {
+            "$ref": "#/$defs/origin",
+            "description": "What granted it.",
+            "examples": [
+              {
+                "kind": "background",
+                "id": "srd-5.2:background/sage"
+              }
+            ]
+          },
+          "selected": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/selection"
+            },
+            "minItems": 1,
+            "description": "What was picked when it was gained or summoned, such as a variant or a damage type."
+          },
+          "slotLevel": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Level of the spell slot that summoned it, when its numbers depend on that."
+          },
+          "statistics": {
+            "$ref": "#/$defs/creatureStatistics",
+            "description": "Its numbers, when the character's player runs it."
+          },
+          "document": {
+            "type": "string",
+            "format": "uri-reference",
+            "description": "Where a full record of the creature can be found."
+          },
+          "extensions": {
+            "$ref": "#/$defs/extensions",
+            "description": "Application data."
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "relationship"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Creatures tied to the character."
+    },
+    "forms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "$ref": "#/$defs/key",
+            "description": "Local name of this entry."
+          },
+          "ref": {
+            "$ref": "#/$defs/contentRef",
+            "description": "The content this entry is."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Name shown to people."
+          },
+          "origin": {
+            "$ref": "#/$defs/origin",
+            "description": "What granted it.",
+            "examples": [
+              {
+                "kind": "background",
+                "id": "srd-5.2:background/sage"
+              }
+            ]
+          },
+          "statistics": {
+            "$ref": "#/$defs/creatureStatistics",
+            "description": "The character's numbers while in this form."
+          },
+          "extensions": {
+            "$ref": "#/$defs/extensions",
+            "description": "Application data."
+          }
+        },
+        "required": [
+          "key"
+        ],
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "ref"
+            ]
+          },
+          {
+            "required": [
+              "name"
+            ]
+          }
+        ]
+      },
+      "description": "Other shapes the character can take."
+    },
+    "statistics": {
+      "type": "object",
+      "description": "Finished numbers for the character as currently equipped, before temporary state.",
+      "properties": {
+        "characterLevel": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Total level."
+        },
+        "proficiencyBonus": {
+          "$ref": "#/$defs/statistic",
+          "description": "Proficiency Bonus.",
+          "examples": [
+            {
+              "value": 3
+            }
+          ]
+        },
+        "abilities": {
+          "type": "object",
+          "properties": {
+            "strength": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "$ref": "#/$defs/statistic",
+                  "description": "Ability score."
+                },
+                "modifier": {
+                  "type": "integer",
+                  "description": "Half of the score minus 10, rounded down."
+                },
+                "extensions": {
+                  "$ref": "#/$defs/extensions",
+                  "description": "Application data."
+                }
+              },
+              "required": [
+                "score",
+                "modifier"
+              ],
+              "additionalProperties": false,
+              "description": "Value for Strength."
+            },
+            "dexterity": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "$ref": "#/$defs/statistic",
+                  "description": "Ability score."
+                },
+                "modifier": {
+                  "type": "integer",
+                  "description": "Half of the score minus 10, rounded down."
+                },
+                "extensions": {
+                  "$ref": "#/$defs/extensions",
+                  "description": "Application data."
+                }
+              },
+              "required": [
+                "score",
+                "modifier"
+              ],
+              "additionalProperties": false,
+              "description": "Value for Dexterity."
+            },
+            "constitution": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "$ref": "#/$defs/statistic",
+                  "description": "Ability score."
+                },
+                "modifier": {
+                  "type": "integer",
+                  "description": "Half of the score minus 10, rounded down."
+                },
+                "extensions": {
+                  "$ref": "#/$defs/extensions",
+                  "description": "Application data."
+                }
+              },
+              "required": [
+                "score",
+                "modifier"
+              ],
+              "additionalProperties": false,
+              "description": "Value for Constitution."
+            },
+            "intelligence": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "$ref": "#/$defs/statistic",
+                  "description": "Ability score."
+                },
+                "modifier": {
+                  "type": "integer",
+                  "description": "Half of the score minus 10, rounded down."
+                },
+                "extensions": {
+                  "$ref": "#/$defs/extensions",
+                  "description": "Application data."
+                }
+              },
+              "required": [
+                "score",
+                "modifier"
+              ],
+              "additionalProperties": false,
+              "description": "Value for Intelligence."
+            },
+            "wisdom": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "$ref": "#/$defs/statistic",
+                  "description": "Ability score."
+                },
+                "modifier": {
+                  "type": "integer",
+                  "description": "Half of the score minus 10, rounded down."
+                },
+                "extensions": {
+                  "$ref": "#/$defs/extensions",
+                  "description": "Application data."
+                }
+              },
+              "required": [
+                "score",
+                "modifier"
+              ],
+              "additionalProperties": false,
+              "description": "Value for Wisdom."
+            },
+            "charisma": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "$ref": "#/$defs/statistic",
+                  "description": "Ability score."
+                },
+                "modifier": {
+                  "type": "integer",
+                  "description": "Half of the score minus 10, rounded down."
+                },
+                "extensions": {
+                  "$ref": "#/$defs/extensions",
+                  "description": "Application data."
+                }
+              },
+              "required": [
+                "score",
+                "modifier"
+              ],
+              "additionalProperties": false,
+              "description": "Value for Charisma."
+            }
+          },
+          "required": [
+            "strength",
+            "dexterity",
+            "constitution",
+            "intelligence",
+            "wisdom",
+            "charisma"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "$ref": "#/$defs/statistic",
+                  "description": "Ability score."
+                },
+                "modifier": {
+                  "type": "integer",
+                  "description": "Half of the score minus 10, rounded down."
+                },
+                "extensions": {
+                  "$ref": "#/$defs/extensions",
+                  "description": "Application data."
+                }
+              },
+              "required": [
+                "score",
+                "modifier"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "description": "Ability scores and modifiers."
+        },
+        "savingThrows": {
+          "type": "object",
+          "properties": {
+            "strength": {
+              "$ref": "#/$defs/statistic",
+              "description": "Value for Strength."
+            },
+            "dexterity": {
+              "$ref": "#/$defs/statistic",
+              "description": "Value for Dexterity."
+            },
+            "constitution": {
+              "$ref": "#/$defs/statistic",
+              "description": "Value for Constitution."
+            },
+            "intelligence": {
+              "$ref": "#/$defs/statistic",
+              "description": "Value for Intelligence."
+            },
+            "wisdom": {
+              "$ref": "#/$defs/statistic",
+              "description": "Value for Wisdom."
+            },
+            "charisma": {
+              "$ref": "#/$defs/statistic",
+              "description": "Value for Charisma."
+            }
+          },
+          "required": [
+            "strength",
+            "dexterity",
+            "constitution",
+            "intelligence",
+            "wisdom",
+            "charisma"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$": {
+              "$ref": "#/$defs/statistic"
+            }
+          },
+          "description": "Saving throw bonuses."
+        },
+        "skills": {
+          "type": "object",
+          "description": "Skills by content id. All 18 standard skills must be present.",
+          "propertyNames": {
+            "$ref": "#/$defs/contentId"
+          },
+          "required": [
+            "srd-5.2:skill/acrobatics",
+            "srd-5.2:skill/animal-handling",
+            "srd-5.2:skill/arcana",
+            "srd-5.2:skill/athletics",
+            "srd-5.2:skill/deception",
+            "srd-5.2:skill/history",
+            "srd-5.2:skill/insight",
+            "srd-5.2:skill/intimidation",
+            "srd-5.2:skill/investigation",
+            "srd-5.2:skill/medicine",
+            "srd-5.2:skill/nature",
+            "srd-5.2:skill/perception",
+            "srd-5.2:skill/performance",
+            "srd-5.2:skill/persuasion",
+            "srd-5.2:skill/religion",
+            "srd-5.2:skill/sleight-of-hand",
+            "srd-5.2:skill/stealth",
+            "srd-5.2:skill/survival"
+          ],
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "ability": {
+                "$ref": "#/$defs/ability",
+                "description": "Ability concerned."
+              },
+              "training": {
+                "type": "string",
+                "anyOf": [
+                  {
+                    "enum": [
+                      "none",
+                      "half",
+                      "proficient",
+                      "expertise"
+                    ]
+                  },
+                  {
+                    "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+                  }
+                ],
+                "description": "Highest training that applies."
+              },
+              "value": {
+                "type": "integer",
+                "description": "Value."
+              },
+              "derivation": {
+                "$ref": "#/$defs/derivation",
+                "description": "How the value was worked out."
+              },
+              "extensions": {
+                "$ref": "#/$defs/extensions",
+                "description": "Application data."
+              }
+            },
+            "required": [
+              "ability",
+              "training",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "passivePerception": {
+          "$ref": "#/$defs/statistic",
+          "description": "Passive Perception."
+        },
+        "hitPointMaximum": {
+          "$ref": "#/$defs/statistic",
+          "description": "Hit Point maximum before temporary changes."
+        },
+        "armorClass": {
+          "$ref": "#/$defs/statistic",
+          "description": "Armor Class with the current equipment and chosen method.",
+          "examples": [
+            {
+              "value": 15
+            }
+          ]
+        },
+        "initiative": {
+          "$ref": "#/$defs/statistic",
+          "description": "Initiative bonus.",
+          "examples": [
+            {
+              "value": 2
+            }
+          ]
+        },
+        "speeds": {
+          "type": "object",
+          "description": "Speeds in feet. An absent mode means no special speed.",
+          "properties": {
+            "walk": {
+              "$ref": "#/$defs/statistic",
+              "description": "Speed."
+            },
+            "burrow": {
+              "$ref": "#/$defs/statistic",
+              "description": "Burrow Speed."
+            },
+            "climb": {
+              "$ref": "#/$defs/statistic",
+              "description": "Climb Speed."
+            },
+            "fly": {
+              "$ref": "#/$defs/statistic",
+              "description": "Fly Speed."
+            },
+            "swim": {
+              "$ref": "#/$defs/statistic",
+              "description": "Swim Speed."
+            },
+            "hover": {
+              "type": "boolean",
+              "description": "True when it can hover."
+            },
+            "extensions": {
+              "$ref": "#/$defs/extensions",
+              "description": "Application data."
+            }
+          },
+          "required": [
+            "walk"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$": {
+              "$ref": "#/$defs/statistic"
+            }
+          }
+        },
+        "senses": {
+          "$ref": "#/$defs/senses",
+          "description": "Senses."
+        },
+        "defenses": {
+          "$ref": "#/$defs/defenses",
+          "description": "Damage and condition defenses."
+        },
+        "rollModifiers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rollModifier"
+          },
+          "description": "Lasting effects on rolls that are not part of a fixed bonus, such as Advantage in some situations."
+        },
+        "saveDcs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/saveDc"
+          },
+          "description": "Difficulty Classes of features that are not spells."
+        },
+        "attacksPerAction": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Attacks made with one Attack action."
+        },
+        "hitDice": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/die"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "description": "Total Hit Point Dice by die size.",
+          "examples": [
+            {
+              "d10": 3,
+              "d6": 1
+            }
+          ]
+        },
+        "spellcasting": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "$ref": "#/$defs/key",
+                "description": "Key of an entry in spellcasting.sources."
+              },
+              "saveDc": {
+                "$ref": "#/$defs/statistic",
+                "description": "Spell save DC."
+              },
+              "attackBonus": {
+                "$ref": "#/$defs/statistic",
+                "description": "Bonus to the attack roll.",
+                "examples": [
+                  {
+                    "value": 5
+                  }
+                ]
+              },
+              "extensions": {
+                "$ref": "#/$defs/extensions",
+                "description": "Application data."
+              }
+            },
+            "required": [
+              "source"
+            ],
+            "additionalProperties": false
+          },
+          "description": "One entry for each entry in spellcasting.sources."
+        },
+        "spellSlots": {
+          "type": "object",
+          "patternProperties": {
+            "^[1-9]\\d*$": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false,
+          "description": "Slots from Spellcasting by spell level."
+        },
+        "pactSlots": {
+          "type": "object",
+          "description": "Slots from Pact Magic.",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Number of slots."
+            },
+            "level": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Spell level."
+            },
+            "extensions": {
+              "$ref": "#/$defs/extensions",
+              "description": "Application data."
+            }
+          },
+          "required": [
+            "count",
+            "level"
+          ],
+          "additionalProperties": false
+        },
+        "attunementLimit": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of items the character can be attuned to."
+        },
+        "carryingCapacity": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Pounds."
+        },
+        "attacks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/attack"
+          },
+          "description": "Ways of attacking the character normally uses, ready or not."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "required": [
+        "characterLevel",
+        "proficiencyBonus",
+        "abilities",
+        "savingThrows",
+        "skills",
+        "passivePerception",
+        "hitPointMaximum",
+        "armorClass",
+        "initiative",
+        "speeds",
+        "hitDice"
+      ],
+      "additionalProperties": false
+    },
+    "adjustments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "$ref": "#/$defs/pointer",
+            "description": "Value concerned."
+          },
+          "operation": {
+            "enum": [
+              "set",
+              "add"
+            ],
+            "description": "How the value is applied."
+          },
+          "value": {
+            "type": "number",
+            "description": "Value."
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Why.",
+            "examples": [
+              "GM award"
+            ]
+          },
+          "origin": {
+            "$ref": "#/$defs/origin",
+            "description": "What granted it.",
+            "examples": [
+              {
+                "kind": "background",
+                "id": "srd-5.2:background/sage"
+              }
+            ]
+          },
+          "extensions": {
+            "$ref": "#/$defs/extensions",
+            "description": "Application data."
+          }
+        },
+        "required": [
+          "target",
+          "operation",
+          "value",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Permanent exceptions to the normal rules. They are already included in statistics."
+    },
+    "content": {
+      "type": "object",
+      "description": "Details of content used in the record, by content id. Any option may have an entry, homebrew or not.",
+      "propertyNames": {
+        "$ref": "#/$defs/contentId"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/contentDefinition"
+      }
+    },
+    "extensions": {
+      "$ref": "#/$defs/extensions",
+      "description": "Application data."
+    }
+  },
+  "required": [
+    "format",
+    "schemaVersion",
+    "ruleset",
+    "id",
+    "sources",
+    "identity",
+    "species",
+    "background",
+    "progression",
+    "proficiencies",
+    "feats",
+    "features",
+    "statistics"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "contentId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*)+$",
+      "description": "Identifier of a piece of rules content: <source>:<kind>/<slug>. The source must be a key of the top-level sources object.",
+      "examples": [
+        "srd-5.2:spell/fire-bolt",
+        "my-setting:background/lamplighter"
+      ]
+    },
+    "contentRef": {
+      "type": "object",
+      "description": "Reference to rules content, official or homebrew.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/contentId",
+          "description": "Content id."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Display name, for readers that do not know the id."
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+      "description": "Name of an entry, unique across the whole document. Other entries point to it."
+    },
+    "ability": {
+      "type": "string",
+      "anyOf": [
+        {
+          "enum": [
+            "strength",
+            "dexterity",
+            "constitution",
+            "intelligence",
+            "wisdom",
+            "charisma"
+          ]
+        },
+        {
+          "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+        }
+      ]
+    },
+    "die": {
+      "type": "string",
+      "pattern": "^d[1-9]\\d*$",
+      "examples": [
+        "d8"
+      ]
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Application data. Each key is a reverse-DNS name the application controls.",
+      "propertyNames": {
+        "pattern": "^[a-z0-9-]+(?:\\.[a-z0-9-]+)+$"
+      }
+    },
+    "origin": {
+      "type": "object",
+      "description": "Where an entry came from.",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "anyOf": [
+            {
+              "enum": [
+                "class",
+                "subclass",
+                "species",
+                "background",
+                "feat",
+                "feature",
+                "item",
+                "creature",
+                "creation",
+                "other"
+              ]
+            },
+            {
+              "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          ],
+          "description": "What granted the entry. 'creation' is a general character creation rule; 'other' covers GM awards and training."
+        },
+        "id": {
+          "$ref": "#/$defs/contentId",
+          "description": "Content id."
+        },
+        "characterLevel": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Total character level at which it was gained."
+        },
+        "entry": {
+          "$ref": "#/$defs/key",
+          "description": "Key of the feat, option, item, companion or form in this document that granted it."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Extra detail in words."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "selection": {
+      "description": "One thing picked: rules content, or a plain value when no content id fits.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/contentRef"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": [
+                "string",
+                "number",
+                "boolean"
+              ],
+              "description": "Value."
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Name shown to people."
+            },
+            "extensions": {
+              "$ref": "#/$defs/extensions",
+              "description": "Application data."
+            }
+          },
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "contentDefinition": {
+      "type": "object",
+      "description": "What a reader needs to know about one piece of content.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Name shown to people."
+        },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "description": "Who made it, when that differs from the source or the source names nobody."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What it does, in the writer's own words.",
+          "examples": [
+            "Moves quietly in heavy boots."
+          ]
+        },
+        "citation": {
+          "type": "object",
+          "description": "Where the full rule can be read.",
+          "properties": {
+            "publication": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Book or document."
+            },
+            "page": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Page number."
+            },
+            "heading": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Heading the rule is under."
+            },
+            "extensions": {
+              "$ref": "#/$defs/extensions",
+              "description": "Application data."
+            }
+          },
+          "required": [
+            "publication"
+          ],
+          "additionalProperties": false
+        },
+        "mechanics": {
+          "$ref": "#/$defs/mechanics",
+          "description": "How it works, as fields."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Full text. Must come with rights."
+        },
+        "rights": {
+          "type": "object",
+          "description": "Whether the description may be passed on.",
+          "properties": {
+            "basis": {
+              "enum": [
+                "original",
+                "open-license",
+                "personal"
+              ],
+              "description": "original: written by the author of the entry. open-license: may be shared under the license named. personal: for the user's own use, to be removed before sharing."
+            },
+            "license": {
+              "type": "string",
+              "minLength": 1,
+              "description": "License, preferably an SPDX identifier.",
+              "examples": [
+                "CC-BY-4.0"
+              ]
+            },
+            "attribution": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Credit the license requires."
+            },
+            "extensions": {
+              "$ref": "#/$defs/extensions",
+              "description": "Application data."
+            }
+          },
+          "required": [
+            "basis"
+          ],
+          "additionalProperties": false
+        },
+        "basedOn": {
+          "$ref": "#/$defs/contentRef",
+          "description": "Existing content this is a variant of."
+        },
+        "data": {
+          "type": "object",
+          "description": "Further machine-readable detail, in a shape of the writer's choosing."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "dependentRequired": {
+        "description": [
+          "rights"
+        ]
+      }
+    },
+    "cost": {
+      "type": "object",
+      "description": "One way of paying to use something.",
+      "properties": {
+        "pay": {
+          "type": "string",
+          "anyOf": [
+            {
+              "enum": [
+                "resource",
+                "spell-slot",
+                "pact-slot",
+                "hit-die",
+                "item",
+                "free",
+                "other"
+              ]
+            },
+            {
+              "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          ],
+          "description": "What is paid with."
+        },
+        "resource": {
+          "$ref": "#/$defs/key",
+          "description": "Pool in resources, when pay is resource."
+        },
+        "item": {
+          "$ref": "#/$defs/key",
+          "description": "Item used up, when pay is item."
+        },
+        "amount": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "How many. The smallest number when it varies."
+        },
+        "maximumAmount": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The largest number, when it varies."
+        },
+        "minimumSlotLevel": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Lowest slot level that works."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Extra detail in words."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "required": [
+        "pay"
+      ],
+      "additionalProperties": false
+    },
+    "activation": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "anyOf": [
+            {
+              "enum": [
+                "action",
+                "bonus-action",
+                "reaction",
+                "none",
+                "minutes",
+                "hours",
+                "part-of-action",
+                "other"
+              ]
+            },
+            {
+              "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          ],
+          "description": "Kind."
+        },
+        "amount": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Number of minutes or hours."
+        },
+        "trigger": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What sets it off, in the writer's own words."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Extra detail in words."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "healing": {
+      "type": "object",
+      "properties": {
+        "dice": {
+          "$ref": "#/$defs/dice",
+          "description": "Dice, such as 2d6.",
+          "examples": [
+            "2d6"
+          ]
+        },
+        "bonus": {
+          "$ref": "#/$defs/statistic",
+          "description": "Flat damage."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Extra detail in words."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "additionalProperties": false
+    },
+    "save": {
+      "type": "object",
+      "properties": {
+        "ability": {
+          "$ref": "#/$defs/ability",
+          "description": "Ability concerned."
+        },
+        "dc": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Difficulty Class, when known."
+        },
+        "onSuccess": {
+          "type": "string",
+          "anyOf": [
+            {
+              "enum": [
+                "no-effect",
+                "half-damage",
+                "other"
+              ]
+            },
+            {
+              "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          ],
+          "description": "What happens when the target succeeds."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "required": [
+        "ability"
+      ],
+      "additionalProperties": false
+    },
+    "mechanics": {
+      "type": "object",
+      "description": "Facts about how something works, as fields.",
+      "properties": {
+        "activations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/activation"
+          },
+          "description": "What it takes to use. More than one entry means a choice."
+        },
+        "oncePer": {
+          "type": "string",
+          "anyOf": [
+            {
+              "enum": [
+                "turn",
+                "round",
+                "roll",
+                "short-rest",
+                "long-rest"
+              ]
+            },
+            {
+              "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          ],
+          "description": "Limit on how often it applies, besides any cost."
+        },
+        "range": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "anyOf": [
+                {
+                  "enum": [
+                    "self",
+                    "touch",
+                    "distance",
+                    "sight",
+                    "unlimited",
+                    "special"
+                  ]
+                },
+                {
+                  "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+                }
+              ],
+              "description": "Category."
+            },
+            "feet": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Distance in feet, when kind is distance."
+            },
+            "extensions": {
+              "$ref": "#/$defs/extensions",
+              "description": "Application data."
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false,
+          "description": "How far it reaches."
+        },
+        "area": {
+          "$ref": "#/$defs/area",
+          "description": "Area affected."
+        },
+        "targets": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Who or what it can affect, in the writer's own words."
+        },
+        "duration": {
+          "type": "object",
+          "properties": {
+            "unit": {
+              "type": "string",
+              "anyOf": [
+                {
+                  "enum": [
+                    "instant",
+                    "turn",
+                    "round",
+                    "minute",
+                    "hour",
+                    "day",
+                    "until-ended",
+                    "other"
+                  ]
+                },
+                {
+                  "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+                }
+              ],
+              "description": "What the pool counts."
+            },
+            "amount": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Size of the change."
+            },
+            "upTo": {
+              "type": "boolean",
+              "description": "True when it can end sooner."
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Extra detail in words."
+            },
+            "extensions": {
+              "$ref": "#/$defs/extensions",
+              "description": "Application data."
+            }
+          },
+          "required": [
+            "unit"
+          ],
+          "additionalProperties": false,
+          "description": "How long it lasts."
+        },
+        "requiresConcentration": {
+          "type": "boolean",
+          "description": "Whether it needs Concentration."
+        },
+        "ritual": {
+          "type": "boolean",
+          "description": "Whether the spell has the Ritual tag."
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "anyOf": [
+              {
+                "enum": [
+                  "verbal",
+                  "somatic",
+                  "material"
+                ]
+              },
+              {
+                "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+              }
+            ]
+          },
+          "description": "Spell components."
+        },
+        "materials": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Material components."
+        },
+        "materialsConsumed": {
+          "type": "boolean",
+          "description": "Whether the materials are used up."
+        },
+        "save": {
+          "$ref": "#/$defs/save",
+          "description": "Saving throw the target makes."
+        },
+        "makesAttackRoll": {
+          "type": "boolean",
+          "description": "Whether it needs an attack roll."
+        },
+        "damage": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/damage"
+          },
+          "description": "Damage dealt."
+        },
+        "healing": {
+          "$ref": "#/$defs/healing",
+          "description": "Hit Points restored."
+        },
+        "temporaryHitPoints": {
+          "$ref": "#/$defs/healing",
+          "description": "Temporary Hit Points given."
+        },
+        "school": {
+          "$ref": "#/$defs/contentRef",
+          "description": "School of magic."
+        },
+        "scaling": {
+          "type": "string",
+          "minLength": 1,
+          "description": "How it improves with level or a higher slot, in the writer's own words."
+        },
+        "spellLevel": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Level of a spell; 0 is a cantrip."
+        },
+        "rollModifiers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rollModifier"
+          },
+          "description": "Effects on rolls."
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Results, one per entry, in the writer's own words."
+        },
+        "requirements": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What must be true to use it."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "additionalProperties": false
+    },
+    "dice": {
+      "type": "string",
+      "pattern": "^\\d+d\\d+$"
+    },
+    "saveDc": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/contentRef",
+          "description": "The content this entry is."
+        },
+        "ability": {
+          "$ref": "#/$defs/ability",
+          "description": "Ability the DC is based on."
+        },
+        "save": {
+          "$ref": "#/$defs/ability",
+          "description": "Ability the target saves with."
+        },
+        "value": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Value."
+        },
+        "derivation": {
+          "$ref": "#/$defs/derivation",
+          "description": "How the value was worked out."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "required": [
+        "ref",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "area": {
+      "type": "object",
+      "properties": {
+        "shape": {
+          "type": "string",
+          "anyOf": [
+            {
+              "enum": [
+                "cone",
+                "cube",
+                "cylinder",
+                "emanation",
+                "line",
+                "sphere",
+                "other"
+              ]
+            },
+            {
+              "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          ],
+          "description": "Shape."
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Length, radius or side in feet."
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Width of a line in feet."
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Height of a cylinder in feet."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "required": [
+        "shape",
+        "size"
+      ],
+      "additionalProperties": false
+    },
+    "damage": {
+      "type": "object",
+      "properties": {
+        "dice": {
+          "$ref": "#/$defs/dice",
+          "description": "Dice, such as 2d6.",
+          "examples": [
+            "2d6"
+          ]
+        },
+        "bonus": {
+          "$ref": "#/$defs/statistic",
+          "description": "Flat damage."
+        },
+        "types": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/contentRef"
+          },
+          "minItems": 1,
+          "description": "Damage type. More than one means one of them is chosen."
+        },
+        "when": {
+          "type": "string",
+          "minLength": 1,
+          "description": "When this part applies, if not always."
+        },
+        "origin": {
+          "$ref": "#/$defs/origin",
+          "description": "What granted it.",
+          "examples": [
+            {
+              "kind": "background",
+              "id": "srd-5.2:background/sage"
+            }
+          ]
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "required": [
+        "types"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "dice"
+          ]
+        },
+        {
+          "required": [
+            "bonus"
+          ]
+        }
+      ]
+    },
+    "attack": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/key",
+          "description": "Local name of this entry."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Name shown to people."
+        },
+        "type": {
+          "type": "string",
+          "anyOf": [
+            {
+              "enum": [
+                "melee-weapon",
+                "ranged-weapon",
+                "unarmed",
+                "melee-spell",
+                "ranged-spell",
+                "save",
+                "other"
+              ]
+            },
+            {
+              "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          ],
+          "description": "Kind of attack. A thrown melee weapon has two entries."
+        },
+        "ready": {
+          "type": "boolean",
+          "description": "True when it can be used with what is worn and held now. False when something must be drawn or changed first."
+        },
+        "activation": {
+          "$ref": "#/$defs/activation",
+          "description": "What it takes to use."
+        },
+        "properties": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/contentRef"
+          },
+          "description": "Weapon properties, such as Finesse."
+        },
+        "costs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cost"
+          },
+          "description": "Ways to pay."
+        },
+        "item": {
+          "$ref": "#/$defs/key",
+          "description": "Key of the item used."
+        },
+        "spell": {
+          "$ref": "#/$defs/contentRef",
+          "description": "Spell concerned."
+        },
+        "feature": {
+          "$ref": "#/$defs/contentRef",
+          "description": "Feature concerned."
+        },
+        "ability": {
+          "$ref": "#/$defs/ability",
+          "description": "Ability concerned."
+        },
+        "attackBonus": {
+          "$ref": "#/$defs/statistic",
+          "description": "Bonus to the attack roll.",
+          "examples": [
+            {
+              "value": 5
+            }
+          ]
+        },
+        "save": {
+          "$ref": "#/$defs/save",
+          "description": "Saving throw the target makes."
+        },
+        "reach": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Feet."
+        },
+        "range": {
+          "type": "object",
+          "description": "Feet.",
+          "properties": {
+            "normal": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Normal range."
+            },
+            "long": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Long range."
+            },
+            "extensions": {
+              "$ref": "#/$defs/extensions",
+              "description": "Application data."
+            }
+          },
+          "required": [
+            "normal"
+          ],
+          "additionalProperties": false
+        },
+        "area": {
+          "$ref": "#/$defs/area",
+          "description": "Area affected."
+        },
+        "attackRolls": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Attack rolls made each time, when more than one."
+        },
+        "criticalOn": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 20,
+          "description": "Lowest d20 roll that is a Critical Hit, when not 20."
+        },
+        "damage": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/damage"
+          },
+          "description": "Damage parts."
+        },
+        "mastery": {
+          "$ref": "#/$defs/contentRef",
+          "description": "Mastery property, when the character can use it."
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "What else happens on a hit or a failed save, one per entry, in the writer's own words."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Extra detail in words."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "senses": {
+      "type": "object",
+      "description": "Ranges in feet.",
+      "properties": {
+        "darkvision": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Darkvision range."
+        },
+        "blindsight": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Blindsight range."
+        },
+        "tremorsense": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Tremorsense range."
+        },
+        "truesight": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Truesight range."
+        },
+        "telepathy": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Telepathy range."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "defenses": {
+      "type": "object",
+      "properties": {
+        "resistances": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ref": {
+                "$ref": "#/$defs/contentRef",
+                "description": "The content this entry is."
+              },
+              "origin": {
+                "$ref": "#/$defs/origin",
+                "description": "What granted it.",
+                "examples": [
+                  {
+                    "kind": "background",
+                    "id": "srd-5.2:background/sage"
+                  }
+                ]
+              },
+              "condition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "When it applies, if not always."
+              },
+              "extensions": {
+                "$ref": "#/$defs/extensions",
+                "description": "Application data."
+              }
+            },
+            "required": [
+              "ref"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Damage types resisted."
+        },
+        "immunities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ref": {
+                "$ref": "#/$defs/contentRef",
+                "description": "The content this entry is."
+              },
+              "origin": {
+                "$ref": "#/$defs/origin",
+                "description": "What granted it.",
+                "examples": [
+                  {
+                    "kind": "background",
+                    "id": "srd-5.2:background/sage"
+                  }
+                ]
+              },
+              "condition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "When it applies, if not always."
+              },
+              "extensions": {
+                "$ref": "#/$defs/extensions",
+                "description": "Application data."
+              }
+            },
+            "required": [
+              "ref"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Damage types and conditions the character is immune to."
+        },
+        "vulnerabilities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ref": {
+                "$ref": "#/$defs/contentRef",
+                "description": "The content this entry is."
+              },
+              "origin": {
+                "$ref": "#/$defs/origin",
+                "description": "What granted it.",
+                "examples": [
+                  {
+                    "kind": "background",
+                    "id": "srd-5.2:background/sage"
+                  }
+                ]
+              },
+              "condition": {
+                "type": "string",
+                "minLength": 1,
+                "description": "When it applies, if not always."
+              },
+              "extensions": {
+                "$ref": "#/$defs/extensions",
+                "description": "Application data."
+              }
+            },
+            "required": [
+              "ref"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Damage types that deal extra damage."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "additionalProperties": false
+    },
+    "rollModifier": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/contentRef",
+          "description": "Feature, feat or item behind it."
+        },
+        "rolls": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "anyOf": [
+              {
+                "enum": [
+                  "attack-roll",
+                  "saving-throw",
+                  "ability-check",
+                  "death-saving-throw",
+                  "initiative",
+                  "damage-roll",
+                  "attack-roll-against"
+                ]
+              },
+              {
+                "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+              }
+            ]
+          },
+          "minItems": 1,
+          "description": "Rolls affected. attack-roll-against is a roll made against the character."
+        },
+        "abilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ability"
+          },
+          "minItems": 1,
+          "description": "Only these abilities, when limited."
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/contentRef"
+          },
+          "minItems": 1,
+          "description": "Only these skills or tools, when limited."
+        },
+        "effect": {
+          "type": "string",
+          "anyOf": [
+            {
+              "enum": [
+                "advantage",
+                "disadvantage",
+                "bonus",
+                "reroll",
+                "treat-as-minimum",
+                "automatic-success",
+                "automatic-failure",
+                "other"
+              ]
+            },
+            {
+              "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          ],
+          "description": "What happens to the roll."
+        },
+        "value": {
+          "type": "number",
+          "description": "Size of a fixed bonus, or the lowest result for treat-as-minimum."
+        },
+        "dice": {
+          "$ref": "#/$defs/dice",
+          "description": "Dice, such as 2d6.",
+          "examples": [
+            "2d6"
+          ]
+        },
+        "when": {
+          "type": "string",
+          "minLength": 1,
+          "description": "When it applies, in the writer's own words. Absent means always."
+        },
+        "affects": {
+          "type": "string",
+          "anyOf": [
+            {
+              "enum": [
+                "self",
+                "allies",
+                "enemies",
+                "others"
+              ]
+            },
+            {
+              "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          ],
+          "description": "Whose rolls change. Absent means the character's own."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "required": [
+        "ref",
+        "rolls",
+        "effect"
+      ],
+      "additionalProperties": false
+    },
+    "creatureStatistics": {
+      "type": "object",
+      "description": "Numbers for a creature or form.",
+      "properties": {
+        "creatureType": {
+          "$ref": "#/$defs/contentRef",
+          "description": "Creature type."
+        },
+        "size": {
+          "type": "string",
+          "anyOf": [
+            {
+              "enum": [
+                "tiny",
+                "small",
+                "medium",
+                "large",
+                "huge",
+                "gargantuan"
+              ]
+            },
+            {
+              "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          ],
+          "description": "Size."
+        },
+        "armorClass": {
+          "$ref": "#/$defs/statistic",
+          "description": "Armor Class with the current equipment and chosen method.",
+          "examples": [
+            {
+              "value": 15
+            }
+          ]
+        },
+        "hitPointMaximum": {
+          "$ref": "#/$defs/statistic",
+          "description": "Hit Point maximum before temporary changes."
+        },
+        "initiative": {
+          "$ref": "#/$defs/statistic",
+          "description": "Initiative bonus.",
+          "examples": [
+            {
+              "value": 2
+            }
+          ]
+        },
+        "proficiencyBonus": {
+          "$ref": "#/$defs/statistic",
+          "description": "Proficiency Bonus.",
+          "examples": [
+            {
+              "value": 3
+            }
+          ]
+        },
+        "saveDcs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/saveDc"
+          },
+          "description": "Difficulty Classes of features."
+        },
+        "speeds": {
+          "type": "object",
+          "description": "Speeds in feet. An absent mode means no special speed.",
+          "properties": {
+            "walk": {
+              "$ref": "#/$defs/statistic",
+              "description": "Speed."
+            },
+            "burrow": {
+              "$ref": "#/$defs/statistic",
+              "description": "Burrow Speed."
+            },
+            "climb": {
+              "$ref": "#/$defs/statistic",
+              "description": "Climb Speed."
+            },
+            "fly": {
+              "$ref": "#/$defs/statistic",
+              "description": "Fly Speed."
+            },
+            "swim": {
+              "$ref": "#/$defs/statistic",
+              "description": "Swim Speed."
+            },
+            "hover": {
+              "type": "boolean",
+              "description": "True when it can hover."
+            },
+            "extensions": {
+              "$ref": "#/$defs/extensions",
+              "description": "Application data."
+            }
+          },
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$": {
+              "$ref": "#/$defs/statistic"
+            }
+          }
+        },
+        "hitDice": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/die"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "description": "Total Hit Point Dice by die size.",
+          "examples": [
+            {
+              "d10": 3,
+              "d6": 1
+            }
+          ]
+        },
+        "attacksPerAction": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Attacks made with one Attack or Multiattack action."
+        },
+        "alignment": {
+          "type": "string",
+          "anyOf": [
+            {
+              "enum": [
+                "lawful-good",
+                "neutral-good",
+                "chaotic-good",
+                "lawful-neutral",
+                "neutral",
+                "chaotic-neutral",
+                "lawful-evil",
+                "neutral-evil",
+                "chaotic-evil",
+                "unaligned"
+              ]
+            },
+            {
+              "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          ],
+          "description": "Alignment.",
+          "examples": [
+            "neutral-good"
+          ]
+        },
+        "abilities": {
+          "type": "object",
+          "properties": {
+            "strength": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "$ref": "#/$defs/statistic",
+                  "description": "Ability score."
+                },
+                "modifier": {
+                  "type": "integer",
+                  "description": "Half of the score minus 10, rounded down."
+                },
+                "extensions": {
+                  "$ref": "#/$defs/extensions",
+                  "description": "Application data."
+                }
+              },
+              "required": [
+                "score",
+                "modifier"
+              ],
+              "additionalProperties": false,
+              "description": "Value for Strength."
+            },
+            "dexterity": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "$ref": "#/$defs/statistic",
+                  "description": "Ability score."
+                },
+                "modifier": {
+                  "type": "integer",
+                  "description": "Half of the score minus 10, rounded down."
+                },
+                "extensions": {
+                  "$ref": "#/$defs/extensions",
+                  "description": "Application data."
+                }
+              },
+              "required": [
+                "score",
+                "modifier"
+              ],
+              "additionalProperties": false,
+              "description": "Value for Dexterity."
+            },
+            "constitution": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "$ref": "#/$defs/statistic",
+                  "description": "Ability score."
+                },
+                "modifier": {
+                  "type": "integer",
+                  "description": "Half of the score minus 10, rounded down."
+                },
+                "extensions": {
+                  "$ref": "#/$defs/extensions",
+                  "description": "Application data."
+                }
+              },
+              "required": [
+                "score",
+                "modifier"
+              ],
+              "additionalProperties": false,
+              "description": "Value for Constitution."
+            },
+            "intelligence": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "$ref": "#/$defs/statistic",
+                  "description": "Ability score."
+                },
+                "modifier": {
+                  "type": "integer",
+                  "description": "Half of the score minus 10, rounded down."
+                },
+                "extensions": {
+                  "$ref": "#/$defs/extensions",
+                  "description": "Application data."
+                }
+              },
+              "required": [
+                "score",
+                "modifier"
+              ],
+              "additionalProperties": false,
+              "description": "Value for Intelligence."
+            },
+            "wisdom": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "$ref": "#/$defs/statistic",
+                  "description": "Ability score."
+                },
+                "modifier": {
+                  "type": "integer",
+                  "description": "Half of the score minus 10, rounded down."
+                },
+                "extensions": {
+                  "$ref": "#/$defs/extensions",
+                  "description": "Application data."
+                }
+              },
+              "required": [
+                "score",
+                "modifier"
+              ],
+              "additionalProperties": false,
+              "description": "Value for Wisdom."
+            },
+            "charisma": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "$ref": "#/$defs/statistic",
+                  "description": "Ability score."
+                },
+                "modifier": {
+                  "type": "integer",
+                  "description": "Half of the score minus 10, rounded down."
+                },
+                "extensions": {
+                  "$ref": "#/$defs/extensions",
+                  "description": "Application data."
+                }
+              },
+              "required": [
+                "score",
+                "modifier"
+              ],
+              "additionalProperties": false,
+              "description": "Value for Charisma."
+            }
+          },
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "$ref": "#/$defs/statistic",
+                  "description": "Ability score."
+                },
+                "modifier": {
+                  "type": "integer",
+                  "description": "Half of the score minus 10, rounded down."
+                },
+                "extensions": {
+                  "$ref": "#/$defs/extensions",
+                  "description": "Application data."
+                }
+              },
+              "required": [
+                "score",
+                "modifier"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "description": "Ability scores and modifiers."
+        },
+        "savingThrows": {
+          "type": "object",
+          "properties": {
+            "strength": {
+              "$ref": "#/$defs/statistic",
+              "description": "Value for Strength."
+            },
+            "dexterity": {
+              "$ref": "#/$defs/statistic",
+              "description": "Value for Dexterity."
+            },
+            "constitution": {
+              "$ref": "#/$defs/statistic",
+              "description": "Value for Constitution."
+            },
+            "intelligence": {
+              "$ref": "#/$defs/statistic",
+              "description": "Value for Intelligence."
+            },
+            "wisdom": {
+              "$ref": "#/$defs/statistic",
+              "description": "Value for Wisdom."
+            },
+            "charisma": {
+              "$ref": "#/$defs/statistic",
+              "description": "Value for Charisma."
+            }
+          },
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$": {
+              "$ref": "#/$defs/statistic"
+            }
+          },
+          "description": "Saving throw bonuses."
+        },
+        "skills": {
+          "type": "object",
+          "description": "Bonus by skill id.",
+          "propertyNames": {
+            "$ref": "#/$defs/contentId"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/statistic"
+          }
+        },
+        "passivePerception": {
+          "$ref": "#/$defs/statistic",
+          "description": "Passive Perception."
+        },
+        "senses": {
+          "$ref": "#/$defs/senses",
+          "description": "Senses."
+        },
+        "defenses": {
+          "$ref": "#/$defs/defenses",
+          "description": "Damage and condition defenses."
+        },
+        "rollModifiers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rollModifier"
+          },
+          "description": "Effects on rolls."
+        },
+        "attacks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/attack"
+          },
+          "description": "Attacks."
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ref": {
+                "$ref": "#/$defs/contentRef",
+                "description": "The content this entry is."
+              },
+              "speaks": {
+                "type": "boolean",
+                "description": "False when the creature only understands it."
+              },
+              "extensions": {
+                "$ref": "#/$defs/extensions",
+                "description": "Application data."
+              }
+            },
+            "required": [
+              "ref"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Languages it knows."
+        },
+        "challengeRating": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Challenge Rating, such as 0.25."
+        },
+        "traits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/contentRef"
+          },
+          "description": "Traits, actions and reactions. Their details go in content."
+        },
+        "retained": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "For a form: what the character keeps, such as Hit Points or class features."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Extra detail in words."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "additionalProperties": false
+    },
+    "pointer": {
+      "type": "string",
+      "pattern": "^(/([^/~]|~[01])*)+$",
+      "description": "JSON Pointer from the root of this document.",
+      "examples": [
+        "/statistics/armorClass"
+      ]
+    },
+    "statistic": {
+      "type": "object",
+      "description": "A finished number with an optional explanation.",
+      "properties": {
+        "value": {
+          "type": "integer",
+          "description": "The finished number."
+        },
+        "derivation": {
+          "$ref": "#/$defs/derivation",
+          "description": "How the value was worked out."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "derivation": {
+      "type": "object",
+      "description": "How a value was worked out. Text and data only, never code.",
+      "properties": {
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Short name shown to people.",
+                "examples": [
+                  "Dexterity modifier"
+                ]
+              },
+              "operation": {
+                "enum": [
+                  "start",
+                  "add",
+                  "subtract",
+                  "multiply",
+                  "minimum",
+                  "maximum",
+                  "set"
+                ],
+                "description": "minimum: raise the running value to at least this. maximum: lower it to at most this."
+              },
+              "value": {
+                "type": "number",
+                "description": "Value."
+              },
+              "round": {
+                "enum": [
+                  "down",
+                  "up"
+                ],
+                "description": "Rounding applied to the running value after this step."
+              },
+              "input": {
+                "$ref": "#/$defs/pointer",
+                "description": "Where the value is recorded in this document."
+              },
+              "source": {
+                "$ref": "#/$defs/contentRef",
+                "description": "Rule or content behind the step."
+              },
+              "extensions": {
+                "$ref": "#/$defs/extensions",
+                "description": "Application data."
+              }
+            },
+            "required": [
+              "label",
+              "operation",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Applied in order. The first is 'start'; the last result equals the value.",
+          "minItems": 1
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Short name shown to people.",
+                "examples": [
+                  "Dexterity modifier"
+                ]
+              },
+              "value": {
+                "type": "integer",
+                "description": "Value."
+              },
+              "explanation": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Reasoning in plain words."
+              },
+              "extensions": {
+                "$ref": "#/$defs/extensions",
+                "description": "Application data."
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Other methods that were available and not used."
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The reasoning in plain words."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "required": [
+        "steps"
+      ],
+      "additionalProperties": false
+    },
+    "rank": {
+      "type": "string",
+      "anyOf": [
+        {
+          "enum": [
+            "proficient",
+            "expertise"
+          ]
+        },
+        {
+          "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+        }
+      ]
+    }
+  }
+}

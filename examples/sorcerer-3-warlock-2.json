@@ -1,0 +1,1925 @@
+{
+  "$schema": "../schemas/character.schema.json",
+  "format": "open-character-json",
+  "schemaVersion": "0.1.0",
+  "ruleset": "5e-2024",
+  "id": "f3d9c8b7-1e2a-4b6d-a0c4-9e8f7a6b5c03",
+  "sources": {
+    "srd-5.2": {
+      "name": "System Reference Document 5.2.1",
+      "version": "5.2.1",
+      "url": "https://www.dndbeyond.com/srd",
+      "license": "CC-BY-4.0",
+      "ruleset": "5e-2024"
+    },
+    "lanternworks": {
+      "name": "Lanternworks",
+      "version": "1.0.0",
+      "license": "MIT",
+      "homebrew": true,
+      "ruleset": "5e-2024"
+    }
+  },
+  "identity": {
+    "name": "Cinder Marrow",
+    "pronouns": "they/them"
+  },
+  "species": {
+    "ref": {
+      "id": "srd-5.2:species/tiefling",
+      "name": "Tiefling"
+    },
+    "creatureType": {
+      "id": "srd-5.2:creature-type/humanoid",
+      "name": "Humanoid"
+    },
+    "size": "medium"
+  },
+  "background": {
+    "ref": {
+      "id": "lanternworks:background/lamplighter",
+      "name": "Lamplighter"
+    }
+  },
+  "progression": {
+    "method": "milestone",
+    "classes": [
+      {
+        "class": {
+          "id": "srd-5.2:class/sorcerer",
+          "name": "Sorcerer"
+        },
+        "level": 3,
+        "subclass": {
+          "id": "srd-5.2:subclass/sorcerer/draconic-sorcery",
+          "name": "Draconic Sorcery"
+        }
+      },
+      {
+        "class": {
+          "id": "srd-5.2:class/warlock",
+          "name": "Warlock"
+        },
+        "level": 2
+      }
+    ],
+    "history": [
+      {
+        "class": {
+          "id": "srd-5.2:class/sorcerer",
+          "name": "Sorcerer"
+        },
+        "hitPoints": {
+          "method": "maximum",
+          "value": 6
+        }
+      },
+      {
+        "class": {
+          "id": "srd-5.2:class/warlock",
+          "name": "Warlock"
+        },
+        "hitPoints": {
+          "method": "fixed",
+          "value": 5
+        }
+      },
+      {
+        "class": {
+          "id": "srd-5.2:class/warlock",
+          "name": "Warlock"
+        },
+        "hitPoints": {
+          "method": "fixed",
+          "value": 5
+        }
+      },
+      {
+        "class": {
+          "id": "srd-5.2:class/sorcerer",
+          "name": "Sorcerer"
+        },
+        "hitPoints": {
+          "method": "fixed",
+          "value": 4
+        }
+      },
+      {
+        "class": {
+          "id": "srd-5.2:class/sorcerer",
+          "name": "Sorcerer"
+        },
+        "hitPoints": {
+          "method": "fixed",
+          "value": 4
+        }
+      }
+    ]
+  },
+  "abilities": {
+    "generation": "standard-array",
+    "base": {
+      "strength": 8,
+      "dexterity": 14,
+      "constitution": 13,
+      "intelligence": 10,
+      "wisdom": 12,
+      "charisma": 15
+    },
+    "increases": [
+      {
+        "ability": "charisma",
+        "amount": 2,
+        "maximum": 20,
+        "origin": {
+          "kind": "background",
+          "id": "lanternworks:background/lamplighter"
+        }
+      },
+      {
+        "ability": "constitution",
+        "amount": 1,
+        "maximum": 20,
+        "origin": {
+          "kind": "background",
+          "id": "lanternworks:background/lamplighter"
+        }
+      }
+    ]
+  },
+  "proficiencies": {
+    "savingThrows": [
+      {
+        "ability": "constitution",
+        "origin": {
+          "kind": "class",
+          "id": "srd-5.2:class/sorcerer",
+          "characterLevel": 1
+        }
+      },
+      {
+        "ability": "charisma",
+        "origin": {
+          "kind": "class",
+          "id": "srd-5.2:class/sorcerer",
+          "characterLevel": 1
+        }
+      }
+    ],
+    "skills": [
+      {
+        "ref": {
+          "id": "srd-5.2:skill/perception",
+          "name": "Perception"
+        },
+        "rank": "proficient",
+        "origin": {
+          "kind": "background",
+          "id": "lanternworks:background/lamplighter"
+        }
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:skill/persuasion",
+          "name": "Persuasion"
+        },
+        "rank": "proficient",
+        "origin": {
+          "kind": "background",
+          "id": "lanternworks:background/lamplighter"
+        }
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:skill/arcana",
+          "name": "Arcana"
+        },
+        "rank": "proficient",
+        "origin": {
+          "kind": "class",
+          "id": "srd-5.2:class/sorcerer",
+          "characterLevel": 1
+        }
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:skill/deception",
+          "name": "Deception"
+        },
+        "rank": "proficient",
+        "origin": {
+          "kind": "class",
+          "id": "srd-5.2:class/sorcerer",
+          "characterLevel": 1
+        }
+      }
+    ],
+    "tools": [
+      {
+        "ref": {
+          "id": "srd-5.2:tool/tinkers-tools",
+          "name": "Tinker's Tools"
+        },
+        "rank": "proficient",
+        "origin": {
+          "kind": "background",
+          "id": "lanternworks:background/lamplighter"
+        }
+      }
+    ],
+    "weapons": [
+      {
+        "ref": {
+          "id": "srd-5.2:weapon-group/simple",
+          "name": "Simple"
+        },
+        "origin": {
+          "kind": "class",
+          "id": "srd-5.2:class/sorcerer",
+          "characterLevel": 1
+        }
+      }
+    ],
+    "armor": [
+      {
+        "ref": {
+          "id": "srd-5.2:armor-group/light",
+          "name": "Light"
+        },
+        "origin": {
+          "kind": "class",
+          "id": "srd-5.2:class/warlock",
+          "characterLevel": 2
+        }
+      }
+    ],
+    "languages": [
+      {
+        "ref": {
+          "id": "srd-5.2:language/common",
+          "name": "Common"
+        },
+        "origin": {
+          "kind": "creation"
+        }
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:language/goblin",
+          "name": "Goblin"
+        },
+        "origin": {
+          "kind": "creation"
+        }
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:language/draconic",
+          "name": "Draconic"
+        },
+        "origin": {
+          "kind": "creation"
+        }
+      }
+    ]
+  },
+  "feats": [
+    {
+      "key": "alert",
+      "ref": {
+        "id": "srd-5.2:feat/alert",
+        "name": "Alert"
+      },
+      "origin": {
+        "kind": "background",
+        "id": "lanternworks:background/lamplighter"
+      }
+    }
+  ],
+  "features": [
+    {
+      "ref": {
+        "id": "srd-5.2:feature/sorcerer/spellcasting",
+        "name": "Spellcasting"
+      },
+      "origin": {
+        "kind": "class",
+        "id": "srd-5.2:class/sorcerer",
+        "characterLevel": 1
+      }
+    },
+    {
+      "ref": {
+        "id": "srd-5.2:feature/sorcerer/innate-sorcery",
+        "name": "Innate Sorcery"
+      },
+      "origin": {
+        "kind": "class",
+        "id": "srd-5.2:class/sorcerer",
+        "characterLevel": 1
+      },
+      "costs": [
+        {
+          "pay": "resource",
+          "resource": "innate-sorcery"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "id": "srd-5.2:feature/warlock/eldritch-invocations",
+        "name": "Eldritch Invocations"
+      },
+      "origin": {
+        "kind": "class",
+        "id": "srd-5.2:class/warlock",
+        "characterLevel": 2
+      }
+    },
+    {
+      "ref": {
+        "id": "srd-5.2:feature/warlock/pact-magic",
+        "name": "Pact Magic"
+      },
+      "origin": {
+        "kind": "class",
+        "id": "srd-5.2:class/warlock",
+        "characterLevel": 2
+      }
+    },
+    {
+      "ref": {
+        "id": "srd-5.2:feature/warlock/magical-cunning",
+        "name": "Magical Cunning"
+      },
+      "origin": {
+        "kind": "class",
+        "id": "srd-5.2:class/warlock",
+        "characterLevel": 3
+      },
+      "costs": [
+        {
+          "pay": "resource",
+          "resource": "magical-cunning"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "id": "srd-5.2:feature/sorcerer/font-of-magic",
+        "name": "Font of Magic"
+      },
+      "origin": {
+        "kind": "class",
+        "id": "srd-5.2:class/sorcerer",
+        "characterLevel": 4
+      },
+      "costs": [
+        {
+          "pay": "resource",
+          "resource": "sorcery-points"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "id": "srd-5.2:feature/sorcerer/metamagic",
+        "name": "Metamagic"
+      },
+      "origin": {
+        "kind": "class",
+        "id": "srd-5.2:class/sorcerer",
+        "characterLevel": 4
+      },
+      "costs": [
+        {
+          "pay": "resource",
+          "resource": "sorcery-points"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "id": "srd-5.2:feature/sorcerer/draconic-sorcery/draconic-resilience",
+        "name": "Draconic Resilience"
+      },
+      "origin": {
+        "kind": "subclass",
+        "id": "srd-5.2:subclass/sorcerer/draconic-sorcery",
+        "characterLevel": 5
+      }
+    },
+    {
+      "ref": {
+        "id": "srd-5.2:feature/sorcerer/draconic-sorcery/draconic-spells",
+        "name": "Draconic Spells"
+      },
+      "origin": {
+        "kind": "subclass",
+        "id": "srd-5.2:subclass/sorcerer/draconic-sorcery",
+        "characterLevel": 5
+      }
+    },
+    {
+      "ref": {
+        "id": "srd-5.2:trait/tiefling/darkvision",
+        "name": "Darkvision"
+      },
+      "origin": {
+        "kind": "species",
+        "id": "srd-5.2:species/tiefling"
+      }
+    },
+    {
+      "ref": {
+        "id": "srd-5.2:trait/tiefling/fiendish-legacy",
+        "name": "Fiendish Legacy"
+      },
+      "origin": {
+        "kind": "species",
+        "id": "srd-5.2:species/tiefling"
+      }
+    },
+    {
+      "ref": {
+        "id": "srd-5.2:trait/tiefling/otherworldly-presence",
+        "name": "Otherworldly Presence"
+      },
+      "origin": {
+        "kind": "species",
+        "id": "srd-5.2:species/tiefling"
+      }
+    }
+  ],
+  "options": [
+    {
+      "key": "legacy",
+      "feature": {
+        "id": "srd-5.2:trait/tiefling/fiendish-legacy",
+        "name": "Fiendish Legacy"
+      },
+      "selected": [
+        {
+          "id": "srd-5.2:option/fiendish-legacy/infernal",
+          "name": "Infernal"
+        }
+      ],
+      "origin": {
+        "kind": "species",
+        "id": "srd-5.2:species/tiefling"
+      }
+    },
+    {
+      "key": "armor-of-shadows",
+      "feature": {
+        "id": "srd-5.2:feature/warlock/eldritch-invocations",
+        "name": "Eldritch Invocations"
+      },
+      "selected": [
+        {
+          "id": "srd-5.2:option/eldritch-invocations/armor-of-shadows",
+          "name": "Armor of Shadows"
+        }
+      ],
+      "origin": {
+        "kind": "feature",
+        "id": "srd-5.2:feature/warlock/eldritch-invocations",
+        "characterLevel": 2
+      }
+    },
+    {
+      "key": "agonizing-blast",
+      "feature": {
+        "id": "srd-5.2:feature/warlock/eldritch-invocations",
+        "name": "Eldritch Invocations"
+      },
+      "selected": [
+        {
+          "id": "srd-5.2:option/eldritch-invocations/agonizing-blast",
+          "name": "Agonizing Blast"
+        }
+      ],
+      "origin": {
+        "kind": "feature",
+        "id": "srd-5.2:feature/warlock/eldritch-invocations",
+        "characterLevel": 3
+      }
+    },
+    {
+      "feature": {
+        "id": "srd-5.2:option/eldritch-invocations/agonizing-blast",
+        "name": "Agonizing Blast"
+      },
+      "selected": [
+        {
+          "id": "srd-5.2:spell/eldritch-blast",
+          "name": "Eldritch Blast"
+        }
+      ],
+      "origin": {
+        "kind": "feature",
+        "id": "srd-5.2:option/eldritch-invocations/agonizing-blast",
+        "characterLevel": 3,
+        "entry": "agonizing-blast"
+      }
+    },
+    {
+      "key": "repelling-blast",
+      "feature": {
+        "id": "srd-5.2:feature/warlock/eldritch-invocations",
+        "name": "Eldritch Invocations"
+      },
+      "selected": [
+        {
+          "id": "srd-5.2:option/eldritch-invocations/repelling-blast",
+          "name": "Repelling Blast"
+        }
+      ],
+      "origin": {
+        "kind": "feature",
+        "id": "srd-5.2:feature/warlock/eldritch-invocations",
+        "characterLevel": 3
+      }
+    },
+    {
+      "feature": {
+        "id": "srd-5.2:option/eldritch-invocations/repelling-blast",
+        "name": "Repelling Blast"
+      },
+      "selected": [
+        {
+          "id": "srd-5.2:spell/eldritch-blast",
+          "name": "Eldritch Blast"
+        }
+      ],
+      "origin": {
+        "kind": "feature",
+        "id": "srd-5.2:option/eldritch-invocations/repelling-blast",
+        "characterLevel": 3,
+        "entry": "repelling-blast"
+      }
+    },
+    {
+      "feature": {
+        "id": "srd-5.2:feature/sorcerer/metamagic",
+        "name": "Metamagic"
+      },
+      "selected": [
+        {
+          "id": "srd-5.2:option/metamagic/quickened-spell",
+          "name": "Quickened Spell"
+        },
+        {
+          "id": "srd-5.2:option/metamagic/subtle-spell",
+          "name": "Subtle Spell"
+        }
+      ],
+      "origin": {
+        "kind": "feature",
+        "id": "srd-5.2:feature/sorcerer/metamagic",
+        "characterLevel": 4
+      }
+    }
+  ],
+  "spellcasting": {
+    "sources": [
+      {
+        "key": "sorcerer",
+        "kind": "spellcasting",
+        "ability": "charisma",
+        "list": {
+          "id": "srd-5.2:class/sorcerer",
+          "name": "Sorcerer"
+        },
+        "origin": {
+          "kind": "class",
+          "id": "srd-5.2:class/sorcerer",
+          "characterLevel": 1
+        }
+      },
+      {
+        "key": "warlock",
+        "kind": "pact-magic",
+        "ability": "charisma",
+        "list": {
+          "id": "srd-5.2:class/warlock",
+          "name": "Warlock"
+        },
+        "origin": {
+          "kind": "class",
+          "id": "srd-5.2:class/warlock",
+          "characterLevel": 2
+        }
+      },
+      {
+        "key": "infernal",
+        "kind": "granted",
+        "ability": "charisma",
+        "origin": {
+          "kind": "species",
+          "id": "srd-5.2:option/fiendish-legacy/infernal",
+          "characterLevel": 1,
+          "entry": "legacy"
+        }
+      }
+    ],
+    "spells": [
+      {
+        "ref": {
+          "id": "srd-5.2:spell/light",
+          "name": "Light"
+        },
+        "source": "sorcerer",
+        "level": 0
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/mage-hand",
+          "name": "Mage Hand"
+        },
+        "source": "sorcerer",
+        "level": 0
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/message",
+          "name": "Message"
+        },
+        "source": "sorcerer",
+        "level": 0
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/ray-of-frost",
+          "name": "Ray of Frost"
+        },
+        "source": "sorcerer",
+        "level": 0
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/shield",
+          "name": "Shield"
+        },
+        "source": "sorcerer",
+        "level": 1,
+        "prepared": "chosen"
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/magic-missile",
+          "name": "Magic Missile"
+        },
+        "source": "sorcerer",
+        "level": 1,
+        "prepared": "chosen"
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/charm-person",
+          "name": "Charm Person"
+        },
+        "source": "sorcerer",
+        "level": 1,
+        "prepared": "chosen"
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/sleep",
+          "name": "Sleep"
+        },
+        "source": "sorcerer",
+        "level": 1,
+        "prepared": "chosen"
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/misty-step",
+          "name": "Misty Step"
+        },
+        "source": "sorcerer",
+        "level": 2,
+        "prepared": "chosen"
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/suggestion",
+          "name": "Suggestion"
+        },
+        "source": "sorcerer",
+        "level": 2,
+        "prepared": "chosen"
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/alter-self",
+          "name": "Alter Self"
+        },
+        "source": "sorcerer",
+        "level": 2,
+        "prepared": "always"
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/chromatic-orb",
+          "name": "Chromatic Orb"
+        },
+        "source": "sorcerer",
+        "level": 1,
+        "prepared": "always"
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/command",
+          "name": "Command"
+        },
+        "source": "sorcerer",
+        "level": 1,
+        "prepared": "always"
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/dragons-breath",
+          "name": "Dragon's Breath"
+        },
+        "source": "sorcerer",
+        "level": 2,
+        "prepared": "always"
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/eldritch-blast",
+          "name": "Eldritch Blast"
+        },
+        "source": "warlock",
+        "level": 0
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/minor-illusion",
+          "name": "Minor Illusion"
+        },
+        "source": "warlock",
+        "level": 0
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/hex",
+          "name": "Hex"
+        },
+        "source": "warlock",
+        "level": 1,
+        "prepared": "chosen"
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/hellish-rebuke",
+          "name": "Hellish Rebuke"
+        },
+        "source": "warlock",
+        "level": 1,
+        "prepared": "chosen"
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/comprehend-languages",
+          "name": "Comprehend Languages"
+        },
+        "source": "warlock",
+        "level": 1,
+        "prepared": "chosen"
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/fire-bolt",
+          "name": "Fire Bolt"
+        },
+        "source": "infernal",
+        "level": 0
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/thaumaturgy",
+          "name": "Thaumaturgy"
+        },
+        "source": "infernal",
+        "level": 0
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/hellish-rebuke",
+          "name": "Hellish Rebuke"
+        },
+        "source": "infernal",
+        "level": 1,
+        "prepared": "always",
+        "costs": [
+          {
+            "pay": "resource",
+            "resource": "free-hellish-rebuke"
+          }
+        ]
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:spell/darkness",
+          "name": "Darkness"
+        },
+        "source": "infernal",
+        "level": 2,
+        "prepared": "always",
+        "costs": [
+          {
+            "pay": "resource",
+            "resource": "free-darkness"
+          }
+        ]
+      }
+    ]
+  },
+  "resources": [
+    {
+      "key": "sorcery-points",
+      "ref": {
+        "id": "srd-5.2:feature/sorcerer/sorcery-points",
+        "name": "Sorcery Points"
+      },
+      "origin": {
+        "kind": "class",
+        "id": "srd-5.2:class/sorcerer",
+        "characterLevel": 4
+      },
+      "maximum": {
+        "value": 3
+      },
+      "unit": "point",
+      "recovery": [
+        {
+          "on": "long-rest",
+          "amount": "all"
+        }
+      ]
+    },
+    {
+      "key": "innate-sorcery",
+      "ref": {
+        "id": "srd-5.2:feature/sorcerer/innate-sorcery",
+        "name": "Innate Sorcery"
+      },
+      "origin": {
+        "kind": "class",
+        "id": "srd-5.2:class/sorcerer",
+        "characterLevel": 1
+      },
+      "maximum": {
+        "value": 2
+      },
+      "unit": "use",
+      "recovery": [
+        {
+          "on": "long-rest",
+          "amount": "all"
+        }
+      ]
+    },
+    {
+      "key": "magical-cunning",
+      "ref": {
+        "id": "srd-5.2:feature/warlock/magical-cunning",
+        "name": "Magical Cunning"
+      },
+      "origin": {
+        "kind": "class",
+        "id": "srd-5.2:class/warlock",
+        "characterLevel": 3
+      },
+      "maximum": {
+        "value": 1
+      },
+      "unit": "use",
+      "recovery": [
+        {
+          "on": "long-rest",
+          "amount": "all"
+        }
+      ]
+    },
+    {
+      "key": "free-hellish-rebuke",
+      "ref": {
+        "id": "srd-5.2:spell/hellish-rebuke",
+        "name": "Hellish Rebuke"
+      },
+      "origin": {
+        "kind": "species",
+        "id": "srd-5.2:option/fiendish-legacy/infernal",
+        "characterLevel": 3,
+        "entry": "legacy"
+      },
+      "maximum": {
+        "value": 1
+      },
+      "unit": "use",
+      "recovery": [
+        {
+          "on": "long-rest",
+          "amount": "all"
+        }
+      ]
+    },
+    {
+      "key": "free-darkness",
+      "ref": {
+        "id": "srd-5.2:spell/darkness",
+        "name": "Darkness"
+      },
+      "origin": {
+        "kind": "species",
+        "id": "srd-5.2:option/fiendish-legacy/infernal",
+        "characterLevel": 5,
+        "entry": "legacy"
+      },
+      "maximum": {
+        "value": 1
+      },
+      "unit": "use",
+      "recovery": [
+        {
+          "on": "long-rest",
+          "amount": "all"
+        }
+      ]
+    }
+  ],
+  "equipment": {
+    "items": [
+      {
+        "key": "focus",
+        "ref": {
+          "id": "srd-5.2:gear/crystal",
+          "name": "Crystal"
+        },
+        "quantity": 1,
+        "carry": "held",
+        "attuned": false
+      }
+    ],
+    "currency": {
+      "gp": 31
+    }
+  },
+  "statistics": {
+    "characterLevel": 5,
+    "proficiencyBonus": {
+      "value": 3
+    },
+    "abilities": {
+      "strength": {
+        "score": {
+          "value": 8,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Base score",
+                "operation": "start",
+                "value": 8,
+                "input": "/abilities/base/strength"
+              }
+            ]
+          }
+        },
+        "modifier": -1
+      },
+      "dexterity": {
+        "score": {
+          "value": 14,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Base score",
+                "operation": "start",
+                "value": 14,
+                "input": "/abilities/base/dexterity"
+              }
+            ]
+          }
+        },
+        "modifier": 2
+      },
+      "constitution": {
+        "score": {
+          "value": 14,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Base score",
+                "operation": "start",
+                "value": 13,
+                "input": "/abilities/base/constitution"
+              },
+              {
+                "label": "Background increase",
+                "operation": "add",
+                "value": 1,
+                "input": "/abilities/increases/1/amount"
+              }
+            ]
+          }
+        },
+        "modifier": 2
+      },
+      "intelligence": {
+        "score": {
+          "value": 10,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Base score",
+                "operation": "start",
+                "value": 10,
+                "input": "/abilities/base/intelligence"
+              }
+            ]
+          }
+        },
+        "modifier": 0
+      },
+      "wisdom": {
+        "score": {
+          "value": 12,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Base score",
+                "operation": "start",
+                "value": 12,
+                "input": "/abilities/base/wisdom"
+              }
+            ]
+          }
+        },
+        "modifier": 1
+      },
+      "charisma": {
+        "score": {
+          "value": 17,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Base score",
+                "operation": "start",
+                "value": 15,
+                "input": "/abilities/base/charisma"
+              },
+              {
+                "label": "Background increase",
+                "operation": "add",
+                "value": 2,
+                "input": "/abilities/increases/0/amount"
+              }
+            ]
+          }
+        },
+        "modifier": 3
+      }
+    },
+    "savingThrows": {
+      "strength": {
+        "value": -1,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Strength modifier",
+              "operation": "start",
+              "value": -1,
+              "input": "/statistics/abilities/strength/modifier"
+            }
+          ],
+          "explanation": "Not proficient in Strength saving throws."
+        }
+      },
+      "dexterity": {
+        "value": 2,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Dexterity modifier",
+              "operation": "start",
+              "value": 2,
+              "input": "/statistics/abilities/dexterity/modifier"
+            }
+          ],
+          "explanation": "Not proficient in Dexterity saving throws."
+        }
+      },
+      "constitution": {
+        "value": 5,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Constitution modifier",
+              "operation": "start",
+              "value": 2,
+              "input": "/statistics/abilities/constitution/modifier"
+            },
+            {
+              "label": "Proficiency Bonus",
+              "operation": "add",
+              "value": 3,
+              "input": "/statistics/proficiencyBonus/value"
+            }
+          ],
+          "explanation": "Proficient in Constitution saving throws."
+        }
+      },
+      "intelligence": {
+        "value": 0,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Intelligence modifier",
+              "operation": "start",
+              "value": 0,
+              "input": "/statistics/abilities/intelligence/modifier"
+            }
+          ],
+          "explanation": "Not proficient in Intelligence saving throws."
+        }
+      },
+      "wisdom": {
+        "value": 1,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Wisdom modifier",
+              "operation": "start",
+              "value": 1,
+              "input": "/statistics/abilities/wisdom/modifier"
+            }
+          ],
+          "explanation": "Not proficient in Wisdom saving throws."
+        }
+      },
+      "charisma": {
+        "value": 6,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Charisma modifier",
+              "operation": "start",
+              "value": 3,
+              "input": "/statistics/abilities/charisma/modifier"
+            },
+            {
+              "label": "Proficiency Bonus",
+              "operation": "add",
+              "value": 3,
+              "input": "/statistics/proficiencyBonus/value"
+            }
+          ],
+          "explanation": "Proficient in Charisma saving throws."
+        }
+      }
+    },
+    "skills": {
+      "srd-5.2:skill/acrobatics": {
+        "ability": "dexterity",
+        "training": "none",
+        "value": 2,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Dexterity modifier",
+              "operation": "start",
+              "value": 2,
+              "input": "/statistics/abilities/dexterity/modifier"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/animal-handling": {
+        "ability": "wisdom",
+        "training": "none",
+        "value": 1,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Wisdom modifier",
+              "operation": "start",
+              "value": 1,
+              "input": "/statistics/abilities/wisdom/modifier"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/arcana": {
+        "ability": "intelligence",
+        "training": "proficient",
+        "value": 3,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Intelligence modifier",
+              "operation": "start",
+              "value": 0,
+              "input": "/statistics/abilities/intelligence/modifier"
+            },
+            {
+              "label": "Proficiency Bonus",
+              "operation": "add",
+              "value": 3,
+              "input": "/statistics/proficiencyBonus/value"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/athletics": {
+        "ability": "strength",
+        "training": "none",
+        "value": -1,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Strength modifier",
+              "operation": "start",
+              "value": -1,
+              "input": "/statistics/abilities/strength/modifier"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/deception": {
+        "ability": "charisma",
+        "training": "proficient",
+        "value": 6,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Charisma modifier",
+              "operation": "start",
+              "value": 3,
+              "input": "/statistics/abilities/charisma/modifier"
+            },
+            {
+              "label": "Proficiency Bonus",
+              "operation": "add",
+              "value": 3,
+              "input": "/statistics/proficiencyBonus/value"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/history": {
+        "ability": "intelligence",
+        "training": "none",
+        "value": 0,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Intelligence modifier",
+              "operation": "start",
+              "value": 0,
+              "input": "/statistics/abilities/intelligence/modifier"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/insight": {
+        "ability": "wisdom",
+        "training": "none",
+        "value": 1,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Wisdom modifier",
+              "operation": "start",
+              "value": 1,
+              "input": "/statistics/abilities/wisdom/modifier"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/intimidation": {
+        "ability": "charisma",
+        "training": "none",
+        "value": 3,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Charisma modifier",
+              "operation": "start",
+              "value": 3,
+              "input": "/statistics/abilities/charisma/modifier"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/investigation": {
+        "ability": "intelligence",
+        "training": "none",
+        "value": 0,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Intelligence modifier",
+              "operation": "start",
+              "value": 0,
+              "input": "/statistics/abilities/intelligence/modifier"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/medicine": {
+        "ability": "wisdom",
+        "training": "none",
+        "value": 1,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Wisdom modifier",
+              "operation": "start",
+              "value": 1,
+              "input": "/statistics/abilities/wisdom/modifier"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/nature": {
+        "ability": "intelligence",
+        "training": "none",
+        "value": 0,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Intelligence modifier",
+              "operation": "start",
+              "value": 0,
+              "input": "/statistics/abilities/intelligence/modifier"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/perception": {
+        "ability": "wisdom",
+        "training": "proficient",
+        "value": 4,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Wisdom modifier",
+              "operation": "start",
+              "value": 1,
+              "input": "/statistics/abilities/wisdom/modifier"
+            },
+            {
+              "label": "Proficiency Bonus",
+              "operation": "add",
+              "value": 3,
+              "input": "/statistics/proficiencyBonus/value"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/performance": {
+        "ability": "charisma",
+        "training": "none",
+        "value": 3,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Charisma modifier",
+              "operation": "start",
+              "value": 3,
+              "input": "/statistics/abilities/charisma/modifier"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/persuasion": {
+        "ability": "charisma",
+        "training": "proficient",
+        "value": 6,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Charisma modifier",
+              "operation": "start",
+              "value": 3,
+              "input": "/statistics/abilities/charisma/modifier"
+            },
+            {
+              "label": "Proficiency Bonus",
+              "operation": "add",
+              "value": 3,
+              "input": "/statistics/proficiencyBonus/value"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/religion": {
+        "ability": "intelligence",
+        "training": "none",
+        "value": 0,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Intelligence modifier",
+              "operation": "start",
+              "value": 0,
+              "input": "/statistics/abilities/intelligence/modifier"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/sleight-of-hand": {
+        "ability": "dexterity",
+        "training": "none",
+        "value": 2,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Dexterity modifier",
+              "operation": "start",
+              "value": 2,
+              "input": "/statistics/abilities/dexterity/modifier"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/stealth": {
+        "ability": "dexterity",
+        "training": "none",
+        "value": 2,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Dexterity modifier",
+              "operation": "start",
+              "value": 2,
+              "input": "/statistics/abilities/dexterity/modifier"
+            }
+          ]
+        }
+      },
+      "srd-5.2:skill/survival": {
+        "ability": "wisdom",
+        "training": "none",
+        "value": 1,
+        "derivation": {
+          "steps": [
+            {
+              "label": "Wisdom modifier",
+              "operation": "start",
+              "value": 1,
+              "input": "/statistics/abilities/wisdom/modifier"
+            }
+          ]
+        }
+      }
+    },
+    "passivePerception": {
+      "value": 14,
+      "derivation": {
+        "steps": [
+          {
+            "label": "Base",
+            "operation": "start",
+            "value": 10
+          },
+          {
+            "label": "Perception bonus",
+            "operation": "add",
+            "value": 4,
+            "input": "/statistics/skills/srd-5.2:skill~1perception/value"
+          }
+        ]
+      }
+    },
+    "hitPointMaximum": {
+      "value": 37,
+      "derivation": {
+        "steps": [
+          {
+            "label": "Sorcerer, character level 1",
+            "operation": "start",
+            "value": 6,
+            "input": "/progression/history/0/hitPoints/value"
+          },
+          {
+            "label": "Warlock, character level 2",
+            "operation": "add",
+            "value": 5,
+            "input": "/progression/history/1/hitPoints/value"
+          },
+          {
+            "label": "Warlock, character level 3",
+            "operation": "add",
+            "value": 5,
+            "input": "/progression/history/2/hitPoints/value"
+          },
+          {
+            "label": "Sorcerer, character level 4",
+            "operation": "add",
+            "value": 4,
+            "input": "/progression/history/3/hitPoints/value"
+          },
+          {
+            "label": "Sorcerer, character level 5",
+            "operation": "add",
+            "value": 4,
+            "input": "/progression/history/4/hitPoints/value"
+          },
+          {
+            "label": "Constitution modifier for 5 levels",
+            "operation": "add",
+            "value": 10
+          },
+          {
+            "label": "Draconic Resilience",
+            "operation": "add",
+            "value": 3,
+            "source": {
+              "id": "srd-5.2:feature/sorcerer/draconic-sorcery/draconic-resilience",
+              "name": "Draconic Resilience"
+            }
+          }
+        ],
+        "explanation": "Each level adds its die result and the Constitution modifier."
+      }
+    },
+    "armorClass": {
+      "value": 15,
+      "derivation": {
+        "steps": [
+          {
+            "label": "Base",
+            "operation": "start",
+            "value": 10
+          },
+          {
+            "label": "Dexterity modifier",
+            "operation": "add",
+            "value": 2,
+            "input": "/statistics/abilities/dexterity/modifier"
+          },
+          {
+            "label": "Charisma modifier",
+            "operation": "add",
+            "value": 3,
+            "input": "/statistics/abilities/charisma/modifier"
+          }
+        ],
+        "alternatives": [
+          {
+            "label": "Unarmored",
+            "value": 12,
+            "explanation": "10 plus the Dexterity modifier. Lower, and only one method can be used."
+          },
+          {
+            "label": "Mage Armor",
+            "value": 15,
+            "explanation": "13 plus the Dexterity modifier. The same result, at no slot cost through Armor of Shadows."
+          }
+        ],
+        "explanation": "Draconic Resilience sets this method while no armor is worn."
+      }
+    },
+    "initiative": {
+      "value": 6,
+      "derivation": {
+        "steps": [
+          {
+            "label": "Dexterity modifier",
+            "operation": "start",
+            "value": 2,
+            "input": "/statistics/abilities/dexterity/modifier"
+          },
+          {
+            "label": "Proficiency Bonus",
+            "operation": "add",
+            "value": 3,
+            "input": "/statistics/proficiencyBonus/value"
+          },
+          {
+            "label": "GM award",
+            "operation": "add",
+            "value": 1,
+            "input": "/adjustments/0/value"
+          }
+        ]
+      }
+    },
+    "speeds": {
+      "walk": {
+        "value": 30
+      }
+    },
+    "senses": {
+      "darkvision": 60
+    },
+    "defenses": {
+      "resistances": [
+        {
+          "ref": {
+            "id": "srd-5.2:damage-type/fire",
+            "name": "Fire"
+          },
+          "origin": {
+            "kind": "species",
+            "id": "srd-5.2:option/fiendish-legacy/infernal",
+            "characterLevel": 1,
+            "entry": "legacy"
+          }
+        }
+      ]
+    },
+    "hitDice": {
+      "d6": 3,
+      "d8": 2
+    },
+    "spellcasting": [
+      {
+        "source": "sorcerer",
+        "saveDc": {
+          "value": 14,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Base",
+                "operation": "start",
+                "value": 8
+              },
+              {
+                "label": "Charisma modifier",
+                "operation": "add",
+                "value": 3,
+                "input": "/statistics/abilities/charisma/modifier"
+              },
+              {
+                "label": "Proficiency Bonus",
+                "operation": "add",
+                "value": 3,
+                "input": "/statistics/proficiencyBonus/value"
+              }
+            ]
+          }
+        },
+        "attackBonus": {
+          "value": 6,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Charisma modifier",
+                "operation": "start",
+                "value": 3,
+                "input": "/statistics/abilities/charisma/modifier"
+              },
+              {
+                "label": "Proficiency Bonus",
+                "operation": "add",
+                "value": 3,
+                "input": "/statistics/proficiencyBonus/value"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "source": "warlock",
+        "saveDc": {
+          "value": 14,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Base",
+                "operation": "start",
+                "value": 8
+              },
+              {
+                "label": "Charisma modifier",
+                "operation": "add",
+                "value": 3,
+                "input": "/statistics/abilities/charisma/modifier"
+              },
+              {
+                "label": "Proficiency Bonus",
+                "operation": "add",
+                "value": 3,
+                "input": "/statistics/proficiencyBonus/value"
+              }
+            ]
+          }
+        },
+        "attackBonus": {
+          "value": 6,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Charisma modifier",
+                "operation": "start",
+                "value": 3,
+                "input": "/statistics/abilities/charisma/modifier"
+              },
+              {
+                "label": "Proficiency Bonus",
+                "operation": "add",
+                "value": 3,
+                "input": "/statistics/proficiencyBonus/value"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "source": "infernal",
+        "saveDc": {
+          "value": 14,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Base",
+                "operation": "start",
+                "value": 8
+              },
+              {
+                "label": "Charisma modifier",
+                "operation": "add",
+                "value": 3,
+                "input": "/statistics/abilities/charisma/modifier"
+              },
+              {
+                "label": "Proficiency Bonus",
+                "operation": "add",
+                "value": 3,
+                "input": "/statistics/proficiencyBonus/value"
+              }
+            ]
+          }
+        },
+        "attackBonus": {
+          "value": 6,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Charisma modifier",
+                "operation": "start",
+                "value": 3,
+                "input": "/statistics/abilities/charisma/modifier"
+              },
+              {
+                "label": "Proficiency Bonus",
+                "operation": "add",
+                "value": 3,
+                "input": "/statistics/proficiencyBonus/value"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "spellSlots": {
+      "1": 4,
+      "2": 2
+    },
+    "pactSlots": {
+      "count": 2,
+      "level": 1
+    },
+    "attunementLimit": 3,
+    "carryingCapacity": 120,
+    "attacks": [
+      {
+        "name": "Eldritch Blast",
+        "ability": "charisma",
+        "attackBonus": {
+          "value": 6,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Charisma modifier",
+                "operation": "start",
+                "value": 3,
+                "input": "/statistics/abilities/charisma/modifier"
+              },
+              {
+                "label": "Proficiency Bonus",
+                "operation": "add",
+                "value": 3,
+                "input": "/statistics/proficiencyBonus/value"
+              }
+            ]
+          }
+        },
+        "damage": [
+          {
+            "dice": "1d10",
+            "bonus": {
+              "value": 3,
+              "derivation": {
+                "steps": [
+                  {
+                    "label": "Charisma modifier, from Agonizing Blast",
+                    "operation": "start",
+                    "value": 3,
+                    "input": "/statistics/abilities/charisma/modifier",
+                    "source": {
+                      "id": "srd-5.2:option/eldritch-invocations/agonizing-blast",
+                      "name": "Agonizing Blast"
+                    }
+                  }
+                ]
+              }
+            },
+            "types": [
+              {
+                "id": "srd-5.2:damage-type/force",
+                "name": "Force"
+              }
+            ]
+          }
+        ],
+        "type": "ranged-spell",
+        "ready": true,
+        "spell": {
+          "id": "srd-5.2:spell/eldritch-blast",
+          "name": "Eldritch Blast"
+        },
+        "range": {
+          "normal": 120
+        },
+        "attackRolls": 2
+      }
+    ]
+  },
+  "adjustments": [
+    {
+      "target": "/statistics/initiative/value",
+      "operation": "add",
+      "value": 1,
+      "reason": "GM award for guarding the city gate"
+    }
+  ],
+  "state": {
+    "hitPoints": {
+      "current": 0,
+      "maximumReduction": 5
+    },
+    "deathSaves": {
+      "successes": 1,
+      "failures": 1
+    },
+    "conditions": [
+      {
+        "ref": {
+          "id": "srd-5.2:condition/unconscious",
+          "name": "Unconscious"
+        },
+        "cause": "0 Hit Points"
+      },
+      {
+        "ref": {
+          "id": "srd-5.2:condition/prone",
+          "name": "Prone"
+        }
+      }
+    ],
+    "spellSlots": {
+      "spent": {
+        "1": 3
+      },
+      "created": {
+        "2": 1
+      },
+      "pactSpent": 2
+    },
+    "resources": [
+      {
+        "resource": "sorcery-points",
+        "spent": 3
+      },
+      {
+        "resource": "innate-sorcery",
+        "spent": 1
+      }
+    ]
+  },
+  "content": {
+    "lanternworks:background/lamplighter": {
+      "name": "Lamplighter",
+      "summary": "You kept a city's lamps burning.",
+      "data": {
+        "abilities": [
+          "dexterity",
+          "constitution",
+          "charisma"
+        ],
+        "feat": "srd-5.2:feat/alert",
+        "skills": [
+          "srd-5.2:skill/perception",
+          "srd-5.2:skill/persuasion"
+        ],
+        "tool": "srd-5.2:tool/tinkers-tools"
+      }
+    }
+  }
+}
