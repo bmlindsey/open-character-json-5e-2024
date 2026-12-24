@@ -16,7 +16,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parent.parent
-SCHEMA = ROOT / "schemas" / "character.schema.json"
+SCHEMA = ROOT / "schemas" / "0.1.0" / "character.schema.json"
 ABILITIES = ("strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma")
 FREE_FORM = ("extensions", "data")
 
