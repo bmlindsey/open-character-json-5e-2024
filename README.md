@@ -16,6 +16,8 @@ python scripts/validate.py examples/fighter-1.json
 python scripts/validate.py --self-test
 ```
 
+The last command checks the examples and the test cases. GitHub runs it on every pull request and on every change to `main`.
+
 It can describe any 2024 character, from any source. The project itself publishes names and identifiers only, never rules text. See section 10 of the specification.
 
 Licensed under the [MIT License](LICENSE). Material from the SRD stays under CC-BY-4.0, as credited in [`NOTICE.md`](NOTICE.md).

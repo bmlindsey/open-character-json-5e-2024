@@ -1426,6 +1426,7 @@
           }
         ],
         "type": "melee-weapon",
+        "mode": "melee",
         "ready": true,
         "properties": [
           {
@@ -1491,6 +1492,7 @@
           }
         ],
         "type": "melee-weapon",
+        "mode": "melee",
         "ready": false,
         "reach": 5,
         "mastery": {
@@ -1545,7 +1547,8 @@
             ]
           }
         ],
-        "type": "ranged-weapon",
+        "type": "melee-weapon",
+        "mode": "ranged",
         "ready": false,
         "properties": [
           {

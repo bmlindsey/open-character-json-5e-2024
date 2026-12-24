@@ -77,7 +77,7 @@ The `id` has the form `source:kind/slug`. More segments may follow, as in `srd-5
 
 - `source` must be a key in the record's `sources`.
 - `kind` says what sort of thing it is, so that the Shield spell and a shield on your arm have different ids. The recommended kinds are below.
-- `slug` is the English name in lowercase, with apostrophes and commas removed and other gaps turned into single hyphens.
+- `slug` is the English name in lowercase, with apostrophes and commas removed and other gaps turned into single hyphens. "Naming the same thing the same way" below has the details.
 - `name` should be included. It may be in any language. The `id` decides identity.
 
 The source prefix `srd-5.2` is reserved for the System Reference Document 5.2 family, including 5.2.1. Skill ids always use it, for example `srd-5.2:skill/stealth`.
@@ -115,7 +115,44 @@ Two applications can match the same option only if they use the same prefix. The
 - **The SRD comes first.** An option that is in the SRD should use `srd-5.2`, even when the user owns the handbook. Otherwise the same spell would have two ids.
 - **Then the first 2024-rules book.** An option printed in several books should use the earliest one.
 - **Any other book** can use any prefix. Its title as a slug is an easy choice.
-- **Homebrew** can use any prefix. One that is not in this table avoids confusion.
+- **Homebrew** can use any prefix that is not in this table. A distinctive one, such as the name of the setting or a domain you control (`com.example.tides`), is less likely to clash with someone else's.
+
+### Naming the same thing the same way
+
+Two records can be compared only when they give the same option the same id. This is advice for writers, and a record that does not follow it is still valid.
+
+| Instead of | Use | Why |
+| --- | --- | --- |
+| `srd-5.2:spell/light-spell` | `srd-5.2:spell/light` | The slug is the whole name and nothing else. The kind already says that it is a spell |
+| `srd-5.2:feat/magic-initiate-wizard` | `srd-5.2:feat/magic-initiate` | A choice made within an option is recorded as a choice, not in the id |
+| `srd-5.2:feature/second-wind` | `srd-5.2:feature/fighter/second-wind` | The class keeps features with the same name apart |
+| `srd-5.2:feat/example-feat`, for a feat that is not in the SRD | `phb-2024:feat/example-feat` | `srd-5.2` is only for what the SRD contains |
+
+**The name.**
+
+- Use the name as the source prints it, in the singular or plural it uses there. Leave out notes about the character, such as a quantity, a level, or how it was gained.
+- Replace accented letters with plain ones, and write `&` as `and` and a `+` before a number as `plus`.
+- When the SRD has the option under a different name from the handbook, use the SRD's name in the id. `name` may show the other one.
+
+**The segments in the middle.** They say what an option belongs to:
+
+| What it is | Form |
+| --- | --- |
+| Subclass | `subclass/<class>/<subclass>` |
+| Class feature | `feature/<class>/<feature>` |
+| Subclass feature | `feature/<class>/<subclass>/<feature>` |
+| Species or creature trait | `trait/<species or creature>/<trait>` |
+| Pick from a feature's list | `option/<list>/<pick>` |
+
+Spells, feats, items and the other kinds need none. A feature gained again or improved at a later level keeps its one id. The new numbers are in `statistics` and `resources`.
+
+**One id however it was gained.** The Light spell has the same id from a class, a feat or an item. Its `source` or `origin` tells them apart. The class list picked for Magic Initiate goes in the `list` of its entry in `spellcasting.sources`, and a feat taken twice has two entries with different keys.
+
+**Before using `srd-5.2`, look the option up in the SRD.** It leaves out many handbook options, including most subclasses, backgrounds and feats. A feature or trait takes the prefix of the book it is printed in, so a handbook subclass of an SRD class is `phb-2024:subclass/fighter/example-subclass`.
+
+**Reprints and changes.** A reprint or an erratum keeps the id, and the source's `version` can say which printing was used. A new version that works differently, or your own variant, gets an id under its own source, and `basedOn` in `content` can name the original.
+
+**The id is not a citation.** It says what the option is. The book and page where you read it go in `citation` in `content`, even when that is not the source in the id.
 
 ### Your own words
 
@@ -155,6 +192,8 @@ Every kind may have a `note`. `other`, and words of your own, may use any of the
 [{ "pay": "spell-slot", "minimumSlotLevel": 1, "also": [{ "pay": "resource", "resource": "sorcery-points", "amount": 2 }] }]
 ```
 
+Section 5 says how this works for spells, under `spellcasting`.
+
 ### Origins
 
 An `origin` says what granted an entry:
@@ -164,6 +203,12 @@ An `origin` says what granted an entry:
 ```
 
 `characterLevel` is the total level at which it was gained. `entry` points to the `key` of one feat, option, feature, item, companion or form in this record. It is needed when the same feat was taken twice.
+
+The standard kinds are `class`, `subclass`, `species`, `background`, `feat`, `feature`, `spell`, `item`, `creature`, `creation` (a general rule of character creation) and `other` (such as a GM award). `spell` is for what a spell brought, such as a familiar:
+
+```json
+{ "kind": "spell", "id": "srd-5.2:spell/find-familiar" }
+```
 
 ### Keys
 
@@ -324,7 +369,18 @@ The kinds of weapon whose mastery property the character can use now. This is th
 
 `spells` lists every spell under the source it comes from. Under the 2024 rules a prepared spell belongs to one class and uses that class's ability, so a spell available through two sources appears twice.
 
-`prepared` is `chosen` for spells that count against the limit, `always` for those that do not, and `none` for the rest, such as unprepared spells in a spellbook. Cantrips have level 0 and no `prepared` field. A source may leave out `ability`, since some items cast spells without using the character's own. `costs` lists other ways to cast the spell, such as a free use from a feat.
+`prepared` is `chosen` for spells that count against the limit, `always` for those that do not, and `none` for the rest, such as unprepared spells in a spellbook. Cantrips have level 0 and no `prepared` field. A source may leave out `ability`, since some items cast spells without using the character's own.
+
+`costs` on a spell lists **every** way to pay for casting it, spell slots included. A spell from a feat that can be cast once for free, and after that with slots, has both:
+
+```json
+[{ "pay": "resource", "resource": "free-detect-magic" }, { "pay": "spell-slot", "minimumSlotLevel": 1 }]
+```
+
+- A spell that an item casts with its own charges lists only the charges. That tells a reader that slots cannot be used.
+- Give the slot's `minimumSlotLevel`, which is normally the level of the spell.
+- `costs` may be left out when there is nothing special to say: a leveled spell that is cast only with a slot of its level or higher, of either kind, or a cantrip that costs nothing.
+- Casting a spell as a Ritual uses no slot, and is not listed here. Neither are material components.
 
 Numbers of slots are in `statistics`. Slots spent are in `state`.
 
@@ -412,11 +468,23 @@ In `featureValues`, `value` is the number of dice when there is a `die`, so the 
 
 `attacks` is one flat list of the attacks the character normally uses. It is not split into saved equipment sets. The recommended practice:
 
-- Give each way of attacking its own entry. A dagger used in melee and a dagger thrown are two entries, because the range differs.
-- Set `type`, such as `melee-weapon` or `ranged-spell`. Many rulings depend on it.
+- Give each way of attacking its own entry. A dagger used in melee and a dagger thrown are two entries: the first has a `reach`, the second a `range`.
+- Set `type`, such as `melee-weapon` or `ranged-spell`. For a weapon it is the category the weapon belongs to, however it is used.
+- Set `mode` to `melee` or `ranged` for weapons, Unarmed Strikes and creature attacks. It says how this attack is made. `melee-spell` and `ranged-spell` already say it.
 - Set `ready` to true when the attack works with what is held now, and to false when the character must first draw or change something.
 - List weapon `properties` by reference, and the `mastery` only when the character can use it.
 - When a damage part lists several damage types, one of them is chosen.
+
+Rules can ask about the weapon or about the attack, so a record needs both answers:
+
+| Attack | `type` | `mode` |
+| --- | --- | --- |
+| Greatsword | `melee-weapon` | `melee` |
+| Javelin or handaxe, thrown | `melee-weapon` | `ranged` |
+| Dart, thrown | `ranged-weapon` | `ranged` |
+| Longbow | `ranged-weapon` | `ranged` |
+
+The Archery feat needs a Ranged weapon, so it helps the dart and not the thrown javelin. A rule about ranged attacks applies to both.
 
 An attack may have an attack bonus, a saving throw, or both. `effects` lists what else happens on a hit or a failed save, in the writer's own words. `armorClass` always describes what is worn and held now.
 
@@ -534,6 +602,7 @@ A consistent record meets all of these:
 - A skill or saving throw bonus differs from the modifier plus the proficiency, and has no derivation or adjustment.
 - A step in the derivation of an ability score goes beyond the permanent changes and names no `source`.
 - Current Hit Points, or spent dice, slots or pools, are above the maximum in force now. A maximum in `state.effective` counts.
+- A weapon attack has a `range` and no `mode`, so it is unclear whether it is a melee or a ranged attack.
 - Exhaustion is above 6, a count of Death Saving Throws is above 3, or the character is both dead and stable.
 
 `python scripts/validate.py record.json` checks structure and these rules, and prints the warnings. It is a check for this project's own files, not a rules engine.

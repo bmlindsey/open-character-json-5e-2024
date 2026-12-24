@@ -819,6 +819,14 @@
           {
             "pay": "resource",
             "resource": "free-hellish-rebuke"
+          },
+          {
+            "pay": "spell-slot",
+            "minimumSlotLevel": 1
+          },
+          {
+            "pay": "pact-slot",
+            "minimumSlotLevel": 1
           }
         ]
       },
@@ -834,6 +842,10 @@
           {
             "pay": "resource",
             "resource": "free-darkness"
+          },
+          {
+            "pay": "spell-slot",
+            "minimumSlotLevel": 2
           }
         ]
       }

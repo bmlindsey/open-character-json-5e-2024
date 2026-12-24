@@ -899,6 +899,10 @@
           {
             "pay": "resource",
             "resource": "free-feather-fall"
+          },
+          {
+            "pay": "spell-slot",
+            "minimumSlotLevel": 1
           }
         ]
       },
@@ -922,6 +926,10 @@
           {
             "pay": "resource",
             "resource": "free-detect-magic"
+          },
+          {
+            "pay": "spell-slot",
+            "minimumSlotLevel": 1
           }
         ]
       },
@@ -937,6 +945,10 @@
           {
             "pay": "resource",
             "resource": "free-misty-step"
+          },
+          {
+            "pay": "spell-slot",
+            "minimumSlotLevel": 2
           }
         ]
       }
@@ -2305,6 +2317,7 @@
           }
         ],
         "type": "melee-weapon",
+        "mode": "melee",
         "ready": true,
         "properties": [
           {
@@ -2321,6 +2334,75 @@
           }
         ],
         "reach": 5,
+        "mastery": {
+          "id": "srd-5.2:mastery/nick",
+          "name": "Nick"
+        }
+      },
+      {
+        "name": "Dagger, thrown",
+        "item": "dagger",
+        "ability": "dexterity",
+        "attackBonus": {
+          "value": 5,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Dexterity modifier",
+                "operation": "start",
+                "value": 2,
+                "input": "/statistics/abilities/dexterity/modifier/value"
+              },
+              {
+                "label": "Proficiency Bonus",
+                "operation": "add",
+                "value": 3,
+                "input": "/statistics/proficiencyBonus/value"
+              }
+            ]
+          }
+        },
+        "damage": [
+          {
+            "dice": "1d4",
+            "bonus": {
+              "value": 2,
+              "derivation": {
+                "steps": [
+                  {
+                    "label": "Dexterity modifier",
+                    "operation": "start",
+                    "value": 2,
+                    "input": "/statistics/abilities/dexterity/modifier/value"
+                  }
+                ]
+              }
+            },
+            "types": [
+              {
+                "id": "srd-5.2:damage-type/piercing",
+                "name": "Piercing"
+              }
+            ]
+          }
+        ],
+        "type": "melee-weapon",
+        "mode": "ranged",
+        "ready": true,
+        "properties": [
+          {
+            "id": "srd-5.2:weapon-property/finesse",
+            "name": "Finesse"
+          },
+          {
+            "id": "srd-5.2:weapon-property/light",
+            "name": "Light"
+          },
+          {
+            "id": "srd-5.2:weapon-property/thrown",
+            "name": "Thrown"
+          }
+        ],
         "range": {
           "normal": 20,
           "long": 60
@@ -2378,6 +2460,7 @@
           }
         ],
         "type": "ranged-weapon",
+        "mode": "ranged",
         "ready": false,
         "properties": [
           {

@@ -1143,7 +1143,7 @@
                 "items": {
                   "$ref": "#/$defs/cost"
                 },
-                "description": "Ways to pay for casting it other than its normal slot. Each entry is a separate choice."
+                "description": "Every way to pay for casting it, spell slots included. Each entry is a separate choice. May be left out when a leveled spell is cast only with a slot of its level or higher, or when a cantrip costs nothing."
               },
               "extensions": {
                 "$ref": "#/$defs/extensions",
@@ -3071,6 +3071,7 @@
                 "background",
                 "feat",
                 "feature",
+                "spell",
                 "item",
                 "creature",
                 "creation",
@@ -3081,7 +3082,7 @@
               "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
             }
           ],
-          "description": "What granted the entry. 'creation' is a general character creation rule; 'other' covers GM awards and training."
+          "description": "What granted the entry. 'spell' is for what a spell brought, such as a familiar; 'creation' is a general character creation rule; 'other' covers GM awards and training."
         },
         "id": {
           "$ref": "#/$defs/contentId",
@@ -3972,7 +3973,22 @@
               "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
             }
           ],
-          "description": "Kind of attack. A thrown melee weapon has two entries."
+          "description": "Kind of weapon or attack. 'melee-weapon' and 'ranged-weapon' say which category the weapon belongs to, not how it is used: a thrown javelin is a melee-weapon with the mode 'ranged'."
+        },
+        "mode": {
+          "type": "string",
+          "anyOf": [
+            {
+              "enum": [
+                "melee",
+                "ranged"
+              ]
+            },
+            {
+              "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          ],
+          "description": "Whether the attack is made as a melee or a ranged attack. Recommended for weapon attacks, Unarmed Strikes and creature attacks. A weapon that can do both has an entry for each."
         },
         "ready": {
           "type": "boolean",
