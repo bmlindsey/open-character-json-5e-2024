@@ -2574,6 +2574,10 @@
             }
           }
         },
+        "jumpDistances": {
+          "$ref": "#/$defs/jumpDistances",
+          "description": "Long Jump and High Jump distances."
+        },
         "senses": {
           "$ref": "#/$defs/senses",
           "description": "Senses."
@@ -4173,6 +4177,10 @@
             }
           }
         },
+        "jumpDistances": {
+          "$ref": "#/$defs/jumpDistances",
+          "description": "Long Jump and High Jump distances."
+        },
         "hitDice": {
           "type": "object",
           "minProperties": 1,
@@ -4674,6 +4682,90 @@
         },
         {
           "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+        }
+      ]
+    },
+    "jumpDistances": {
+      "type": "object",
+      "description": "How far it can jump, in feet, before the movement left and the space available are considered.",
+      "properties": {
+        "longJump": {
+          "type": "object",
+          "description": "Horizontal distance.",
+          "properties": {
+            "running": {
+              "$ref": "#/$defs/statistic",
+              "description": "Farthest distance, in feet, after the run-up."
+            },
+            "standing": {
+              "$ref": "#/$defs/statistic",
+              "description": "Farthest distance, in feet, without the run-up."
+            },
+            "extensions": {
+              "$ref": "#/$defs/extensions",
+              "description": "Application data."
+            }
+          },
+          "required": [
+            "running",
+            "standing"
+          ],
+          "additionalProperties": false
+        },
+        "highJump": {
+          "type": "object",
+          "description": "Height of the leap, without the reach of the arms.",
+          "properties": {
+            "running": {
+              "$ref": "#/$defs/statistic",
+              "description": "Farthest distance, in feet, after the run-up."
+            },
+            "standing": {
+              "$ref": "#/$defs/statistic",
+              "description": "Farthest distance, in feet, without the run-up."
+            },
+            "extensions": {
+              "$ref": "#/$defs/extensions",
+              "description": "Application data."
+            }
+          },
+          "required": [
+            "running",
+            "standing"
+          ],
+          "additionalProperties": false
+        },
+        "runUp": {
+          "$ref": "#/$defs/statistic",
+          "description": "Feet it must move immediately before a jump to use the running distances."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "additionalProperties": false,
+      "examples": [
+        {
+          "longJump": {
+            "running": {
+              "value": 15
+            },
+            "standing": {
+              "value": 7
+            }
+          },
+          "highJump": {
+            "running": {
+              "value": 5
+            },
+            "standing": {
+              "value": 2
+            }
+          },
+          "runUp": {
+            "value": 10
+          }
         }
       ]
     }

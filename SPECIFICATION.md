@@ -10,7 +10,7 @@ The format belongs to no application, and it can describe any 2024 character: an
 - Meaning is defined by this document. If the two conflict, that is a defect in one of them.
 - Complete records are in [`examples/`](https://github.com/bmlindsey/open-character-json-5e-2024/tree/main/examples).
 
-**Must**, **should** and **may** mark requirements, recommendations and permissions. Section 11 lists what was left out and why.
+**Must**, **should** and **may** mark requirements, recommendations and permissions. Bastions are not covered.
 
 **The lists in this document are recommendations, not limits.** Anyone may use their own books, kinds, words and data. Using the recommended names makes a record easier for other applications to read, and nothing more. Section 3 says how to add your own, and names the few things that are fixed.
 
@@ -328,7 +328,7 @@ Other shapes the character can take, such as Wild Shape forms, with the numbers 
 
 ### Creature statistics
 
-Companions and forms use the same `statistics` block, and its numbers have the same shape as the character's own, so each can have a derivation. Every field is optional. The recommended minimum is what a table needs to run a turn: `creatureType`, `size`, `armorClass`, `hitPointMaximum`, `speeds`, `abilities` and `attacks`.
+Companions and forms use the same `statistics` block, and its numbers have the same shape as the character's own, so each can have a derivation. Every field is optional, including `jumpDistances`, which matter for a form that jumps with its own Strength. The recommended minimum is what a table needs to run a turn: `creatureType`, `size`, `armorClass`, `hitPointMaximum`, `speeds`, `abilities` and `attacks`.
 
 - Use `attacks` for whatever rolls to hit, and for effects that deal damage on a failed save. What else happens goes in the attack's `effects`, in your own words.
 - Other traits, actions and reactions are listed by reference in `traits` and explained in `content`.
@@ -346,10 +346,25 @@ Companions and forms use the same `statistics` block, and its numbers have the s
 
 The finished numbers for the character as equipped and attuned now, before anything temporary. Always required: total level, Proficiency Bonus, all six scores and modifiers, all six saves, all 18 skills, Passive Perception, Hit Point maximum, Armor Class, Initiative, Speed and Hit Point Dice. Extra skills from homebrew may be added.
 
-The rest appear when they apply: senses, resistances and other defenses, spellcasting numbers for each source, slots, attunement limit, carrying capacity and attacks. A character with no spells leaves the spell fields out. Two of these matter most for judging a situation at the table:
+The rest appear when they apply: jump distances, senses, resistances and other defenses, spellcasting numbers for each source, slots, attunement limit, carrying capacity and attacks. A character with no spells leaves the spell fields out. Two of these matter most for judging a situation at the table:
 
 - `rollModifiers` lists lasting effects that are not a fixed bonus, such as Advantage on certain saving throws. `when` says in plain words when each applies.
 - `saveDcs` lists the Difficulty Classes of features that are not spells.
+
+`jumpDistances` holds the `running` and `standing` distances of a `longJump` and a `highJump`, in feet. `runUp` is how many feet the character must move immediately before a jump to use the running distances.
+
+```json
+{
+  "longJump": { "running": { "value": 15 }, "standing": { "value": 7 } },
+  "highJump": { "running": { "value": 5 }, "standing": { "value": 2 } },
+  "runUp": { "value": 10 }
+}
+```
+
+- The numbers are finished ones. A lasting feature that changes them, such as one that uses Dexterity in place of Strength or shortens the run-up, is already included and should appear in the derivation.
+- They say what the character is capable of, not what a particular turn allows. The movement left, the room for a run-up, obstacles and the landing belong to the situation.
+- `highJump` is the height of the leap. It does not include how far the character can reach above their head.
+- A temporary change, such as from a spell, goes in `state.effective`.
 
 `attacks` is one flat list of the attacks the character normally uses. It is not split into saved equipment sets. The recommended practice:
 
@@ -430,13 +445,15 @@ An extension must not change the meaning of a standard field, and a record must 
 
 ## 7. Versions
 
-The specification uses Semantic Versioning. A published version never changes.
+The specification uses Semantic Versioning. A released version never changes, and neither does the address of its schema. Version 0.1.0 is not released yet, so its schema may still change.
 
 | Change | From 1.0.0 onward | During 0.x |
 | --- | --- | --- |
 | Patch | Corrections only | Corrections only |
 | Minor | New optional fields only | May break records, with migration notes |
 | Major | May break records, with migration notes | |
+
+The recommended lists in sections 3 to 6 can grow in later versions without breaking any record.
 
 Each schema accepts only its own exact `schemaVersion`. A validator must therefore choose the schema by the version in the record. A reader may still open a newer record within the same major version. It should ignore fields it does not know and keep them when saving.
 
@@ -492,13 +509,3 @@ This section describes the project's policy. It is not legal advice.
 The rest of the record still works after the text is removed.
 
 **Names and marks.** The format does not use the game's trademarks in its name, and applications should not suggest that its publisher endorses them. The SRD permits the phrases "compatible with fifth edition" and "5E compatible".
-
-## 11. Settled choices
-
-Two things are left out on purpose: Bastions, and jump distances, which follow directly from Strength and movement.
-
-The choices left open in earlier drafts are settled:
-
-- **Schema address.** The schema's `$id` is its GitHub Pages address, and each version of the schema has a folder of its own. The file for 0.1.0 may still change until that version is released. After that, neither the address nor the file changes.
-- **Recommended lists.** The kinds, prefixes and field words in sections 3 to 6 can grow in later versions without breaking any file.
-- **Creature statistics.** The block in section 5 is optional, and its minimum is advice.
