@@ -15,7 +15,7 @@
     "lanternworks": {
       "name": "Lanternworks",
       "version": "1.0.0",
-      "license": "CC-BY-4.0",
+      "license": "MIT",
       "homebrew": true,
       "ruleset": "5e-2024"
     }

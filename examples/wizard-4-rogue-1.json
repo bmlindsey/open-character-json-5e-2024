@@ -23,7 +23,7 @@
     "lanternworks": {
       "name": "Lanternworks",
       "version": "1.0.0",
-      "license": "CC-BY-4.0",
+      "license": "MIT",
       "homebrew": true,
       "ruleset": "5e-2024"
     }
@@ -2272,7 +2272,7 @@
       "description": "Spend a charge and the lantern swallows every sound its light touches. Its 3 charges return at dawn.",
       "rights": {
         "basis": "original",
-        "license": "CC-BY-4.0"
+        "license": "MIT"
       }
     }
   },
