@@ -1,5 +1,5 @@
 {
-  "$schema": "../schemas/character.schema.json",
+  "$schema": "../schemas/0.1.0/character.schema.json",
   "format": "open-character-json",
   "schemaVersion": "0.1.0",
   "ruleset": "5e-2024",

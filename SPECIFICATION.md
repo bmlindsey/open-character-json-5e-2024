@@ -6,9 +6,9 @@ Open Character JSON is a file format for one fifth-edition player character unde
 
 The format belongs to no application, and it can describe any 2024 character: any class, subclass, species, feat, spell or item, from any book or from homebrew. This project publishes names and identifiers only, never rules text. Section 10 explains what is safe to publish and what may go in a private record.
 
-- Structure is defined by [`schemas/character.schema.json`](schemas/character.schema.json) (JSON Schema Draft 2020-12), where every field has a description.
+- Structure is defined by [`schemas/0.1.0/character.schema.json`](schemas/0.1.0/character.schema.json) (JSON Schema Draft 2020-12), where every field has a description.
 - Meaning is defined by this document. If the two conflict, that is a defect in one of them.
-- Complete records are in [`examples/`](examples/).
+- Complete records are in [`examples/`](https://github.com/bmlindsey/open-character-json-5e-2024/tree/main/examples).
 
 **Must**, **should** and **may** mark requirements, recommendations and permissions. Section 11 lists what was left out and why.
 
@@ -499,6 +499,6 @@ Two things are left out on purpose: Bastions, and jump distances, which follow d
 
 The choices left open in earlier drafts are settled:
 
-- **Schema address.** The schema's `$id` is its GitHub Pages address, which goes live with the first release and is permanent from then on.
+- **Schema address.** The schema's `$id` is its GitHub Pages address, and each version of the schema has a folder of its own. The file for 0.1.0 may still change until that version is released. After that, neither the address nor the file changes.
 - **Recommended lists.** The kinds, prefixes and field words in sections 3 to 6 can grow in later versions without breaking any file.
 - **Creature statistics.** The block in section 5 is optional, and its minimum is advice.
