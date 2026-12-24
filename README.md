@@ -5,7 +5,7 @@ An open JSON format for fifth-edition player characters under the 2024 rules. It
 - [`SPECIFICATION.md`](SPECIFICATION.md): what every section means
 - [`schemas/0.1.0/character.schema.json`](schemas/0.1.0/character.schema.json): the JSON Schema
 - [`examples/`](https://github.com/bmlindsey/open-character-json-5e-2024/tree/main/examples): a level 1 Fighter, a Wizard 4 / Rogue 1, a Sorcerer 3 / Warlock 2, and a level 7 character built entirely from homebrew
-- [`tests/`](https://github.com/bmlindsey/open-character-json-5e-2024/tree/main/tests): records that must fail, by structure (`invalid`) or by consistency (`semantic`)
+- [`tests/cases.json`](https://github.com/bmlindsey/open-character-json-5e-2024/blob/main/tests/cases.json): small changes to the examples, each with the finding it must give
 - [`CHANGELOG.md`](CHANGELOG.md) and [`NOTICE.md`](NOTICE.md)
 
 To check a record:

@@ -143,10 +143,11 @@
       "wisdom": 12,
       "charisma": 10
     },
-    "increases": [
+    "changes": [
       {
         "ability": "intelligence",
-        "amount": 2,
+        "operation": "add",
+        "value": 2,
         "maximum": 20,
         "origin": {
           "kind": "background",
@@ -155,7 +156,8 @@
       },
       {
         "ability": "constitution",
-        "amount": 1,
+        "operation": "add",
+        "value": 1,
         "maximum": 20,
         "origin": {
           "kind": "background",
@@ -164,7 +166,8 @@
       },
       {
         "ability": "intelligence",
-        "amount": 1,
+        "operation": "add",
+        "value": 1,
         "maximum": 20,
         "origin": {
           "kind": "feat",
@@ -175,7 +178,8 @@
       },
       {
         "ability": "wisdom",
-        "amount": 1,
+        "operation": "add",
+        "value": 1,
         "maximum": 20,
         "origin": {
           "kind": "feat",
@@ -1175,7 +1179,30 @@
             ]
           }
         },
-        "modifier": -1
+        "modifier": {
+          "value": -1,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Strength score",
+                "operation": "start",
+                "value": 8,
+                "input": "/statistics/abilities/strength/score/value"
+              },
+              {
+                "label": "Fixed amount",
+                "operation": "subtract",
+                "value": 10
+              },
+              {
+                "label": "Halve",
+                "operation": "divide",
+                "value": 2,
+                "round": "down"
+              }
+            ]
+          }
+        }
       },
       "dexterity": {
         "score": {
@@ -1191,7 +1218,30 @@
             ]
           }
         },
-        "modifier": 2
+        "modifier": {
+          "value": 2,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Dexterity score",
+                "operation": "start",
+                "value": 14,
+                "input": "/statistics/abilities/dexterity/score/value"
+              },
+              {
+                "label": "Fixed amount",
+                "operation": "subtract",
+                "value": 10
+              },
+              {
+                "label": "Halve",
+                "operation": "divide",
+                "value": 2,
+                "round": "down"
+              }
+            ]
+          }
+        }
       },
       "constitution": {
         "score": {
@@ -1208,12 +1258,35 @@
                 "label": "Background increase",
                 "operation": "add",
                 "value": 1,
-                "input": "/abilities/increases/1/amount"
+                "input": "/abilities/changes/1/value"
               }
             ]
           }
         },
-        "modifier": 2
+        "modifier": {
+          "value": 2,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Constitution score",
+                "operation": "start",
+                "value": 14,
+                "input": "/statistics/abilities/constitution/score/value"
+              },
+              {
+                "label": "Fixed amount",
+                "operation": "subtract",
+                "value": 10
+              },
+              {
+                "label": "Halve",
+                "operation": "divide",
+                "value": 2,
+                "round": "down"
+              }
+            ]
+          }
+        }
       },
       "intelligence": {
         "score": {
@@ -1230,18 +1303,41 @@
                 "label": "Background increase",
                 "operation": "add",
                 "value": 2,
-                "input": "/abilities/increases/0/amount"
+                "input": "/abilities/changes/0/value"
               },
               {
                 "label": "Ability Score Improvement",
                 "operation": "add",
                 "value": 1,
-                "input": "/abilities/increases/2/amount"
+                "input": "/abilities/changes/2/value"
               }
             ]
           }
         },
-        "modifier": 4
+        "modifier": {
+          "value": 4,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Intelligence score",
+                "operation": "start",
+                "value": 18,
+                "input": "/statistics/abilities/intelligence/score/value"
+              },
+              {
+                "label": "Fixed amount",
+                "operation": "subtract",
+                "value": 10
+              },
+              {
+                "label": "Halve",
+                "operation": "divide",
+                "value": 2,
+                "round": "down"
+              }
+            ]
+          }
+        }
       },
       "wisdom": {
         "score": {
@@ -1258,12 +1354,35 @@
                 "label": "Ability Score Improvement",
                 "operation": "add",
                 "value": 1,
-                "input": "/abilities/increases/3/amount"
+                "input": "/abilities/changes/3/value"
               }
             ]
           }
         },
-        "modifier": 1
+        "modifier": {
+          "value": 1,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Wisdom score",
+                "operation": "start",
+                "value": 13,
+                "input": "/statistics/abilities/wisdom/score/value"
+              },
+              {
+                "label": "Fixed amount",
+                "operation": "subtract",
+                "value": 10
+              },
+              {
+                "label": "Halve",
+                "operation": "divide",
+                "value": 2,
+                "round": "down"
+              }
+            ]
+          }
+        }
       },
       "charisma": {
         "score": {
@@ -1279,7 +1398,30 @@
             ]
           }
         },
-        "modifier": 0
+        "modifier": {
+          "value": 0,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Charisma score",
+                "operation": "start",
+                "value": 10,
+                "input": "/statistics/abilities/charisma/score/value"
+              },
+              {
+                "label": "Fixed amount",
+                "operation": "subtract",
+                "value": 10
+              },
+              {
+                "label": "Halve",
+                "operation": "divide",
+                "value": 2,
+                "round": "down"
+              }
+            ]
+          }
+        }
       }
     },
     "savingThrows": {
@@ -1291,7 +1433,7 @@
               "label": "Strength modifier",
               "operation": "start",
               "value": -1,
-              "input": "/statistics/abilities/strength/modifier"
+              "input": "/statistics/abilities/strength/modifier/value"
             },
             {
               "label": "Cloak of Protection",
@@ -1314,7 +1456,7 @@
               "label": "Dexterity modifier",
               "operation": "start",
               "value": 2,
-              "input": "/statistics/abilities/dexterity/modifier"
+              "input": "/statistics/abilities/dexterity/modifier/value"
             },
             {
               "label": "Cloak of Protection",
@@ -1337,7 +1479,7 @@
               "label": "Constitution modifier",
               "operation": "start",
               "value": 2,
-              "input": "/statistics/abilities/constitution/modifier"
+              "input": "/statistics/abilities/constitution/modifier/value"
             },
             {
               "label": "Cloak of Protection",
@@ -1360,7 +1502,7 @@
               "label": "Intelligence modifier",
               "operation": "start",
               "value": 4,
-              "input": "/statistics/abilities/intelligence/modifier"
+              "input": "/statistics/abilities/intelligence/modifier/value"
             },
             {
               "label": "Proficiency Bonus",
@@ -1389,7 +1531,7 @@
               "label": "Wisdom modifier",
               "operation": "start",
               "value": 1,
-              "input": "/statistics/abilities/wisdom/modifier"
+              "input": "/statistics/abilities/wisdom/modifier/value"
             },
             {
               "label": "Proficiency Bonus",
@@ -1418,7 +1560,7 @@
               "label": "Charisma modifier",
               "operation": "start",
               "value": 0,
-              "input": "/statistics/abilities/charisma/modifier"
+              "input": "/statistics/abilities/charisma/modifier/value"
             },
             {
               "label": "Cloak of Protection",
@@ -1445,7 +1587,7 @@
               "label": "Dexterity modifier",
               "operation": "start",
               "value": 2,
-              "input": "/statistics/abilities/dexterity/modifier"
+              "input": "/statistics/abilities/dexterity/modifier/value"
             }
           ]
         }
@@ -1460,7 +1602,7 @@
               "label": "Wisdom modifier",
               "operation": "start",
               "value": 1,
-              "input": "/statistics/abilities/wisdom/modifier"
+              "input": "/statistics/abilities/wisdom/modifier/value"
             }
           ]
         }
@@ -1475,7 +1617,7 @@
               "label": "Intelligence modifier",
               "operation": "start",
               "value": 4,
-              "input": "/statistics/abilities/intelligence/modifier"
+              "input": "/statistics/abilities/intelligence/modifier/value"
             },
             {
               "label": "Proficiency Bonus, doubled by Expertise",
@@ -1495,7 +1637,7 @@
               "label": "Strength modifier",
               "operation": "start",
               "value": -1,
-              "input": "/statistics/abilities/strength/modifier"
+              "input": "/statistics/abilities/strength/modifier/value"
             }
           ]
         }
@@ -1510,7 +1652,7 @@
               "label": "Charisma modifier",
               "operation": "start",
               "value": 0,
-              "input": "/statistics/abilities/charisma/modifier"
+              "input": "/statistics/abilities/charisma/modifier/value"
             }
           ]
         }
@@ -1525,7 +1667,7 @@
               "label": "Intelligence modifier",
               "operation": "start",
               "value": 4,
-              "input": "/statistics/abilities/intelligence/modifier"
+              "input": "/statistics/abilities/intelligence/modifier/value"
             },
             {
               "label": "Proficiency Bonus",
@@ -1546,7 +1688,7 @@
               "label": "Wisdom modifier",
               "operation": "start",
               "value": 1,
-              "input": "/statistics/abilities/wisdom/modifier"
+              "input": "/statistics/abilities/wisdom/modifier/value"
             },
             {
               "label": "Proficiency Bonus",
@@ -1567,7 +1709,7 @@
               "label": "Charisma modifier",
               "operation": "start",
               "value": 0,
-              "input": "/statistics/abilities/charisma/modifier"
+              "input": "/statistics/abilities/charisma/modifier/value"
             }
           ]
         }
@@ -1582,7 +1724,7 @@
               "label": "Intelligence modifier",
               "operation": "start",
               "value": 4,
-              "input": "/statistics/abilities/intelligence/modifier"
+              "input": "/statistics/abilities/intelligence/modifier/value"
             },
             {
               "label": "Proficiency Bonus, doubled by Expertise",
@@ -1602,7 +1744,7 @@
               "label": "Wisdom modifier",
               "operation": "start",
               "value": 1,
-              "input": "/statistics/abilities/wisdom/modifier"
+              "input": "/statistics/abilities/wisdom/modifier/value"
             }
           ]
         }
@@ -1617,7 +1759,7 @@
               "label": "Intelligence modifier",
               "operation": "start",
               "value": 4,
-              "input": "/statistics/abilities/intelligence/modifier"
+              "input": "/statistics/abilities/intelligence/modifier/value"
             }
           ]
         }
@@ -1632,7 +1774,7 @@
               "label": "Wisdom modifier",
               "operation": "start",
               "value": 1,
-              "input": "/statistics/abilities/wisdom/modifier"
+              "input": "/statistics/abilities/wisdom/modifier/value"
             },
             {
               "label": "Proficiency Bonus",
@@ -1653,7 +1795,7 @@
               "label": "Charisma modifier",
               "operation": "start",
               "value": 0,
-              "input": "/statistics/abilities/charisma/modifier"
+              "input": "/statistics/abilities/charisma/modifier/value"
             }
           ]
         }
@@ -1668,7 +1810,7 @@
               "label": "Charisma modifier",
               "operation": "start",
               "value": 0,
-              "input": "/statistics/abilities/charisma/modifier"
+              "input": "/statistics/abilities/charisma/modifier/value"
             }
           ]
         }
@@ -1683,7 +1825,7 @@
               "label": "Intelligence modifier",
               "operation": "start",
               "value": 4,
-              "input": "/statistics/abilities/intelligence/modifier"
+              "input": "/statistics/abilities/intelligence/modifier/value"
             }
           ]
         }
@@ -1698,7 +1840,7 @@
               "label": "Dexterity modifier",
               "operation": "start",
               "value": 2,
-              "input": "/statistics/abilities/dexterity/modifier"
+              "input": "/statistics/abilities/dexterity/modifier/value"
             }
           ]
         }
@@ -1713,7 +1855,7 @@
               "label": "Dexterity modifier",
               "operation": "start",
               "value": 2,
-              "input": "/statistics/abilities/dexterity/modifier"
+              "input": "/statistics/abilities/dexterity/modifier/value"
             },
             {
               "label": "Proficiency Bonus, doubled by Expertise",
@@ -1733,7 +1875,7 @@
               "label": "Wisdom modifier",
               "operation": "start",
               "value": 1,
-              "input": "/statistics/abilities/wisdom/modifier"
+              "input": "/statistics/abilities/wisdom/modifier/value"
             }
           ]
         }
@@ -1817,7 +1959,7 @@
             "label": "Dexterity modifier",
             "operation": "add",
             "value": 2,
-            "input": "/statistics/abilities/dexterity/modifier"
+            "input": "/statistics/abilities/dexterity/modifier/value"
           },
           {
             "label": "Cloak of Protection",
@@ -1847,7 +1989,7 @@
             "label": "Dexterity modifier",
             "operation": "start",
             "value": 2,
-            "input": "/statistics/abilities/dexterity/modifier"
+            "input": "/statistics/abilities/dexterity/modifier/value"
           }
         ]
       }
@@ -1907,7 +2049,7 @@
                 "label": "Strength modifier",
                 "operation": "add",
                 "value": -1,
-                "input": "/statistics/abilities/strength/modifier"
+                "input": "/statistics/abilities/strength/modifier/value"
               }
             ]
           }
@@ -1937,7 +2079,9 @@
       }
     },
     "senses": {
-      "darkvision": 60
+      "darkvision": {
+        "value": 60
+      }
     },
     "hitDice": {
       "d6": 4,
@@ -1959,7 +2103,7 @@
                 "label": "Intelligence modifier",
                 "operation": "add",
                 "value": 4,
-                "input": "/statistics/abilities/intelligence/modifier"
+                "input": "/statistics/abilities/intelligence/modifier/value"
               },
               {
                 "label": "Proficiency Bonus",
@@ -1978,7 +2122,7 @@
                 "label": "Intelligence modifier",
                 "operation": "start",
                 "value": 4,
-                "input": "/statistics/abilities/intelligence/modifier"
+                "input": "/statistics/abilities/intelligence/modifier/value"
               },
               {
                 "label": "Proficiency Bonus",
@@ -2005,7 +2149,7 @@
                 "label": "Intelligence modifier",
                 "operation": "add",
                 "value": 4,
-                "input": "/statistics/abilities/intelligence/modifier"
+                "input": "/statistics/abilities/intelligence/modifier/value"
               },
               {
                 "label": "Proficiency Bonus",
@@ -2024,7 +2168,7 @@
                 "label": "Intelligence modifier",
                 "operation": "start",
                 "value": 4,
-                "input": "/statistics/abilities/intelligence/modifier"
+                "input": "/statistics/abilities/intelligence/modifier/value"
               },
               {
                 "label": "Proficiency Bonus",
@@ -2051,7 +2195,7 @@
                 "label": "Intelligence modifier",
                 "operation": "add",
                 "value": 4,
-                "input": "/statistics/abilities/intelligence/modifier"
+                "input": "/statistics/abilities/intelligence/modifier/value"
               },
               {
                 "label": "Proficiency Bonus",
@@ -2070,7 +2214,7 @@
                 "label": "Intelligence modifier",
                 "operation": "start",
                 "value": 4,
-                "input": "/statistics/abilities/intelligence/modifier"
+                "input": "/statistics/abilities/intelligence/modifier/value"
               },
               {
                 "label": "Proficiency Bonus",
@@ -2084,11 +2228,34 @@
       }
     ],
     "spellSlots": {
-      "1": 4,
-      "2": 3
+      "1": {
+        "value": 4
+      },
+      "2": {
+        "value": 3
+      }
     },
-    "attunementLimit": 3,
-    "carryingCapacity": 120,
+    "attunementLimit": {
+      "value": 3
+    },
+    "carryingCapacity": {
+      "value": 120,
+      "derivation": {
+        "steps": [
+          {
+            "label": "Strength score",
+            "operation": "start",
+            "value": 8,
+            "input": "/statistics/abilities/strength/score/value"
+          },
+          {
+            "label": "Pounds per point for a Medium creature",
+            "operation": "multiply",
+            "value": 15
+          }
+        ]
+      }
+    },
     "attacks": [
       {
         "name": "Dagger",
@@ -2102,7 +2269,7 @@
                 "label": "Dexterity modifier",
                 "operation": "start",
                 "value": 2,
-                "input": "/statistics/abilities/dexterity/modifier"
+                "input": "/statistics/abilities/dexterity/modifier/value"
               },
               {
                 "label": "Proficiency Bonus",
@@ -2124,7 +2291,7 @@
                     "label": "Dexterity modifier",
                     "operation": "start",
                     "value": 2,
-                    "input": "/statistics/abilities/dexterity/modifier"
+                    "input": "/statistics/abilities/dexterity/modifier/value"
                   }
                 ]
               }
@@ -2175,7 +2342,7 @@
                 "label": "Dexterity modifier",
                 "operation": "start",
                 "value": 2,
-                "input": "/statistics/abilities/dexterity/modifier"
+                "input": "/statistics/abilities/dexterity/modifier/value"
               },
               {
                 "label": "Proficiency Bonus",
@@ -2197,7 +2364,7 @@
                     "label": "Dexterity modifier",
                     "operation": "start",
                     "value": 2,
-                    "input": "/statistics/abilities/dexterity/modifier"
+                    "input": "/statistics/abilities/dexterity/modifier/value"
                   }
                 ]
               }
@@ -2246,7 +2413,7 @@
                 "label": "Intelligence modifier",
                 "operation": "start",
                 "value": 4,
-                "input": "/statistics/abilities/intelligence/modifier"
+                "input": "/statistics/abilities/intelligence/modifier/value"
               },
               {
                 "label": "Proficiency Bonus",
@@ -2276,6 +2443,32 @@
         },
         "range": {
           "normal": 120
+        }
+      }
+    ],
+    "featureValues": [
+      {
+        "ref": {
+          "id": "srd-5.2:feature/rogue/sneak-attack",
+          "name": "Sneak Attack"
+        },
+        "value": 1,
+        "die": "d6",
+        "derivation": {
+          "steps": [
+            {
+              "label": "Rogue level",
+              "operation": "start",
+              "value": 1,
+              "input": "/progression/classes/1/level"
+            },
+            {
+              "label": "One die for every two levels",
+              "operation": "divide",
+              "value": 2,
+              "round": "up"
+            }
+          ]
         }
       }
     ]
