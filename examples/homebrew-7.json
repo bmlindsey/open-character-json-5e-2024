@@ -614,6 +614,32 @@
           "amount": "all"
         }
       ]
+    },
+    {
+      "key": "hound-toll",
+      "ref": {
+        "id": "tidebound:trait/bell-hound/shattering-toll",
+        "name": "Shattering Toll"
+      },
+      "origin": {
+        "kind": "creature",
+        "id": "tidebound:creature/bell-hound",
+        "entry": "hound"
+      },
+      "maximum": {
+        "value": 1
+      },
+      "unit": "use",
+      "recovery": [
+        {
+          "on": "turn",
+          "amount": "all",
+          "roll": {
+            "die": "d6",
+            "minimum": 5
+          }
+        }
+      ]
     }
   ],
   "equipment": {
@@ -667,6 +693,12 @@
         "id": "tidebound:subclass/bellwarden/keeper-of-the-drowned-bell",
         "characterLevel": 3
       },
+      "selected": [
+        {
+          "value": "bronze",
+          "name": "Bronze casting"
+        }
+      ],
       "statistics": {
         "creatureType": {
           "id": "srd-5.2:creature-type/construct",
@@ -703,21 +735,61 @@
             ]
           }
         },
-        "hitPoints": 22,
+        "hitDice": {
+          "d8": 7
+        },
         "speeds": {
-          "walk": 40,
-          "swim": 40
+          "walk": {
+            "value": 40
+          },
+          "swim": {
+            "value": 40
+          }
         },
         "abilities": {
           "strength": {
-            "score": 14,
+            "score": {
+              "value": 14
+            },
             "modifier": 2
           },
           "dexterity": {
-            "score": 12,
+            "score": {
+              "value": 12
+            },
             "modifier": 1
           }
         },
+        "savingThrows": {
+          "dexterity": {
+            "value": 4,
+            "derivation": {
+              "steps": [
+                {
+                  "label": "Dexterity modifier",
+                  "operation": "start",
+                  "value": 1,
+                  "input": "/companions/0/statistics/abilities/dexterity/modifier"
+                },
+                {
+                  "label": "Proficiency Bonus",
+                  "operation": "add",
+                  "value": 3,
+                  "input": "/statistics/proficiencyBonus/value"
+                }
+              ]
+            }
+          }
+        },
+        "languages": [
+          {
+            "ref": {
+              "id": "srd-5.2:language/common",
+              "name": "Common"
+            },
+            "speaks": false
+          }
+        ],
         "senses": {
           "darkvision": 60
         },
@@ -734,6 +806,7 @@
         "attacks": [
           {
             "name": "Bronze Bite",
+            "type": "other",
             "attackBonus": {
               "value": 5
             },
@@ -750,6 +823,39 @@
                     "name": "Piercing"
                   }
                 ]
+              }
+            ]
+          },
+          {
+            "name": "Shattering Toll",
+            "type": "save",
+            "save": {
+              "ability": "constitution",
+              "dc": 13,
+              "onSuccess": "half-damage"
+            },
+            "area": {
+              "shape": "emanation",
+              "size": 10
+            },
+            "damage": [
+              {
+                "dice": "2d6",
+                "types": [
+                  {
+                    "id": "srd-5.2:damage-type/thunder",
+                    "name": "Thunder"
+                  }
+                ]
+              }
+            ],
+            "effects": [
+              "Creatures that fail cannot hear until the hound's next turn."
+            ],
+            "costs": [
+              {
+                "pay": "resource",
+                "resource": "hound-toll"
               }
             ]
           }
@@ -788,8 +894,12 @@
           "value": 59
         },
         "speeds": {
-          "walk": 30,
-          "swim": 60
+          "walk": {
+            "value": 30
+          },
+          "swim": {
+            "value": 60
+          }
         },
         "defenses": {
           "resistances": [
@@ -1636,11 +1746,37 @@
       {
         "resource": "undertow",
         "spent": 1
+      },
+      {
+        "resource": "hound-toll",
+        "spent": 1
       }
     ],
     "activeForm": {
-      "form": "undertow-form"
+      "form": "undertow-form",
+      "ends": "After 10 minutes"
     },
+    "companions": [
+      {
+        "companion": "hound",
+        "hitPoints": {
+          "current": 22,
+          "temporary": 5
+        },
+        "hitDiceSpent": {
+          "d8": 2
+        },
+        "conditions": [
+          {
+            "ref": {
+              "id": "srd-5.2:condition/prone",
+              "name": "Prone"
+            },
+            "cause": "Knocked over by a wave"
+          }
+        ]
+      }
+    ],
     "activeEffects": [
       {
         "name": "Harbor blessing",

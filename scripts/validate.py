@@ -94,7 +94,7 @@ def consistency(doc):
         check(keys.get(key, "").startswith(section), path, f"no entry in {section or 'the record'} has key '{key}'")
 
     for path, obj in objects:
-        for field, section in (("entry", ""), ("containedIn", "/equipment/items"), ("item", "/equipment/items"), ("resource", "/resources"), ("form", "/forms")):
+        for field, section in (("entry", ""), ("containedIn", "/equipment/items"), ("item", "/equipment/items"), ("resource", "/resources"), ("form", "/forms"), ("companion", "/companions"), ("carriedBy", "/companions")):
             if isinstance(obj.get(field), str):
                 points_to(f"{path}/{field}", obj[field], section)
         if isinstance(obj.get("source"), str):
@@ -144,6 +144,12 @@ def consistency(doc):
                 if rise["ability"] == ability:
                     total = max(total, min(total + rise["amount"], rise["maximum"]))
             check(total == score, path, f"base and increases give {total}, score is {score}")
+
+    for section in ("companions", "forms"):
+        for index, creature in enumerate(doc.get(section, [])):
+            for ability, entry in creature.get("statistics", {}).get("abilities", {}).items():
+                if ability in ABILITIES:
+                    check(entry["modifier"] == (entry["score"]["value"] - 10) // 2, f"/{section}/{index}/statistics/abilities/{ability}", "modifier does not fit the score")
 
     # Spellcasting and containers
     sources = {s["key"] for s in doc.get("spellcasting", {}).get("sources", [])}

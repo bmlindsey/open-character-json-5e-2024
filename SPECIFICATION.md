@@ -10,7 +10,7 @@ The format belongs to no application, and it can describe any 2024 character: an
 - Meaning is defined by this document. If the two conflict, that is a defect in one of them.
 - Complete records are in [`examples/`](examples/).
 
-**Must**, **should** and **may** mark requirements, recommendations and permissions. Section 11 lists what is still open.
+**Must**, **should** and **may** mark requirements, recommendations and permissions. Section 11 lists what was left out and why.
 
 **The lists in this document are recommendations, not limits.** Anyone may use their own books, kinds, words and data. Using the recommended names makes a record easier for other applications to read, and nothing more. Section 3 says how to add your own, and names the few things that are fixed.
 
@@ -155,11 +155,11 @@ An `origin` says what granted an entry:
 { "kind": "feat", "id": "srd-5.2:feat/magic-initiate", "characterLevel": 1, "entry": "magic-initiate" }
 ```
 
-`characterLevel` is the total level at which it was gained. `entry` points to the `key` of one feat, option or item in this record. It is needed when the same feat was taken twice.
+`characterLevel` is the total level at which it was gained. `entry` points to the `key` of one feat, option, item, companion or form in this record. It is needed when the same feat was taken twice.
 
 ### Keys
 
-A `key` is a name that is local to the record and unique within it. Fields that hold a key: `entry`, `containedIn`, `item`, `resource` (also inside a cost), `form`, and `source` inside `spellcasting` and `state.concentration`.
+A `key` is a name that is local to the record and unique within it. Fields that hold a key: `entry`, `containedIn`, `item`, `resource` (also inside a cost), `form`, `companion`, `carriedBy`, and `source` inside `spellcasting` and `state.concentration`.
 
 ### Statistics and derivations
 
@@ -324,13 +324,27 @@ Some uses can also be bought back by spending something else. That is a recovery
 
 ### `companions`
 
-Familiars, mounts, summoned creatures and other companions, by name and reference. `statistics` holds the creature's numbers, for characters whose play depends on it, such as a Ranger with an animal companion. `document` can point to a full record elsewhere.
+Familiars, mounts, summoned creatures and other companions, by name and reference. `statistics` holds the creature's finished numbers, for characters whose play depends on it, such as a Ranger with an animal companion. `document` can point to a full record elsewhere.
+
+`selected` holds picks made when the creature was gained or summoned, such as a variant or a damage type. `slotLevel` is the level of the spell slot that summoned it, when its numbers depend on that. Its Hit Points now, spent Hit Point Dice and conditions are in `state.companions`. An item it carries has `carriedBy`.
 
 ### `forms`
 
-Other shapes the character can take, such as Wild Shape forms, with the numbers used while in that shape. `state.activeForm` holds the key of the form in use.
+Other shapes the character can take, such as Wild Shape forms, with the numbers used while in that shape. `state.activeForm` holds the key of the form in use. `retained` says what the character keeps while in it. The numbers are the finished ones, after the character's own scores, proficiencies and Armor Class have been taken into account. They are not a copy of the creature's own numbers.
 
-Companions and forms use the same `statistics` block. Every field in it is optional. The recommended minimum is what a table needs to run a turn: `creatureType`, `size`, `armorClass`, `hitPointMaximum`, `speeds`, `abilities` and `attacks`. Traits are listed by reference and explained in `content`. For a form, `retained` says what the character keeps while in it.
+### Creature statistics
+
+Companions and forms use the same `statistics` block, and its numbers have the same shape as the character's own, so each can have a derivation. Every field is optional. The recommended minimum is what a table needs to run a turn: `creatureType`, `size`, `armorClass`, `hitPointMaximum`, `speeds`, `abilities` and `attacks`.
+
+- Use `attacks` for whatever rolls to hit, and for effects that deal damage on a failed save. What else happens goes in the attack's `effects`, in your own words.
+- Other traits, actions and reactions are listed by reference in `traits` and explained in `content`.
+- An ability with limited uses gets a pool in the top-level `resources`, with an origin of kind `creature`. An attack points to the pool through `costs`. For a trait, the pool's own `ref` names the trait. An ability that may come back on a die roll has a `roll` in its recovery:
+
+```json
+[{ "on": "turn", "amount": "all", "roll": { "die": "d6", "minimum": 5 } }]
+```
+
+- A language the creature understands but cannot speak has `"speaks": false`.
 
 ## 6. Sections: numbers and play
 
@@ -351,7 +365,7 @@ The rest appear when they apply: senses, resistances and other defenses, spellca
 - List weapon `properties` by reference, and the `mastery` only when the character can use it.
 - When a damage part lists several damage types, one of them is chosen.
 
-An attack may have an attack bonus, a saving throw, or both. `armorClass` always describes what is worn and held now.
+An attack may have an attack bonus, a saving throw, or both. `effects` lists what else happens on a hit or a failed save, in the writer's own words. `armorClass` always describes what is worn and held now.
 
 Skill entries hold `ability`, `training`, `value` and an optional `derivation`. `ability` is the one normally used for the skill.
 
@@ -369,6 +383,7 @@ Everything that changes during play. A record without `state` says nothing about
 - `spellSlots.created` counts extra slots made by a feature, such as a Sorcerer's, that have not been spent.
 - `activeEffects` lists temporary effects that are not conditions, such as Rage or a spell on the character, with any change to rolls.
 - A pool in `resources` can hold `rolls`: dice that were rolled earlier and kept for later use.
+- `companions` holds the current Hit Points, conditions and effects of each companion.
 - `effective` lists current values that differ from `statistics`, for example Speed under Exhaustion. For current play, `effective` wins over `statistics`.
 - `recordedAt` and `note` say which moment the state describes.
 
@@ -484,14 +499,12 @@ The rest of the record still works after the text is removed.
 
 **Names and marks.** The format does not use the game's trademarks in its name, and applications should not suggest that its publisher endorses them. The SRD permits the phrases "compatible with fifth edition" and "5E compatible".
 
-## 11. Open choices
+## 11. Settled choices
 
 Two things are left out on purpose: Bastions, and jump distances, which follow directly from Strength and movement.
 
-Two choices are settled. The schema's `$id` is its GitHub Pages address, which goes live with the first release and is permanent from then on. The kinds, prefixes and field words in sections 3 to 6 are the recommended lists. They can grow in later versions without breaking any file.
+The choices left open in earlier drafts are settled:
 
-One choice is still open:
-
-| Topic | What this draft does | What would settle it |
-| --- | --- | --- |
-| Creature statistics | The minimum in section 5 is advice, not a rule | Use with real companions and forms |
+- **Schema address.** The schema's `$id` is its GitHub Pages address, which goes live with the first release and is permanent from then on.
+- **Recommended lists.** The kinds, prefixes and field words in sections 3 to 6 can grow in later versions without breaking any file.
+- **Creature statistics.** The block in section 5 is optional, and its minimum is advice.
