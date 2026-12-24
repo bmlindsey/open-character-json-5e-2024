@@ -1857,6 +1857,85 @@
         "value": 30
       }
     },
+    "jumpDistances": {
+      "longJump": {
+        "running": {
+          "value": 8,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Strength score",
+                "operation": "start",
+                "value": 8,
+                "input": "/statistics/abilities/strength/score/value"
+              }
+            ],
+            "explanation": "With a run-up, a Long Jump covers as many feet as the Strength score."
+          }
+        },
+        "standing": {
+          "value": 4,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Running distance",
+                "operation": "start",
+                "value": 8,
+                "input": "/statistics/jumpDistances/longJump/running/value"
+              },
+              {
+                "label": "Half without a run-up",
+                "operation": "multiply",
+                "value": 0.5,
+                "round": "down"
+              }
+            ]
+          }
+        }
+      },
+      "highJump": {
+        "running": {
+          "value": 2,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Base height",
+                "operation": "start",
+                "value": 3
+              },
+              {
+                "label": "Strength modifier",
+                "operation": "add",
+                "value": -1,
+                "input": "/statistics/abilities/strength/modifier"
+              }
+            ]
+          }
+        },
+        "standing": {
+          "value": 1,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Running distance",
+                "operation": "start",
+                "value": 2,
+                "input": "/statistics/jumpDistances/highJump/running/value"
+              },
+              {
+                "label": "Half without a run-up",
+                "operation": "multiply",
+                "value": 0.5,
+                "round": "down"
+              }
+            ]
+          }
+        }
+      },
+      "runUp": {
+        "value": 10
+      }
+    },
     "senses": {
       "darkvision": 60
     },

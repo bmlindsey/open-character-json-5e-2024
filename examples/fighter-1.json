@@ -1125,6 +1125,85 @@
         "value": 35
       }
     },
+    "jumpDistances": {
+      "longJump": {
+        "running": {
+          "value": 17,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Strength score",
+                "operation": "start",
+                "value": 17,
+                "input": "/statistics/abilities/strength/score/value"
+              }
+            ],
+            "explanation": "With a run-up, a Long Jump covers as many feet as the Strength score."
+          }
+        },
+        "standing": {
+          "value": 8,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Running distance",
+                "operation": "start",
+                "value": 17,
+                "input": "/statistics/jumpDistances/longJump/running/value"
+              },
+              {
+                "label": "Half without a run-up",
+                "operation": "multiply",
+                "value": 0.5,
+                "round": "down"
+              }
+            ]
+          }
+        }
+      },
+      "highJump": {
+        "running": {
+          "value": 6,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Base height",
+                "operation": "start",
+                "value": 3
+              },
+              {
+                "label": "Strength modifier",
+                "operation": "add",
+                "value": 3,
+                "input": "/statistics/abilities/strength/modifier"
+              }
+            ]
+          }
+        },
+        "standing": {
+          "value": 3,
+          "derivation": {
+            "steps": [
+              {
+                "label": "Running distance",
+                "operation": "start",
+                "value": 6,
+                "input": "/statistics/jumpDistances/highJump/running/value"
+              },
+              {
+                "label": "Half without a run-up",
+                "operation": "multiply",
+                "value": 0.5,
+                "round": "down"
+              }
+            ]
+          }
+        }
+      },
+      "runUp": {
+        "value": 10
+      }
+    },
     "hitDice": {
       "d10": 1
     },
