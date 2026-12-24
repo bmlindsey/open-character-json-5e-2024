@@ -27,7 +27,7 @@ The format belongs to no application, and it can describe any 2024 character: an
 | `species` | yes | Species and size |
 | `background` | yes | Background |
 | `progression` | yes | Classes, levels, subclasses, experience, level history |
-| `abilities` | | Base scores and each increase |
+| `abilities` | | Base scores and each permanent change |
 | `proficiencies` | yes | Saves, skills, tools, weapons, armor, languages |
 | `feats` | yes | Every feat |
 | `features` | yes | Class, subclass and species features |
@@ -97,7 +97,7 @@ A reader that does not recognize an id must keep it, and should show the name.
 | `weapon`, `armor`, `gear`, `magic-item` | Equipment |
 | `weapon-group`, `armor-group` | Groups, such as Martial weapons or Heavy armor |
 | `weapon-property`, `mastery` | Weapon properties and mastery properties |
-| `condition`, `damage-type`, `creature-type`, `creature` | Rules terms and creatures |
+| `condition`, `damage-type`, `creature-type`, `creature`, `action` | Rules terms, creatures and actions |
 
 `option` covers Metamagic, Eldritch Invocations, maneuvers, lineages, ancestries and any similar list, so a new kind of list never needs a new kind of id. Any other lowercase word is also valid.
 
@@ -141,6 +141,20 @@ There is no upper limit on levels, ability scores, spell levels or die sizes.
 
 `pay` is `resource`, `spell-slot`, `pact-slot`, `hit-die`, `item`, `free` or `other`. When the amount can vary, `amount` is the smallest and `maximumAmount` the largest.
 
+| `pay` | Also needs | May have |
+| --- | --- | --- |
+| `resource` | `resource`, the key of the pool | `amount`, `maximumAmount` |
+| `item` | `item`, the key of the item used up | `amount`, `maximumAmount` |
+| `spell-slot`, `pact-slot` | | `minimumSlotLevel` (absent means any level), `amount`, `maximumAmount` |
+| `hit-die` | | `amount`, `maximumAmount` |
+| `free` | | nothing to count |
+
+Every kind may have a `note`. `other`, and words of your own, may use any of the fields. When two things are paid at the same time, the second goes in `also`:
+
+```json
+[{ "pay": "spell-slot", "minimumSlotLevel": 1, "also": [{ "pay": "resource", "resource": "sorcery-points", "amount": 2 }] }]
+```
+
 ### Origins
 
 An `origin` says what granted an entry:
@@ -149,7 +163,7 @@ An `origin` says what granted an entry:
 { "kind": "feat", "id": "srd-5.2:feat/magic-initiate", "characterLevel": 1, "entry": "magic-initiate" }
 ```
 
-`characterLevel` is the total level at which it was gained. `entry` points to the `key` of one feat, option, item, companion or form in this record. It is needed when the same feat was taken twice.
+`characterLevel` is the total level at which it was gained. `entry` points to the `key` of one feat, option, feature, item, companion or form in this record. It is needed when the same feat was taken twice.
 
 ### Keys
 
@@ -175,19 +189,23 @@ A calculated number is an object with a `value` and an optional `derivation`:
 }
 ```
 
-Steps are applied from first to last. The first must be `start`, and the final result must equal `value`.
+Every number in `statistics` that a rule works out has this shape, and so does the maximum of a pool. Skills, `saveDcs` and `featureValues` hold `value` and `derivation` beside their other fields. Plain numbers are used only for facts and counts: the total level, Hit Point Dice, Challenge Rating, dice such as `2d6`, the reach and range of an attack, quantities, and everything in `state`.
+
+Steps are applied from first to last. The first must be `start`, and the final result must equal `value` exactly.
 
 | Operation | Effect on the running value |
 | --- | --- |
 | `start` | Begin with this number |
-| `add`, `subtract`, `multiply` | Ordinary arithmetic |
+| `add`, `subtract`, `multiply`, `divide` | Ordinary arithmetic, with no rounding of its own. Dividing by 0 is not allowed |
 | `minimum` | Raise it to this number if it is lower |
 | `maximum` | Lower it to this number if it is higher |
 | `set` | Replace it |
 
-`round`, either `down` or `up`, applies after the step it is on. `input` is a JSON Pointer to the place in the record where the number is stored, and the two must match. `alternatives` lists methods that were available but not used.
+`round` applies after the step it is on. `down` goes to the next lower whole number and `up` to the next higher one, so -0.5 rounds down to -1. Units do not change between steps: a distance in feet stays in feet.
 
-A derivation describes a calculation that has already been done. It is never a formula to run. `label` and `explanation` are the writer's own words, not quoted rules text.
+`input` is a [JSON Pointer](https://www.rfc-editor.org/rfc/rfc6901) to the place in the record where the number is stored, and the two must match. It must lead to a number, outside any derivation, that does not itself depend on the value being explained. Positions in a list are written `0`, `1`, `2` and so on. A writer that reorders a list must update the pointers into it. `alternatives` lists methods that were available but not used.
+
+A derivation describes a calculation that has already been done. It is never a formula to run. Steps that add up show that the arithmetic is right, not that the right rule was used. `label` and `explanation` are the writer's own words, not quoted rules text.
 
 ## 4. Sections: who and what
 
@@ -243,11 +261,23 @@ In `history`, `hitPoints.value` is the die result alone. The Constitution modifi
 
 ### `abilities`
 
-Where the scores came from: how they were generated, the `base` scores, and each permanent increase with its amount, its maximum and its origin. Under the 2024 rules the first increases come from the background, not the species.
+Where the scores came from: how they were generated, the `base` scores, and in `changes` each permanent change in the order it happened. Under the 2024 rules the first changes come from the background, not the species.
 
-The maximum varies, so each increase states its own: 20 for backgrounds and Ability Score Improvement, 30 for Epic Boon feats, 25 for the level 20 Barbarian and Monk features. An increase never lowers a score that is already above its maximum.
+```json
+[
+  { "ability": "strength", "operation": "add", "value": 2, "maximum": 20, "origin": { "kind": "background", "id": "srd-5.2:background/soldier" } },
+  { "ability": "charisma", "operation": "subtract", "value": 1, "minimum": 1, "origin": { "kind": "other", "note": "A bargain with a hag" } }
+]
+```
 
-The section is optional, but it is all or nothing: a record that has it must list every permanent increase. Scores set by a worn item, such as an Amulet of Health, are not increases. They appear as a step in the derivation of the score.
+- `add` raises the score. `maximum` is the limit of that one increase, and it varies: 20 for backgrounds and Ability Score Improvement, 30 for Epic Boon feats, 25 for the level 20 Barbarian and Monk features. An increase never lowers a score that is already above its maximum.
+- `subtract` lowers the score for good. `minimum` is its limit. A temporary lowering goes in `state.abilityReductions`.
+- `set` replaces the score.
+- `maximum` or `minimum` is left out only when there is no limit.
+
+The section is optional, but it is all or nothing: a record that has it must list every permanent change.
+
+**Scores set by an item.** A score that depends on wearing something, such as an Amulet of Health, is not a permanent change. The derivation of the score starts at the base score, applies the permanent changes, and then shows the item as a further step with its `source`. An award from the GM is an entry in `adjustments`.
 
 ## 5. Sections: what the character can do
 
@@ -324,7 +354,7 @@ Familiars, mounts, summoned creatures and other companions, by name and referenc
 
 ### `forms`
 
-Other shapes the character can take, such as Wild Shape forms, with the numbers used while in that shape. `state.activeForm` holds the key of the form in use. `retained` says what the character keeps while in it. The numbers are the finished ones, after the character's own scores, proficiencies and Armor Class have been taken into account. They are not a copy of the creature's own numbers.
+Other shapes the character can take, such as Wild Shape forms, with the numbers used while in that shape. `state.activeForm` holds the key of the form in use. `retained` says what the character keeps while in it, such as Hit Points or class features. A reference or a name is enough. `statistics` is optional, for forms and for companions, and when it is present the numbers are the finished ones, after the character's own scores, proficiencies and Armor Class have been taken into account. They are not a copy of the creature's own numbers.
 
 ### Creature statistics
 
@@ -346,10 +376,24 @@ Companions and forms use the same `statistics` block, and its numbers have the s
 
 The finished numbers for the character as equipped and attuned now, before anything temporary. Always required: total level, Proficiency Bonus, all six scores and modifiers, all six saves, all 18 skills, Passive Perception, Hit Point maximum, Armor Class, Initiative, Speed and Hit Point Dice. Extra skills from homebrew may be added.
 
-The rest appear when they apply: jump distances, senses, resistances and other defenses, spellcasting numbers for each source, slots, attunement limit, carrying capacity and attacks. A character with no spells leaves the spell fields out. Two of these matter most for judging a situation at the table:
+The rest appear when they apply: jump distances, senses, resistances and other defenses, spellcasting numbers for each source, slots, attunement limit, carrying capacity, feature numbers and attacks. A character with no spells leaves the spell fields out. Three of these matter most for judging a situation at the table:
 
 - `rollModifiers` lists lasting effects that are not a fixed bonus, such as Advantage on certain saving throws. `when` says in plain words when each applies.
-- `saveDcs` lists the Difficulty Classes of features that are not spells.
+- `saveDcs` lists the Difficulty Classes of features that are not spells. `ref` is the feature, `ability` is what the DC is based on, and `saves` is what the target rolls. Two entries in `saves` mean the target chooses. When one feature has several DCs, each gets its own entry with a `name` or a `when`.
+- `featureValues` lists numbers and dice that a feature gives and no other field holds.
+
+```json
+{
+  "saveDcs": [{ "ref": { "id": "srd-5.2:action/unarmed-strike" }, "name": "Grapple or Shove", "ability": "strength", "saves": ["strength", "dexterity"], "value": 13 }],
+  "featureValues": [
+    { "ref": { "id": "srd-5.2:feature/rogue/sneak-attack" }, "value": 2, "die": "d6" },
+    { "ref": { "id": "srd-5.2:feature/barbarian/rage" }, "name": "Rage Damage", "value": 2, "when": "While raging" },
+    { "ref": { "id": "srd-5.2:feature/monk/martial-arts" }, "value": 1, "die": "d6" }
+  ]
+}
+```
+
+In `featureValues`, `value` is the number of dice when there is a `die`, so the first entry is 2d6. `unit` says what is measured when the name does not make it clear. A number that has a home elsewhere stays there and is not repeated: the die of a limited pool, such as Bardic Inspiration, is the `die` of that pool in `resources`.
 
 `jumpDistances` holds the `running` and `standing` distances of a `longJump` and a `highJump`, in feet. `runUp` is how many feet the character must move immediately before a jump to use the running distances.
 
@@ -380,7 +424,7 @@ Skill entries hold `ability`, `training`, `value` and an optional `derivation`. 
 
 ### `adjustments`
 
-Permanent exceptions, such as a GM award, each with a target and a reason. They are **already included** in `statistics`. A reader must not add them again. Only a reader that recalculates everything applies them itself. The matching derivation should show the same step.
+Permanent exceptions, such as a GM award, each with a target and a reason. The target is a finished number in `statistics`, in the statistics of a companion or form, or the maximum of a pool. Adjustments are **already included** in `statistics`. A reader must not add them again. Only a reader that recalculates everything applies them itself. The matching derivation should show the same step.
 
 ### `state`
 
@@ -388,12 +432,12 @@ Everything that changes during play. A record without `state` says nothing about
 
 - Hit Points store what is left. Slots, dice and pools store what is **spent**, so a level-up that raises a maximum needs no change here.
 - `hitPoints.maximumReduction` is a temporary lowering of the maximum.
-- `exhaustion` is a number from 0 to 6. The other conditions are in `conditions`.
+- `exhaustion` is the level, from 0 to 6 under the 2024 rules. Homebrew may go higher. The other conditions are in `conditions`.
 - `spellSlots.created` counts extra slots made by a feature, such as a Sorcerer's, that have not been spent.
 - `activeEffects` lists temporary effects that are not conditions, such as Rage or a spell on the character, with any change to rolls.
 - A pool in `resources` can hold `rolls`: dice that were rolled earlier and kept for later use.
 - `companions` holds the current Hit Points, conditions and effects of each companion.
-- `effective` lists current values that differ from `statistics`, for example Speed under Exhaustion. For current play, `effective` wins over `statistics`.
+- `effective` lists current values that differ from `statistics`, for example Speed under Exhaustion. For current play, `effective` wins over `statistics`. It can point to the same numbers as an adjustment, once each. It may also give a Speed or a sense that the character normally lacks, such as `/statistics/speeds/fly/value` while a spell lasts.
 - `recordedAt` and `note` say which moment the state describes.
 
 State never changes `statistics`. A lasting change, such as a new item or level, does.
@@ -469,19 +513,30 @@ Checking is the writer's job. **A reader does not need to validate anything or k
 
 A consistent record meets all of these:
 
-1. No JSON object repeats a member name.
+1. It is valid JSON. No object repeats a member name, and there are no values such as `NaN`.
 2. Every `key` is unique, and every field that holds a key matches one in the right section.
 3. The source of every content id is in `sources`.
 4. The steps of every derivation give its `value`. The first step, and only the first, is `start`.
-5. Every `input` pointer exists and holds the number in its step. Every `target` exists.
-6. `statistics.characterLevel` equals the sum of class levels and the number of Hit Point Dice. No class is listed twice.
-7. If `history` is present, it matches the class levels.
-8. Each ability modifier is half of the score minus 10, rounded down.
-9. If `abilities` is present, the base scores and increases give the final score, unless the score has a derivation that says otherwise.
-10. `statistics.spellcasting` has one entry for each spellcasting source.
-11. No container is inside itself.
+5. Every `input` leads to a number equal to the one in its step. No number depends on itself, directly or through others.
+6. Every `target` in `adjustments` and `state.effective` is a finished number, as described in section 6, and its new value is of the same type.
+7. `statistics.characterLevel` equals the sum of class levels and the number of Hit Point Dice. No class is listed twice.
+8. If `history` is present, it matches the class levels.
+9. Each ability modifier is half of the score minus 10, rounded down, unless an adjustment changes it.
+10. If `abilities` is present, the base score and permanent changes give the final score, after any adjustment. When the score has a derivation, it starts at the base score and reaches the result of the changes before any other step.
+11. `statistics.spellcasting` has exactly one entry for each spellcasting source.
+12. No container is inside itself.
+13. `maximumAmount` is not below `amount`.
+14. In `state`, no pool, companion or `effective` target is listed twice.
 
-`python scripts/validate.py record.json` checks structure and these rules. It is a check for this project's own files, not a rules engine.
+**Warnings.** Some differences are usually mistakes but can be right for a homebrew or unusual character. A checker should report them, and must not reject the record for them:
+
+- A skill's `training` differs from the highest rank granted in `proficiencies`. `half` with no grant is normal.
+- A skill or saving throw bonus differs from the modifier plus the proficiency, and has no derivation or adjustment.
+- A step in the derivation of an ability score goes beyond the permanent changes and names no `source`.
+- Current Hit Points, or spent dice, slots or pools, are above the maximum in force now. A maximum in `state.effective` counts.
+- Exhaustion is above 6, a count of Death Saving Throws is above 3, or the character is both dead and stable.
+
+`python scripts/validate.py record.json` checks structure and these rules, and prints the warnings. It is a check for this project's own files, not a rules engine.
 
 ## 9. Stricter uses, such as teaching
 

@@ -481,7 +481,7 @@
     },
     "abilities": {
       "type": "object",
-      "description": "Where the scores came from: base scores and every permanent increase. The final scores are in statistics.",
+      "description": "Where the scores came from: base scores and every permanent change. The final scores are in statistics.",
       "properties": {
         "generation": {
           "type": "string",
@@ -549,9 +549,9 @@
               "minimum": 1
             }
           },
-          "description": "Scores before any increase."
+          "description": "Scores before any change."
         },
-        "increases": {
+        "changes": {
           "type": "array",
           "items": {
             "type": "object",
@@ -560,15 +560,28 @@
                 "$ref": "#/$defs/ability",
                 "description": "Ability concerned."
               },
-              "amount": {
+              "operation": {
+                "enum": [
+                  "add",
+                  "subtract",
+                  "set"
+                ],
+                "description": "add raises the score, subtract lowers it, set replaces it."
+              },
+              "value": {
                 "type": "integer",
-                "minimum": 1,
-                "description": "Size of the change."
+                "minimum": 0,
+                "description": "Size of the change, or the new score for set."
               },
               "maximum": {
                 "type": "integer",
                 "minimum": 1,
-                "description": "The score cannot be raised above this by this increase."
+                "description": "For add: this change cannot raise the score above it. Absent means there is no limit."
+              },
+              "minimum": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "For subtract: this change cannot lower the score below it. Absent means there is no limit."
               },
               "origin": {
                 "$ref": "#/$defs/origin",
@@ -587,13 +600,47 @@
             },
             "required": [
               "ability",
-              "amount",
-              "maximum",
+              "operation",
+              "value",
               "origin"
             ],
-            "additionalProperties": false
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "not": {
+                    "properties": {
+                      "operation": {
+                        "const": "add"
+                      }
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "maximum": false
+                  }
+                }
+              },
+              {
+                "if": {
+                  "not": {
+                    "properties": {
+                      "operation": {
+                        "const": "subtract"
+                      }
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "minimum": false
+                  }
+                }
+              }
+            ]
           },
-          "description": "Permanent increases, applied in order."
+          "description": "Permanent changes, applied in order."
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
@@ -1380,7 +1427,7 @@
         "exhaustion": {
           "type": "integer",
           "minimum": 0,
-          "description": "Exhaustion level."
+          "description": "Exhaustion level. The 2024 rules use 0 to 6."
         },
         "conditions": {
           "type": "array",
@@ -1575,7 +1622,7 @@
             "properties": {
               "target": {
                 "$ref": "#/$defs/pointer",
-                "description": "Value concerned."
+                "description": "Number in statistics, in the statistics of a companion or form, or a pool's maximum."
               },
               "value": {
                 "type": "number",
@@ -1929,7 +1976,12 @@
           },
           "maximum": {
             "$ref": "#/$defs/statistic",
-            "description": "Most the pool holds."
+            "description": "Most the pool holds.",
+            "properties": {
+              "value": {
+                "minimum": 0
+              }
+            }
           },
           "unit": {
             "type": "string",
@@ -2167,6 +2219,14 @@
               }
             ]
           },
+          "retained": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "What the character keeps while in this form, such as Hit Points or class features, one per entry."
+          },
           "statistics": {
             "$ref": "#/$defs/creatureStatistics",
             "description": "The character's numbers while in this form."
@@ -2221,11 +2281,16 @@
               "properties": {
                 "score": {
                   "$ref": "#/$defs/statistic",
-                  "description": "Ability score."
+                  "description": "Ability score.",
+                  "properties": {
+                    "value": {
+                      "minimum": 0
+                    }
+                  }
                 },
                 "modifier": {
-                  "type": "integer",
-                  "description": "Half of the score minus 10, rounded down."
+                  "$ref": "#/$defs/statistic",
+                  "description": "Ability modifier: half of the score minus 10, rounded down."
                 },
                 "extensions": {
                   "$ref": "#/$defs/extensions",
@@ -2244,11 +2309,16 @@
               "properties": {
                 "score": {
                   "$ref": "#/$defs/statistic",
-                  "description": "Ability score."
+                  "description": "Ability score.",
+                  "properties": {
+                    "value": {
+                      "minimum": 0
+                    }
+                  }
                 },
                 "modifier": {
-                  "type": "integer",
-                  "description": "Half of the score minus 10, rounded down."
+                  "$ref": "#/$defs/statistic",
+                  "description": "Ability modifier: half of the score minus 10, rounded down."
                 },
                 "extensions": {
                   "$ref": "#/$defs/extensions",
@@ -2267,11 +2337,16 @@
               "properties": {
                 "score": {
                   "$ref": "#/$defs/statistic",
-                  "description": "Ability score."
+                  "description": "Ability score.",
+                  "properties": {
+                    "value": {
+                      "minimum": 0
+                    }
+                  }
                 },
                 "modifier": {
-                  "type": "integer",
-                  "description": "Half of the score minus 10, rounded down."
+                  "$ref": "#/$defs/statistic",
+                  "description": "Ability modifier: half of the score minus 10, rounded down."
                 },
                 "extensions": {
                   "$ref": "#/$defs/extensions",
@@ -2290,11 +2365,16 @@
               "properties": {
                 "score": {
                   "$ref": "#/$defs/statistic",
-                  "description": "Ability score."
+                  "description": "Ability score.",
+                  "properties": {
+                    "value": {
+                      "minimum": 0
+                    }
+                  }
                 },
                 "modifier": {
-                  "type": "integer",
-                  "description": "Half of the score minus 10, rounded down."
+                  "$ref": "#/$defs/statistic",
+                  "description": "Ability modifier: half of the score minus 10, rounded down."
                 },
                 "extensions": {
                   "$ref": "#/$defs/extensions",
@@ -2313,11 +2393,16 @@
               "properties": {
                 "score": {
                   "$ref": "#/$defs/statistic",
-                  "description": "Ability score."
+                  "description": "Ability score.",
+                  "properties": {
+                    "value": {
+                      "minimum": 0
+                    }
+                  }
                 },
                 "modifier": {
-                  "type": "integer",
-                  "description": "Half of the score minus 10, rounded down."
+                  "$ref": "#/$defs/statistic",
+                  "description": "Ability modifier: half of the score minus 10, rounded down."
                 },
                 "extensions": {
                   "$ref": "#/$defs/extensions",
@@ -2336,11 +2421,16 @@
               "properties": {
                 "score": {
                   "$ref": "#/$defs/statistic",
-                  "description": "Ability score."
+                  "description": "Ability score.",
+                  "properties": {
+                    "value": {
+                      "minimum": 0
+                    }
+                  }
                 },
                 "modifier": {
-                  "type": "integer",
-                  "description": "Half of the score minus 10, rounded down."
+                  "$ref": "#/$defs/statistic",
+                  "description": "Ability modifier: half of the score minus 10, rounded down."
                 },
                 "extensions": {
                   "$ref": "#/$defs/extensions",
@@ -2370,11 +2460,16 @@
               "properties": {
                 "score": {
                   "$ref": "#/$defs/statistic",
-                  "description": "Ability score."
+                  "description": "Ability score.",
+                  "properties": {
+                    "value": {
+                      "minimum": 0
+                    }
+                  }
                 },
                 "modifier": {
-                  "type": "integer",
-                  "description": "Half of the score minus 10, rounded down."
+                  "$ref": "#/$defs/statistic",
+                  "description": "Ability modifier: half of the score minus 10, rounded down."
                 },
                 "extensions": {
                   "$ref": "#/$defs/extensions",
@@ -2511,7 +2606,12 @@
         },
         "hitPointMaximum": {
           "$ref": "#/$defs/statistic",
-          "description": "Hit Point maximum before temporary changes."
+          "description": "Hit Point maximum before temporary changes.",
+          "properties": {
+            "value": {
+              "minimum": 0
+            }
+          }
         },
         "armorClass": {
           "$ref": "#/$defs/statistic",
@@ -2537,23 +2637,48 @@
           "properties": {
             "walk": {
               "$ref": "#/$defs/statistic",
-              "description": "Speed."
+              "description": "Speed.",
+              "properties": {
+                "value": {
+                  "minimum": 0
+                }
+              }
             },
             "burrow": {
               "$ref": "#/$defs/statistic",
-              "description": "Burrow Speed."
+              "description": "Burrow Speed.",
+              "properties": {
+                "value": {
+                  "minimum": 0
+                }
+              }
             },
             "climb": {
               "$ref": "#/$defs/statistic",
-              "description": "Climb Speed."
+              "description": "Climb Speed.",
+              "properties": {
+                "value": {
+                  "minimum": 0
+                }
+              }
             },
             "fly": {
               "$ref": "#/$defs/statistic",
-              "description": "Fly Speed."
+              "description": "Fly Speed.",
+              "properties": {
+                "value": {
+                  "minimum": 0
+                }
+              }
             },
             "swim": {
               "$ref": "#/$defs/statistic",
-              "description": "Swim Speed."
+              "description": "Swim Speed.",
+              "properties": {
+                "value": {
+                  "minimum": 0
+                }
+              }
             },
             "hover": {
               "type": "boolean",
@@ -2570,7 +2695,12 @@
           "additionalProperties": false,
           "patternProperties": {
             "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$": {
-              "$ref": "#/$defs/statistic"
+              "$ref": "#/$defs/statistic",
+              "properties": {
+                "value": {
+                  "minimum": 0
+                }
+              }
             }
           }
         },
@@ -2600,10 +2730,21 @@
           },
           "description": "Difficulty Classes of features that are not spells."
         },
+        "featureValues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/featureValue"
+          },
+          "description": "Numbers and dice that features give and no other field holds, such as Sneak Attack dice or Rage Damage."
+        },
         "attacksPerAction": {
-          "type": "integer",
-          "minimum": 1,
-          "description": "Attacks made with one Attack action."
+          "$ref": "#/$defs/statistic",
+          "description": "Attacks made with one Attack action.",
+          "properties": {
+            "value": {
+              "minimum": 1
+            }
+          }
         },
         "hitDice": {
           "type": "object",
@@ -2634,7 +2775,12 @@
               },
               "saveDc": {
                 "$ref": "#/$defs/statistic",
-                "description": "Spell save DC."
+                "description": "Spell save DC.",
+                "properties": {
+                  "value": {
+                    "minimum": 1
+                  }
+                }
               },
               "attackBonus": {
                 "$ref": "#/$defs/statistic",
@@ -2655,32 +2801,54 @@
             ],
             "additionalProperties": false
           },
-          "description": "One entry for each entry in spellcasting.sources."
+          "description": "Exactly one entry for each entry in spellcasting.sources."
         },
         "spellSlots": {
           "type": "object",
           "patternProperties": {
             "^[1-9]\\d*$": {
-              "type": "integer",
-              "minimum": 1
+              "$ref": "#/$defs/statistic",
+              "properties": {
+                "value": {
+                  "minimum": 1
+                }
+              }
             }
           },
           "additionalProperties": false,
-          "description": "Slots from Spellcasting by spell level."
+          "description": "Slots from Spellcasting by spell level.",
+          "examples": [
+            {
+              "1": {
+                "value": 4
+              },
+              "2": {
+                "value": 2
+              }
+            }
+          ]
         },
         "pactSlots": {
           "type": "object",
           "description": "Slots from Pact Magic.",
           "properties": {
             "count": {
-              "type": "integer",
-              "minimum": 1,
-              "description": "Number of slots."
+              "$ref": "#/$defs/statistic",
+              "description": "Number of slots.",
+              "properties": {
+                "value": {
+                  "minimum": 1
+                }
+              }
             },
             "level": {
-              "type": "integer",
-              "minimum": 1,
-              "description": "Spell level."
+              "$ref": "#/$defs/statistic",
+              "description": "Spell level.",
+              "properties": {
+                "value": {
+                  "minimum": 1
+                }
+              }
             },
             "extensions": {
               "$ref": "#/$defs/extensions",
@@ -2694,14 +2862,22 @@
           "additionalProperties": false
         },
         "attunementLimit": {
-          "type": "integer",
-          "minimum": 0,
-          "description": "Number of items the character can be attuned to."
+          "$ref": "#/$defs/statistic",
+          "description": "Number of items the character can be attuned to.",
+          "properties": {
+            "value": {
+              "minimum": 0
+            }
+          }
         },
         "carryingCapacity": {
-          "type": "integer",
-          "minimum": 0,
-          "description": "Pounds."
+          "$ref": "#/$defs/statistic",
+          "description": "Most the character can carry, in pounds.",
+          "properties": {
+            "value": {
+              "minimum": 0
+            }
+          }
         },
         "attacks": {
           "type": "array",
@@ -2737,7 +2913,7 @@
         "properties": {
           "target": {
             "$ref": "#/$defs/pointer",
-            "description": "Value concerned."
+            "description": "Number in statistics, in the statistics of a companion or form, or a pool's maximum."
           },
           "operation": {
             "enum": [
@@ -2918,7 +3094,7 @@
         },
         "entry": {
           "$ref": "#/$defs/key",
-          "description": "Key of the feat, option, item, companion or form in this document that granted it."
+          "description": "Key of the feat, option, feature, item, companion or form in this document that granted it."
         },
         "note": {
           "type": "string",
@@ -3131,12 +3307,20 @@
         "maximumAmount": {
           "type": "integer",
           "minimum": 1,
-          "description": "The largest number, when it varies."
+          "description": "The largest number, when it varies. Not below amount."
         },
         "minimumSlotLevel": {
           "type": "integer",
           "minimum": 1,
-          "description": "Lowest slot level that works."
+          "description": "Lowest slot level that works, when pay is spell-slot or pact-slot. Absent means any."
+        },
+        "also": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cost"
+          },
+          "minItems": 1,
+          "description": "Costs paid together with this one."
         },
         "note": {
           "type": "string",
@@ -3151,7 +3335,102 @@
       "required": [
         "pay"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "dependentRequired": {
+        "maximumAmount": [
+          "amount"
+        ]
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "pay": {
+                "const": "resource"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "resource"
+            ],
+            "properties": {
+              "item": false,
+              "minimumSlotLevel": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pay": {
+                "const": "item"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "item"
+            ],
+            "properties": {
+              "resource": false,
+              "minimumSlotLevel": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pay": {
+                "enum": [
+                  "spell-slot",
+                  "pact-slot"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "resource": false,
+              "item": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pay": {
+                "const": "hit-die"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "resource": false,
+              "item": false,
+              "minimumSlotLevel": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pay": {
+                "const": "free"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "resource": false,
+              "item": false,
+              "amount": false,
+              "maximumAmount": false,
+              "minimumSlotLevel": false
+            }
+          }
+        }
+      ]
     },
     "activation": {
       "type": "object",
@@ -3231,14 +3510,22 @@
     "save": {
       "type": "object",
       "properties": {
-        "ability": {
-          "$ref": "#/$defs/ability",
-          "description": "Ability concerned."
+        "abilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ability"
+          },
+          "minItems": 1,
+          "description": "Ability the target saves with. More than one means the target chooses."
         },
         "dc": {
-          "type": "integer",
-          "minimum": 1,
-          "description": "Difficulty Class, when known."
+          "$ref": "#/$defs/statistic",
+          "description": "Difficulty Class, when known.",
+          "properties": {
+            "value": {
+              "minimum": 1
+            }
+          }
         },
         "onSuccess": {
           "type": "string",
@@ -3262,7 +3549,7 @@
         }
       },
       "required": [
-        "ability"
+        "abilities"
       ],
       "additionalProperties": false
     },
@@ -3500,15 +3787,32 @@
       "properties": {
         "ref": {
           "$ref": "#/$defs/contentRef",
-          "description": "The content this entry is."
+          "description": "Feature, feat, option, item or action it belongs to."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Which use this is, when one feature has several.",
+          "examples": [
+            "Grapple or Shove"
+          ]
         },
         "ability": {
           "$ref": "#/$defs/ability",
           "description": "Ability the DC is based on."
         },
-        "save": {
-          "$ref": "#/$defs/ability",
-          "description": "Ability the target saves with."
+        "saves": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ability"
+          },
+          "minItems": 1,
+          "description": "Ability the target saves with. More than one means the target chooses."
+        },
+        "when": {
+          "type": "string",
+          "minLength": 1,
+          "description": "When this DC applies, in the writer's own words. Absent means always."
         },
         "value": {
           "type": "integer",
@@ -3804,29 +4108,49 @@
       "description": "Ranges in feet.",
       "properties": {
         "darkvision": {
-          "type": "integer",
-          "minimum": 0,
-          "description": "Darkvision range."
+          "$ref": "#/$defs/statistic",
+          "description": "Darkvision range.",
+          "properties": {
+            "value": {
+              "minimum": 0
+            }
+          }
         },
         "blindsight": {
-          "type": "integer",
-          "minimum": 0,
-          "description": "Blindsight range."
+          "$ref": "#/$defs/statistic",
+          "description": "Blindsight range.",
+          "properties": {
+            "value": {
+              "minimum": 0
+            }
+          }
         },
         "tremorsense": {
-          "type": "integer",
-          "minimum": 0,
-          "description": "Tremorsense range."
+          "$ref": "#/$defs/statistic",
+          "description": "Tremorsense range.",
+          "properties": {
+            "value": {
+              "minimum": 0
+            }
+          }
         },
         "truesight": {
-          "type": "integer",
-          "minimum": 0,
-          "description": "Truesight range."
+          "$ref": "#/$defs/statistic",
+          "description": "Truesight range.",
+          "properties": {
+            "value": {
+              "minimum": 0
+            }
+          }
         },
         "telepathy": {
-          "type": "integer",
-          "minimum": 0,
-          "description": "Telepathy range."
+          "$ref": "#/$defs/statistic",
+          "description": "Telepathy range.",
+          "properties": {
+            "value": {
+              "minimum": 0
+            }
+          }
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
@@ -3836,8 +4160,12 @@
       "additionalProperties": false,
       "patternProperties": {
         "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$": {
-          "type": "integer",
-          "minimum": 0
+          "$ref": "#/$defs/statistic",
+          "properties": {
+            "value": {
+              "minimum": 0
+            }
+          }
         }
       }
     },
@@ -4110,7 +4438,12 @@
         },
         "hitPointMaximum": {
           "$ref": "#/$defs/statistic",
-          "description": "Hit Point maximum before temporary changes."
+          "description": "Hit Point maximum before temporary changes.",
+          "properties": {
+            "value": {
+              "minimum": 0
+            }
+          }
         },
         "initiative": {
           "$ref": "#/$defs/statistic",
@@ -4143,23 +4476,48 @@
           "properties": {
             "walk": {
               "$ref": "#/$defs/statistic",
-              "description": "Speed."
+              "description": "Speed.",
+              "properties": {
+                "value": {
+                  "minimum": 0
+                }
+              }
             },
             "burrow": {
               "$ref": "#/$defs/statistic",
-              "description": "Burrow Speed."
+              "description": "Burrow Speed.",
+              "properties": {
+                "value": {
+                  "minimum": 0
+                }
+              }
             },
             "climb": {
               "$ref": "#/$defs/statistic",
-              "description": "Climb Speed."
+              "description": "Climb Speed.",
+              "properties": {
+                "value": {
+                  "minimum": 0
+                }
+              }
             },
             "fly": {
               "$ref": "#/$defs/statistic",
-              "description": "Fly Speed."
+              "description": "Fly Speed.",
+              "properties": {
+                "value": {
+                  "minimum": 0
+                }
+              }
             },
             "swim": {
               "$ref": "#/$defs/statistic",
-              "description": "Swim Speed."
+              "description": "Swim Speed.",
+              "properties": {
+                "value": {
+                  "minimum": 0
+                }
+              }
             },
             "hover": {
               "type": "boolean",
@@ -4173,7 +4531,12 @@
           "additionalProperties": false,
           "patternProperties": {
             "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$": {
-              "$ref": "#/$defs/statistic"
+              "$ref": "#/$defs/statistic",
+              "properties": {
+                "value": {
+                  "minimum": 0
+                }
+              }
             }
           }
         },
@@ -4200,9 +4563,13 @@
           ]
         },
         "attacksPerAction": {
-          "type": "integer",
-          "minimum": 1,
-          "description": "Attacks made with one Attack or Multiattack action."
+          "$ref": "#/$defs/statistic",
+          "description": "Attacks made with one Attack or Multiattack action.",
+          "properties": {
+            "value": {
+              "minimum": 1
+            }
+          }
         },
         "alignment": {
           "type": "string",
@@ -4238,11 +4605,16 @@
               "properties": {
                 "score": {
                   "$ref": "#/$defs/statistic",
-                  "description": "Ability score."
+                  "description": "Ability score.",
+                  "properties": {
+                    "value": {
+                      "minimum": 0
+                    }
+                  }
                 },
                 "modifier": {
-                  "type": "integer",
-                  "description": "Half of the score minus 10, rounded down."
+                  "$ref": "#/$defs/statistic",
+                  "description": "Ability modifier: half of the score minus 10, rounded down."
                 },
                 "extensions": {
                   "$ref": "#/$defs/extensions",
@@ -4261,11 +4633,16 @@
               "properties": {
                 "score": {
                   "$ref": "#/$defs/statistic",
-                  "description": "Ability score."
+                  "description": "Ability score.",
+                  "properties": {
+                    "value": {
+                      "minimum": 0
+                    }
+                  }
                 },
                 "modifier": {
-                  "type": "integer",
-                  "description": "Half of the score minus 10, rounded down."
+                  "$ref": "#/$defs/statistic",
+                  "description": "Ability modifier: half of the score minus 10, rounded down."
                 },
                 "extensions": {
                   "$ref": "#/$defs/extensions",
@@ -4284,11 +4661,16 @@
               "properties": {
                 "score": {
                   "$ref": "#/$defs/statistic",
-                  "description": "Ability score."
+                  "description": "Ability score.",
+                  "properties": {
+                    "value": {
+                      "minimum": 0
+                    }
+                  }
                 },
                 "modifier": {
-                  "type": "integer",
-                  "description": "Half of the score minus 10, rounded down."
+                  "$ref": "#/$defs/statistic",
+                  "description": "Ability modifier: half of the score minus 10, rounded down."
                 },
                 "extensions": {
                   "$ref": "#/$defs/extensions",
@@ -4307,11 +4689,16 @@
               "properties": {
                 "score": {
                   "$ref": "#/$defs/statistic",
-                  "description": "Ability score."
+                  "description": "Ability score.",
+                  "properties": {
+                    "value": {
+                      "minimum": 0
+                    }
+                  }
                 },
                 "modifier": {
-                  "type": "integer",
-                  "description": "Half of the score minus 10, rounded down."
+                  "$ref": "#/$defs/statistic",
+                  "description": "Ability modifier: half of the score minus 10, rounded down."
                 },
                 "extensions": {
                   "$ref": "#/$defs/extensions",
@@ -4330,11 +4717,16 @@
               "properties": {
                 "score": {
                   "$ref": "#/$defs/statistic",
-                  "description": "Ability score."
+                  "description": "Ability score.",
+                  "properties": {
+                    "value": {
+                      "minimum": 0
+                    }
+                  }
                 },
                 "modifier": {
-                  "type": "integer",
-                  "description": "Half of the score minus 10, rounded down."
+                  "$ref": "#/$defs/statistic",
+                  "description": "Ability modifier: half of the score minus 10, rounded down."
                 },
                 "extensions": {
                   "$ref": "#/$defs/extensions",
@@ -4353,11 +4745,16 @@
               "properties": {
                 "score": {
                   "$ref": "#/$defs/statistic",
-                  "description": "Ability score."
+                  "description": "Ability score.",
+                  "properties": {
+                    "value": {
+                      "minimum": 0
+                    }
+                  }
                 },
                 "modifier": {
-                  "type": "integer",
-                  "description": "Half of the score minus 10, rounded down."
+                  "$ref": "#/$defs/statistic",
+                  "description": "Ability modifier: half of the score minus 10, rounded down."
                 },
                 "extensions": {
                   "$ref": "#/$defs/extensions",
@@ -4379,11 +4776,16 @@
               "properties": {
                 "score": {
                   "$ref": "#/$defs/statistic",
-                  "description": "Ability score."
+                  "description": "Ability score.",
+                  "properties": {
+                    "value": {
+                      "minimum": 0
+                    }
+                  }
                 },
                 "modifier": {
-                  "type": "integer",
-                  "description": "Half of the score minus 10, rounded down."
+                  "$ref": "#/$defs/statistic",
+                  "description": "Ability modifier: half of the score minus 10, rounded down."
                 },
                 "extensions": {
                   "$ref": "#/$defs/extensions",
@@ -4508,14 +4910,6 @@
           },
           "description": "Traits, actions and reactions. Their details go in content."
         },
-        "retained": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          },
-          "description": "For a form: what the character keeps, such as Hit Points or class features."
-        },
         "note": {
           "type": "string",
           "minLength": 1,
@@ -4581,6 +4975,7 @@
                   "add",
                   "subtract",
                   "multiply",
+                  "divide",
                   "minimum",
                   "maximum",
                   "set"
@@ -4596,11 +4991,11 @@
                   "down",
                   "up"
                 ],
-                "description": "Rounding applied to the running value after this step."
+                "description": "Rounding applied to the running value after this step. down goes to the next lower whole number, up to the next higher one."
               },
               "input": {
                 "$ref": "#/$defs/pointer",
-                "description": "Where the value is recorded in this document."
+                "description": "Where the value is recorded in this document. It must hold a number, and not one that depends on this statistic."
               },
               "source": {
                 "$ref": "#/$defs/contentRef",
@@ -4616,7 +5011,26 @@
               "operation",
               "value"
             ],
-            "additionalProperties": false
+            "additionalProperties": false,
+            "if": {
+              "properties": {
+                "operation": {
+                  "const": "divide"
+                }
+              },
+              "required": [
+                "operation"
+              ]
+            },
+            "then": {
+              "properties": {
+                "value": {
+                  "not": {
+                    "const": 0
+                  }
+                }
+              }
+            }
           },
           "description": "Applied in order. The first is 'start'; the last result equals the value.",
           "minItems": 1
@@ -4695,11 +5109,21 @@
           "properties": {
             "running": {
               "$ref": "#/$defs/statistic",
-              "description": "Farthest distance, in feet, after the run-up."
+              "description": "Farthest distance, in feet, after the run-up.",
+              "properties": {
+                "value": {
+                  "minimum": 0
+                }
+              }
             },
             "standing": {
               "$ref": "#/$defs/statistic",
-              "description": "Farthest distance, in feet, without the run-up."
+              "description": "Farthest distance, in feet, without the run-up.",
+              "properties": {
+                "value": {
+                  "minimum": 0
+                }
+              }
             },
             "extensions": {
               "$ref": "#/$defs/extensions",
@@ -4718,11 +5142,21 @@
           "properties": {
             "running": {
               "$ref": "#/$defs/statistic",
-              "description": "Farthest distance, in feet, after the run-up."
+              "description": "Farthest distance, in feet, after the run-up.",
+              "properties": {
+                "value": {
+                  "minimum": 0
+                }
+              }
             },
             "standing": {
               "$ref": "#/$defs/statistic",
-              "description": "Farthest distance, in feet, without the run-up."
+              "description": "Farthest distance, in feet, without the run-up.",
+              "properties": {
+                "value": {
+                  "minimum": 0
+                }
+              }
             },
             "extensions": {
               "$ref": "#/$defs/extensions",
@@ -4737,7 +5171,12 @@
         },
         "runUp": {
           "$ref": "#/$defs/statistic",
-          "description": "Feet it must move immediately before a jump to use the running distances."
+          "description": "Feet it must move immediately before a jump to use the running distances.",
+          "properties": {
+            "value": {
+              "minimum": 0
+            }
+          }
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
@@ -4766,6 +5205,80 @@
           "runUp": {
             "value": 10
           }
+        }
+      ]
+    },
+    "featureValue": {
+      "type": "object",
+      "description": "One finished number or set of dice that a feature gives.",
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/contentRef",
+          "description": "Feature, feat, option or item it belongs to."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What the number is. It tells apart several numbers from one feature.",
+          "examples": [
+            "Rage Damage"
+          ]
+        },
+        "value": {
+          "type": "integer",
+          "description": "The finished number. With die, the number of dice."
+        },
+        "die": {
+          "$ref": "#/$defs/die",
+          "description": "Die size, when the value counts dice."
+        },
+        "unit": {
+          "type": "string",
+          "anyOf": [
+            {
+              "enum": [
+                "foot",
+                "mile",
+                "round",
+                "minute",
+                "hour",
+                "hit-point",
+                "pound"
+              ]
+            },
+            {
+              "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          ],
+          "description": "What the number measures, when that is not clear from the name."
+        },
+        "when": {
+          "type": "string",
+          "minLength": 1,
+          "description": "When it applies, in the writer's own words. Absent means always."
+        },
+        "derivation": {
+          "$ref": "#/$defs/derivation",
+          "description": "How the value was worked out."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions",
+          "description": "Application data."
+        }
+      },
+      "required": [
+        "ref",
+        "value"
+      ],
+      "additionalProperties": false,
+      "examples": [
+        {
+          "ref": {
+            "id": "srd-5.2:feature/rogue/sneak-attack",
+            "name": "Sneak Attack"
+          },
+          "value": 2,
+          "die": "d6"
         }
       ]
     }
