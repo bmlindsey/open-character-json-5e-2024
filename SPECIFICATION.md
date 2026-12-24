@@ -103,7 +103,7 @@ A reader that does not recognize an id must keep it, and should show the name.
 
 ### Recommended source prefixes
 
-Two applications can match the same option only if they use the same prefix. These are recommended for official books that use the 2024 rules and add character options or items. The table holds titles only, and any other prefix is equally valid.
+Two applications can match the same option only if they use the same prefix. These are recommended for the SRD and the three core rulebooks. The table holds titles only. Every other source is up to the user, and any other prefix is equally valid.
 
 | Prefix | Source |
 | --- | --- |
@@ -111,16 +111,10 @@ Two applications can match the same option only if they use the same prefix. The
 | `phb-2024` | Player's Handbook (2024) |
 | `dmg-2024` | Dungeon Master's Guide (2024) |
 | `mm-2024` | Monster Manual (2024 rules, published 2025) |
-| `heroes-of-faerun` | Forgotten Realms: Heroes of Faerûn |
-| `astarions-book-of-hungers` | Astarion's Book of Hungers |
-| `lorwyn-first-light` | Lorwyn: First Light |
-| `forge-of-the-artificer` | Eberron: Forge of the Artificer |
-| `horrors-within` | Ravenloft: The Horrors Within |
-| `arcana-unleashed` | Arcana Unleashed |
 
 - **The SRD comes first.** An option that is in the SRD should use `srd-5.2`, even when the user owns the handbook. Otherwise the same spell would have two ids.
 - **Then the first 2024-rules book.** An option printed in several books should use the earliest one.
-- **Any other book** can use its title as a slug, without the setting name when the rest is clear.
+- **Any other book** can use any prefix. Its title as a slug is an easy choice.
 - **Homebrew** can use any prefix. One that is not in this table avoids confusion.
 
 ### Your own words
