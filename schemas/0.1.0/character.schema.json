@@ -8,7 +8,7 @@
     "$schema": {
       "type": "string",
       "minLength": 1,
-      "description": "Location of this schema, for editors."
+      "description": "Where this schema is, for text editors that can use it."
     },
     "format": {
       "const": "open-character-json",
@@ -25,11 +25,11 @@
     "id": {
       "type": "string",
       "format": "uuid",
-      "description": "Stable identifier of the character. It does not change when the character is edited or moved."
+      "description": "Permanent identifier of the character. It does not change when the character is edited or moved to another app."
     },
     "meta": {
       "type": "object",
-      "description": "Information about the document rather than the character.",
+      "description": "Facts about the file, not the character.",
       "properties": {
         "createdAt": {
           "type": "string",
@@ -44,7 +44,7 @@
         "revision": {
           "type": "integer",
           "minimum": 0,
-          "description": "Counter raised by one on each save."
+          "description": "Save counter. It goes up by one on each save."
         },
         "generator": {
           "type": "object",
@@ -57,7 +57,7 @@
             "version": {
               "type": "string",
               "minLength": 1,
-              "description": "Version text."
+              "description": "Version, as text."
             },
             "url": {
               "type": "string",
@@ -66,18 +66,18 @@
             },
             "extensions": {
               "$ref": "#/$defs/extensions",
-              "description": "Application data."
+              "description": "Extra data that belongs to one app."
             }
           },
           "required": [
             "name"
           ],
           "additionalProperties": false,
-          "description": "Application that wrote the file."
+          "description": "App that wrote the file."
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "additionalProperties": false
@@ -100,7 +100,7 @@
           "version": {
             "type": "string",
             "minLength": 1,
-            "description": "Version text."
+            "description": "Version, as text."
           },
           "url": {
             "type": "string",
@@ -151,7 +151,7 @@
           },
           "extensions": {
             "$ref": "#/$defs/extensions",
-            "description": "Application data."
+            "description": "Extra data that belongs to one app."
           }
         },
         "required": [
@@ -250,7 +250,7 @@
             "description": {
               "type": "string",
               "minLength": 1,
-              "description": "Description."
+              "description": "Overall description."
             },
             "portraitUrl": {
               "type": "string",
@@ -259,7 +259,7 @@
             },
             "extensions": {
               "$ref": "#/$defs/extensions",
-              "description": "Application data."
+              "description": "Extra data that belongs to one app."
             }
           },
           "additionalProperties": false,
@@ -278,11 +278,11 @@
         "notes": {
           "type": "string",
           "minLength": 1,
-          "description": "Free notes."
+          "description": "Notes of any kind."
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "required": [
@@ -296,7 +296,7 @@
       "properties": {
         "ref": {
           "$ref": "#/$defs/contentRef",
-          "description": "The content this entry is."
+          "description": "What this entry is, by id and name."
         },
         "creatureType": {
           "$ref": "#/$defs/contentRef",
@@ -323,7 +323,7 @@
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "required": [
@@ -337,11 +337,11 @@
       "properties": {
         "ref": {
           "$ref": "#/$defs/contentRef",
-          "description": "The content this entry is."
+          "description": "What this entry is, by id and name."
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "required": [
@@ -366,7 +366,7 @@
               "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
             }
           ],
-          "description": "Method used."
+          "description": "How the character gains levels: by Experience Points or by milestones."
         },
         "experiencePoints": {
           "type": "integer",
@@ -393,7 +393,7 @@
               },
               "extensions": {
                 "$ref": "#/$defs/extensions",
-                "description": "Application data."
+                "description": "Extra data that belongs to one app."
               }
             },
             "required": [
@@ -441,7 +441,7 @@
                   },
                   "extensions": {
                     "$ref": "#/$defs/extensions",
-                    "description": "Application data."
+                    "description": "Extra data that belongs to one app."
                   }
                 },
                 "required": [
@@ -458,7 +458,7 @@
               },
               "extensions": {
                 "$ref": "#/$defs/extensions",
-                "description": "Application data."
+                "description": "Extra data that belongs to one app."
               }
             },
             "required": [
@@ -471,7 +471,7 @@
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "required": [
@@ -558,7 +558,7 @@
             "properties": {
               "ability": {
                 "$ref": "#/$defs/ability",
-                "description": "Ability concerned."
+                "description": "The ability this is about."
               },
               "operation": {
                 "enum": [
@@ -595,7 +595,7 @@
               },
               "extensions": {
                 "$ref": "#/$defs/extensions",
-                "description": "Application data."
+                "description": "Extra data that belongs to one app."
               }
             },
             "required": [
@@ -644,7 +644,7 @@
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "required": [
@@ -663,7 +663,7 @@
             "properties": {
               "ability": {
                 "$ref": "#/$defs/ability",
-                "description": "Ability concerned."
+                "description": "The ability this is about."
               },
               "origin": {
                 "$ref": "#/$defs/origin",
@@ -677,7 +677,7 @@
               },
               "extensions": {
                 "$ref": "#/$defs/extensions",
-                "description": "Application data."
+                "description": "Extra data that belongs to one app."
               }
             },
             "required": [
@@ -695,7 +695,7 @@
             "properties": {
               "ref": {
                 "$ref": "#/$defs/contentRef",
-                "description": "The content this entry is."
+                "description": "What this entry is, by id and name."
               },
               "rank": {
                 "$ref": "#/$defs/rank",
@@ -713,7 +713,7 @@
               },
               "extensions": {
                 "$ref": "#/$defs/extensions",
-                "description": "Application data."
+                "description": "Extra data that belongs to one app."
               }
             },
             "required": [
@@ -732,7 +732,7 @@
             "properties": {
               "ref": {
                 "$ref": "#/$defs/contentRef",
-                "description": "The content this entry is."
+                "description": "What this entry is, by id and name."
               },
               "rank": {
                 "$ref": "#/$defs/rank",
@@ -750,7 +750,7 @@
               },
               "extensions": {
                 "$ref": "#/$defs/extensions",
-                "description": "Application data."
+                "description": "Extra data that belongs to one app."
               }
             },
             "required": [
@@ -769,7 +769,7 @@
             "properties": {
               "ref": {
                 "$ref": "#/$defs/contentRef",
-                "description": "The content this entry is."
+                "description": "What this entry is, by id and name."
               },
               "origin": {
                 "$ref": "#/$defs/origin",
@@ -783,7 +783,7 @@
               },
               "extensions": {
                 "$ref": "#/$defs/extensions",
-                "description": "Application data."
+                "description": "Extra data that belongs to one app."
               }
             },
             "required": [
@@ -801,7 +801,7 @@
             "properties": {
               "ref": {
                 "$ref": "#/$defs/contentRef",
-                "description": "The content this entry is."
+                "description": "What this entry is, by id and name."
               },
               "origin": {
                 "$ref": "#/$defs/origin",
@@ -815,7 +815,7 @@
               },
               "extensions": {
                 "$ref": "#/$defs/extensions",
-                "description": "Application data."
+                "description": "Extra data that belongs to one app."
               }
             },
             "required": [
@@ -833,7 +833,7 @@
             "properties": {
               "ref": {
                 "$ref": "#/$defs/contentRef",
-                "description": "The content this entry is."
+                "description": "What this entry is, by id and name."
               },
               "origin": {
                 "$ref": "#/$defs/origin",
@@ -847,7 +847,7 @@
               },
               "extensions": {
                 "$ref": "#/$defs/extensions",
-                "description": "Application data."
+                "description": "Extra data that belongs to one app."
               }
             },
             "required": [
@@ -860,7 +860,7 @@
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "additionalProperties": false
@@ -872,11 +872,11 @@
         "properties": {
           "key": {
             "$ref": "#/$defs/key",
-            "description": "Local name of this entry."
+            "description": "Short name for this entry. Other parts of the record use it to point here."
           },
           "ref": {
             "$ref": "#/$defs/contentRef",
-            "description": "The content this entry is."
+            "description": "What this entry is, by id and name."
           },
           "origin": {
             "$ref": "#/$defs/origin",
@@ -890,7 +890,7 @@
           },
           "extensions": {
             "$ref": "#/$defs/extensions",
-            "description": "Application data."
+            "description": "Extra data that belongs to one app."
           }
         },
         "required": [
@@ -909,7 +909,7 @@
         "properties": {
           "key": {
             "$ref": "#/$defs/key",
-            "description": "Local name of this entry."
+            "description": "Short name for this entry. Other parts of the record use it to point here."
           },
           "feature": {
             "$ref": "#/$defs/contentRef",
@@ -953,7 +953,7 @@
               },
               "extensions": {
                 "$ref": "#/$defs/extensions",
-                "description": "Application data."
+                "description": "Extra data that belongs to one app."
               }
             },
             "required": [
@@ -986,7 +986,7 @@
           },
           "extensions": {
             "$ref": "#/$defs/extensions",
-            "description": "Application data."
+            "description": "Extra data that belongs to one app."
           }
         },
         "required": [
@@ -1036,7 +1036,7 @@
           },
           "extensions": {
             "$ref": "#/$defs/extensions",
-            "description": "Application data."
+            "description": "Extra data that belongs to one app."
           }
         },
         "required": [
@@ -1058,7 +1058,7 @@
             "properties": {
               "key": {
                 "$ref": "#/$defs/key",
-                "description": "Local name of this entry."
+                "description": "Short name for this entry. Other parts of the record use it to point here."
               },
               "kind": {
                 "type": "string",
@@ -1078,7 +1078,7 @@
               },
               "ability": {
                 "$ref": "#/$defs/ability",
-                "description": "Ability concerned."
+                "description": "The ability this is about."
               },
               "list": {
                 "$ref": "#/$defs/contentRef",
@@ -1096,7 +1096,7 @@
               },
               "extensions": {
                 "$ref": "#/$defs/extensions",
-                "description": "Application data."
+                "description": "Extra data that belongs to one app."
               }
             },
             "required": [
@@ -1115,7 +1115,7 @@
             "properties": {
               "ref": {
                 "$ref": "#/$defs/contentRef",
-                "description": "The content this entry is."
+                "description": "What this entry is, by id and name."
               },
               "source": {
                 "$ref": "#/$defs/key",
@@ -1147,7 +1147,7 @@
               },
               "extensions": {
                 "$ref": "#/$defs/extensions",
-                "description": "Application data."
+                "description": "Extra data that belongs to one app."
               }
             },
             "required": [
@@ -1179,7 +1179,7 @@
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "required": [
@@ -1199,11 +1199,11 @@
             "properties": {
               "key": {
                 "$ref": "#/$defs/key",
-                "description": "Local name of this entry."
+                "description": "Short name for this entry. Other parts of the record use it to point here."
               },
               "ref": {
                 "$ref": "#/$defs/contentRef",
-                "description": "The content this entry is."
+                "description": "What this entry is, by id and name."
               },
               "base": {
                 "$ref": "#/$defs/contentRef",
@@ -1255,7 +1255,7 @@
               "notes": {
                 "type": "string",
                 "minLength": 1,
-                "description": "Free notes."
+                "description": "Notes of any kind."
               },
               "origin": {
                 "$ref": "#/$defs/origin",
@@ -1269,7 +1269,7 @@
               },
               "extensions": {
                 "$ref": "#/$defs/extensions",
-                "description": "Application data."
+                "description": "Extra data that belongs to one app."
               }
             },
             "required": [
@@ -1325,7 +1325,7 @@
             },
             "extensions": {
               "$ref": "#/$defs/extensions",
-              "description": "Application data."
+              "description": "Extra data that belongs to one app."
             }
           },
           "additionalProperties": false,
@@ -1338,7 +1338,7 @@
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "additionalProperties": false
@@ -1367,7 +1367,7 @@
             },
             "extensions": {
               "$ref": "#/$defs/extensions",
-              "description": "Application data."
+              "description": "Extra data that belongs to one app."
             }
           },
           "required": [
@@ -1402,7 +1402,7 @@
             },
             "extensions": {
               "$ref": "#/$defs/extensions",
-              "description": "Application data."
+              "description": "Extra data that belongs to one app."
             }
           },
           "required": [
@@ -1436,7 +1436,7 @@
             "properties": {
               "ref": {
                 "$ref": "#/$defs/contentRef",
-                "description": "The content this entry is."
+                "description": "What this entry is, by id and name."
               },
               "cause": {
                 "type": "string",
@@ -1450,7 +1450,7 @@
               },
               "extensions": {
                 "$ref": "#/$defs/extensions",
-                "description": "Application data."
+                "description": "Extra data that belongs to one app."
               }
             },
             "required": [
@@ -1465,7 +1465,7 @@
           "properties": {
             "spell": {
               "$ref": "#/$defs/contentRef",
-              "description": "Spell concerned."
+              "description": "The spell this is about."
             },
             "source": {
               "$ref": "#/$defs/key",
@@ -1473,7 +1473,7 @@
             },
             "extensions": {
               "$ref": "#/$defs/extensions",
-              "description": "Application data."
+              "description": "Extra data that belongs to one app."
             }
           },
           "required": [
@@ -1514,7 +1514,7 @@
             },
             "extensions": {
               "$ref": "#/$defs/extensions",
-              "description": "Application data."
+              "description": "Extra data that belongs to one app."
             }
           },
           "additionalProperties": false,
@@ -1543,7 +1543,7 @@
               },
               "extensions": {
                 "$ref": "#/$defs/extensions",
-                "description": "Application data."
+                "description": "Extra data that belongs to one app."
               }
             },
             "required": [
@@ -1561,7 +1561,7 @@
             "properties": {
               "ref": {
                 "$ref": "#/$defs/contentRef",
-                "description": "The content this entry is."
+                "description": "What this entry is, by id and name."
               },
               "name": {
                 "type": "string",
@@ -1596,7 +1596,7 @@
               },
               "extensions": {
                 "$ref": "#/$defs/extensions",
-                "description": "Application data."
+                "description": "Extra data that belongs to one app."
               }
             },
             "additionalProperties": false,
@@ -1638,7 +1638,7 @@
               },
               "extensions": {
                 "$ref": "#/$defs/extensions",
-                "description": "Application data."
+                "description": "Extra data that belongs to one app."
               }
             },
             "required": [
@@ -1732,7 +1732,7 @@
                   },
                   "extensions": {
                     "$ref": "#/$defs/extensions",
-                    "description": "Application data."
+                    "description": "Extra data that belongs to one app."
                   }
                 },
                 "required": [
@@ -1768,7 +1768,7 @@
                   "properties": {
                     "ref": {
                       "$ref": "#/$defs/contentRef",
-                      "description": "The content this entry is."
+                      "description": "What this entry is, by id and name."
                     },
                     "cause": {
                       "type": "string",
@@ -1782,7 +1782,7 @@
                     },
                     "extensions": {
                       "$ref": "#/$defs/extensions",
-                      "description": "Application data."
+                      "description": "Extra data that belongs to one app."
                     }
                   },
                   "required": [
@@ -1799,7 +1799,7 @@
                   "properties": {
                     "ref": {
                       "$ref": "#/$defs/contentRef",
-                      "description": "The content this entry is."
+                      "description": "What this entry is, by id and name."
                     },
                     "name": {
                       "type": "string",
@@ -1834,7 +1834,7 @@
                     },
                     "extensions": {
                       "$ref": "#/$defs/extensions",
-                      "description": "Application data."
+                      "description": "Extra data that belongs to one app."
                     }
                   },
                   "additionalProperties": false,
@@ -1860,7 +1860,7 @@
               },
               "extensions": {
                 "$ref": "#/$defs/extensions",
-                "description": "Application data."
+                "description": "Extra data that belongs to one app."
               }
             },
             "required": [
@@ -1885,7 +1885,7 @@
             },
             "extensions": {
               "$ref": "#/$defs/extensions",
-              "description": "Application data."
+              "description": "Extra data that belongs to one app."
             }
           },
           "required": [
@@ -1895,7 +1895,7 @@
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "additionalProperties": false
@@ -1907,11 +1907,11 @@
         "properties": {
           "key": {
             "$ref": "#/$defs/key",
-            "description": "Local name of this entry."
+            "description": "Short name for this entry. Other parts of the record use it to point here."
           },
           "ref": {
             "$ref": "#/$defs/contentRef",
-            "description": "The content this entry is."
+            "description": "What this entry is, by id and name."
           },
           "origin": {
             "$ref": "#/$defs/origin",
@@ -1940,7 +1940,7 @@
           },
           "extensions": {
             "$ref": "#/$defs/extensions",
-            "description": "Application data."
+            "description": "Extra data that belongs to one app."
           }
         },
         "required": [
@@ -1958,11 +1958,11 @@
         "properties": {
           "key": {
             "$ref": "#/$defs/key",
-            "description": "Local name of this entry."
+            "description": "Short name for this entry. Other parts of the record use it to point here."
           },
           "ref": {
             "$ref": "#/$defs/contentRef",
-            "description": "The content this entry is."
+            "description": "What this entry is, by id and name."
           },
           "origin": {
             "$ref": "#/$defs/origin",
@@ -2032,7 +2032,7 @@
                 },
                 "cost": {
                   "$ref": "#/$defs/cost",
-                  "description": "What is paid, when on is payment."
+                  "description": "What is paid. Used when 'on' is 'payment'."
                 },
                 "roll": {
                   "type": "object",
@@ -2048,7 +2048,7 @@
                     },
                     "extensions": {
                       "$ref": "#/$defs/extensions",
-                      "description": "Application data."
+                      "description": "Extra data that belongs to one app."
                     }
                   },
                   "required": [
@@ -2081,7 +2081,7 @@
                 },
                 "extensions": {
                   "$ref": "#/$defs/extensions",
-                  "description": "Application data."
+                  "description": "Extra data that belongs to one app."
                 }
               },
               "required": [
@@ -2094,7 +2094,7 @@
           },
           "extensions": {
             "$ref": "#/$defs/extensions",
-            "description": "Application data."
+            "description": "Extra data that belongs to one app."
           }
         },
         "required": [
@@ -2116,7 +2116,7 @@
         "properties": {
           "key": {
             "$ref": "#/$defs/key",
-            "description": "Local name of this entry."
+            "description": "Short name for this entry. Other parts of the record use it to point here."
           },
           "name": {
             "type": "string",
@@ -2125,7 +2125,7 @@
           },
           "ref": {
             "$ref": "#/$defs/contentRef",
-            "description": "The content this entry is."
+            "description": "What this entry is, by id and name."
           },
           "relationship": {
             "type": "string",
@@ -2179,7 +2179,7 @@
           },
           "extensions": {
             "$ref": "#/$defs/extensions",
-            "description": "Application data."
+            "description": "Extra data that belongs to one app."
           }
         },
         "required": [
@@ -2198,11 +2198,11 @@
         "properties": {
           "key": {
             "$ref": "#/$defs/key",
-            "description": "Local name of this entry."
+            "description": "Short name for this entry. Other parts of the record use it to point here."
           },
           "ref": {
             "$ref": "#/$defs/contentRef",
-            "description": "The content this entry is."
+            "description": "What this entry is, by id and name."
           },
           "name": {
             "type": "string",
@@ -2233,7 +2233,7 @@
           },
           "extensions": {
             "$ref": "#/$defs/extensions",
-            "description": "Application data."
+            "description": "Extra data that belongs to one app."
           }
         },
         "required": [
@@ -2257,7 +2257,7 @@
     },
     "statistics": {
       "type": "object",
-      "description": "Finished numbers for the character as currently equipped, before temporary state.",
+      "description": "Finished numbers for the character with the current equipment, before any temporary effects.",
       "properties": {
         "characterLevel": {
           "type": "integer",
@@ -2290,11 +2290,11 @@
                 },
                 "modifier": {
                   "$ref": "#/$defs/statistic",
-                  "description": "Ability modifier: half of the score minus 10, rounded down."
+                  "description": "Ability modifier: the score minus 10, then halved and rounded down."
                 },
                 "extensions": {
                   "$ref": "#/$defs/extensions",
-                  "description": "Application data."
+                  "description": "Extra data that belongs to one app."
                 }
               },
               "required": [
@@ -2318,11 +2318,11 @@
                 },
                 "modifier": {
                   "$ref": "#/$defs/statistic",
-                  "description": "Ability modifier: half of the score minus 10, rounded down."
+                  "description": "Ability modifier: the score minus 10, then halved and rounded down."
                 },
                 "extensions": {
                   "$ref": "#/$defs/extensions",
-                  "description": "Application data."
+                  "description": "Extra data that belongs to one app."
                 }
               },
               "required": [
@@ -2346,11 +2346,11 @@
                 },
                 "modifier": {
                   "$ref": "#/$defs/statistic",
-                  "description": "Ability modifier: half of the score minus 10, rounded down."
+                  "description": "Ability modifier: the score minus 10, then halved and rounded down."
                 },
                 "extensions": {
                   "$ref": "#/$defs/extensions",
-                  "description": "Application data."
+                  "description": "Extra data that belongs to one app."
                 }
               },
               "required": [
@@ -2374,11 +2374,11 @@
                 },
                 "modifier": {
                   "$ref": "#/$defs/statistic",
-                  "description": "Ability modifier: half of the score minus 10, rounded down."
+                  "description": "Ability modifier: the score minus 10, then halved and rounded down."
                 },
                 "extensions": {
                   "$ref": "#/$defs/extensions",
-                  "description": "Application data."
+                  "description": "Extra data that belongs to one app."
                 }
               },
               "required": [
@@ -2402,11 +2402,11 @@
                 },
                 "modifier": {
                   "$ref": "#/$defs/statistic",
-                  "description": "Ability modifier: half of the score minus 10, rounded down."
+                  "description": "Ability modifier: the score minus 10, then halved and rounded down."
                 },
                 "extensions": {
                   "$ref": "#/$defs/extensions",
-                  "description": "Application data."
+                  "description": "Extra data that belongs to one app."
                 }
               },
               "required": [
@@ -2430,11 +2430,11 @@
                 },
                 "modifier": {
                   "$ref": "#/$defs/statistic",
-                  "description": "Ability modifier: half of the score minus 10, rounded down."
+                  "description": "Ability modifier: the score minus 10, then halved and rounded down."
                 },
                 "extensions": {
                   "$ref": "#/$defs/extensions",
-                  "description": "Application data."
+                  "description": "Extra data that belongs to one app."
                 }
               },
               "required": [
@@ -2469,11 +2469,11 @@
                 },
                 "modifier": {
                   "$ref": "#/$defs/statistic",
-                  "description": "Ability modifier: half of the score minus 10, rounded down."
+                  "description": "Ability modifier: the score minus 10, then halved and rounded down."
                 },
                 "extensions": {
                   "$ref": "#/$defs/extensions",
-                  "description": "Application data."
+                  "description": "Extra data that belongs to one app."
                 }
               },
               "required": [
@@ -2560,7 +2560,7 @@
             "properties": {
               "ability": {
                 "$ref": "#/$defs/ability",
-                "description": "Ability concerned."
+                "description": "The ability this is about."
               },
               "training": {
                 "type": "string",
@@ -2589,7 +2589,7 @@
               },
               "extensions": {
                 "$ref": "#/$defs/extensions",
-                "description": "Application data."
+                "description": "Extra data that belongs to one app."
               }
             },
             "required": [
@@ -2686,7 +2686,7 @@
             },
             "extensions": {
               "$ref": "#/$defs/extensions",
-              "description": "Application data."
+              "description": "Extra data that belongs to one app."
             }
           },
           "required": [
@@ -2793,7 +2793,7 @@
               },
               "extensions": {
                 "$ref": "#/$defs/extensions",
-                "description": "Application data."
+                "description": "Extra data that belongs to one app."
               }
             },
             "required": [
@@ -2852,7 +2852,7 @@
             },
             "extensions": {
               "$ref": "#/$defs/extensions",
-              "description": "Application data."
+              "description": "Extra data that belongs to one app."
             }
           },
           "required": [
@@ -2888,7 +2888,7 @@
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "required": [
@@ -2946,7 +2946,7 @@
           },
           "extensions": {
             "$ref": "#/$defs/extensions",
-            "description": "Application data."
+            "description": "Extra data that belongs to one app."
           }
         },
         "required": [
@@ -2971,7 +2971,7 @@
     },
     "extensions": {
       "$ref": "#/$defs/extensions",
-      "description": "Application data."
+      "description": "Extra data that belongs to one app."
     }
   },
   "required": [
@@ -3051,7 +3051,7 @@
     },
     "extensions": {
       "type": "object",
-      "description": "Application data. Each key is a reverse-DNS name the application controls.",
+      "description": "Extra data that belongs to one app. Each key is a web domain the app controls, written backwards, such as com.example.sheet.",
       "propertyNames": {
         "pattern": "^[a-z0-9-]+(?:\\.[a-z0-9-]+)+$"
       }
@@ -3104,7 +3104,7 @@
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "required": [
@@ -3136,7 +3136,7 @@
             },
             "extensions": {
               "$ref": "#/$defs/extensions",
-              "description": "Application data."
+              "description": "Extra data that belongs to one app."
             }
           },
           "required": [
@@ -3221,7 +3221,7 @@
             },
             "extensions": {
               "$ref": "#/$defs/extensions",
-              "description": "Application data."
+              "description": "Extra data that belongs to one app."
             }
           },
           "required": [
@@ -3237,7 +3237,7 @@
         },
         "mechanics": {
           "$ref": "#/$defs/mechanics",
-          "description": "How it works, as fields."
+          "description": "How it works, split into fields that software can use."
         },
         "description": {
           "type": "string",
@@ -3271,7 +3271,7 @@
             },
             "extensions": {
               "$ref": "#/$defs/extensions",
-              "description": "Application data."
+              "description": "Extra data that belongs to one app."
             }
           },
           "required": [
@@ -3281,15 +3281,15 @@
         },
         "basedOn": {
           "$ref": "#/$defs/contentRef",
-          "description": "Existing content this is a variant of."
+          "description": "The content this is a variant of."
         },
         "data": {
           "type": "object",
-          "description": "Further machine-readable detail, in a shape of the writer's choosing."
+          "description": "Any further detail, in a layout of the writer's choosing."
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "required": [
@@ -3364,7 +3364,7 @@
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "required": [
@@ -3508,7 +3508,7 @@
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "required": [
@@ -3537,7 +3537,7 @@
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "additionalProperties": false
@@ -3580,7 +3580,7 @@
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "required": [
@@ -3590,7 +3590,7 @@
     },
     "mechanics": {
       "type": "object",
-      "description": "Facts about how something works, as fields.",
+      "description": "Facts about how something works, split into fields that software can use.",
       "properties": {
         "activations": {
           "type": "array",
@@ -3646,7 +3646,7 @@
             },
             "extensions": {
               "$ref": "#/$defs/extensions",
-              "description": "Application data."
+              "description": "Extra data that belongs to one app."
             }
           },
           "required": [
@@ -3704,7 +3704,7 @@
             },
             "extensions": {
               "$ref": "#/$defs/extensions",
-              "description": "Application data."
+              "description": "Extra data that belongs to one app."
             }
           },
           "required": [
@@ -3808,7 +3808,7 @@
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "additionalProperties": false
@@ -3860,7 +3860,7 @@
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "required": [
@@ -3909,7 +3909,7 @@
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "required": [
@@ -3957,7 +3957,7 @@
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "required": [
@@ -3982,7 +3982,7 @@
       "properties": {
         "key": {
           "$ref": "#/$defs/key",
-          "description": "Local name of this entry."
+          "description": "Short name for this entry. Other parts of the record use it to point here."
         },
         "name": {
           "type": "string",
@@ -4052,15 +4052,15 @@
         },
         "spell": {
           "$ref": "#/$defs/contentRef",
-          "description": "Spell concerned."
+          "description": "The spell this is about."
         },
         "feature": {
           "$ref": "#/$defs/contentRef",
-          "description": "Feature concerned."
+          "description": "The feature this is about."
         },
         "ability": {
           "$ref": "#/$defs/ability",
-          "description": "Ability concerned."
+          "description": "The ability this is about."
         },
         "attackBonus": {
           "$ref": "#/$defs/statistic",
@@ -4096,7 +4096,7 @@
             },
             "extensions": {
               "$ref": "#/$defs/extensions",
-              "description": "Application data."
+              "description": "Extra data that belongs to one app."
             }
           },
           "required": [
@@ -4145,7 +4145,7 @@
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "required": [
@@ -4204,7 +4204,7 @@
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "additionalProperties": false,
@@ -4229,7 +4229,7 @@
             "properties": {
               "ref": {
                 "$ref": "#/$defs/contentRef",
-                "description": "The content this entry is."
+                "description": "What this entry is, by id and name."
               },
               "origin": {
                 "$ref": "#/$defs/origin",
@@ -4248,7 +4248,7 @@
               },
               "extensions": {
                 "$ref": "#/$defs/extensions",
-                "description": "Application data."
+                "description": "Extra data that belongs to one app."
               }
             },
             "required": [
@@ -4265,7 +4265,7 @@
             "properties": {
               "ref": {
                 "$ref": "#/$defs/contentRef",
-                "description": "The content this entry is."
+                "description": "What this entry is, by id and name."
               },
               "origin": {
                 "$ref": "#/$defs/origin",
@@ -4284,7 +4284,7 @@
               },
               "extensions": {
                 "$ref": "#/$defs/extensions",
-                "description": "Application data."
+                "description": "Extra data that belongs to one app."
               }
             },
             "required": [
@@ -4301,7 +4301,7 @@
             "properties": {
               "ref": {
                 "$ref": "#/$defs/contentRef",
-                "description": "The content this entry is."
+                "description": "What this entry is, by id and name."
               },
               "origin": {
                 "$ref": "#/$defs/origin",
@@ -4320,7 +4320,7 @@
               },
               "extensions": {
                 "$ref": "#/$defs/extensions",
-                "description": "Application data."
+                "description": "Extra data that belongs to one app."
               }
             },
             "required": [
@@ -4332,7 +4332,7 @@
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "additionalProperties": false
@@ -4440,7 +4440,7 @@
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "required": [
@@ -4575,7 +4575,7 @@
             },
             "extensions": {
               "$ref": "#/$defs/extensions",
-              "description": "Application data."
+              "description": "Extra data that belongs to one app."
             }
           },
           "additionalProperties": false,
@@ -4664,11 +4664,11 @@
                 },
                 "modifier": {
                   "$ref": "#/$defs/statistic",
-                  "description": "Ability modifier: half of the score minus 10, rounded down."
+                  "description": "Ability modifier: the score minus 10, then halved and rounded down."
                 },
                 "extensions": {
                   "$ref": "#/$defs/extensions",
-                  "description": "Application data."
+                  "description": "Extra data that belongs to one app."
                 }
               },
               "required": [
@@ -4692,11 +4692,11 @@
                 },
                 "modifier": {
                   "$ref": "#/$defs/statistic",
-                  "description": "Ability modifier: half of the score minus 10, rounded down."
+                  "description": "Ability modifier: the score minus 10, then halved and rounded down."
                 },
                 "extensions": {
                   "$ref": "#/$defs/extensions",
-                  "description": "Application data."
+                  "description": "Extra data that belongs to one app."
                 }
               },
               "required": [
@@ -4720,11 +4720,11 @@
                 },
                 "modifier": {
                   "$ref": "#/$defs/statistic",
-                  "description": "Ability modifier: half of the score minus 10, rounded down."
+                  "description": "Ability modifier: the score minus 10, then halved and rounded down."
                 },
                 "extensions": {
                   "$ref": "#/$defs/extensions",
-                  "description": "Application data."
+                  "description": "Extra data that belongs to one app."
                 }
               },
               "required": [
@@ -4748,11 +4748,11 @@
                 },
                 "modifier": {
                   "$ref": "#/$defs/statistic",
-                  "description": "Ability modifier: half of the score minus 10, rounded down."
+                  "description": "Ability modifier: the score minus 10, then halved and rounded down."
                 },
                 "extensions": {
                   "$ref": "#/$defs/extensions",
-                  "description": "Application data."
+                  "description": "Extra data that belongs to one app."
                 }
               },
               "required": [
@@ -4776,11 +4776,11 @@
                 },
                 "modifier": {
                   "$ref": "#/$defs/statistic",
-                  "description": "Ability modifier: half of the score minus 10, rounded down."
+                  "description": "Ability modifier: the score minus 10, then halved and rounded down."
                 },
                 "extensions": {
                   "$ref": "#/$defs/extensions",
-                  "description": "Application data."
+                  "description": "Extra data that belongs to one app."
                 }
               },
               "required": [
@@ -4804,11 +4804,11 @@
                 },
                 "modifier": {
                   "$ref": "#/$defs/statistic",
-                  "description": "Ability modifier: half of the score minus 10, rounded down."
+                  "description": "Ability modifier: the score minus 10, then halved and rounded down."
                 },
                 "extensions": {
                   "$ref": "#/$defs/extensions",
-                  "description": "Application data."
+                  "description": "Extra data that belongs to one app."
                 }
               },
               "required": [
@@ -4835,11 +4835,11 @@
                 },
                 "modifier": {
                   "$ref": "#/$defs/statistic",
-                  "description": "Ability modifier: half of the score minus 10, rounded down."
+                  "description": "Ability modifier: the score minus 10, then halved and rounded down."
                 },
                 "extensions": {
                   "$ref": "#/$defs/extensions",
-                  "description": "Application data."
+                  "description": "Extra data that belongs to one app."
                 }
               },
               "required": [
@@ -4930,7 +4930,7 @@
             "properties": {
               "ref": {
                 "$ref": "#/$defs/contentRef",
-                "description": "The content this entry is."
+                "description": "What this entry is, by id and name."
               },
               "speaks": {
                 "type": "boolean",
@@ -4938,7 +4938,7 @@
               },
               "extensions": {
                 "$ref": "#/$defs/extensions",
-                "description": "Application data."
+                "description": "Extra data that belongs to one app."
               }
             },
             "required": [
@@ -4967,7 +4967,7 @@
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "additionalProperties": false
@@ -4975,7 +4975,7 @@
     "pointer": {
       "type": "string",
       "pattern": "^(/([^/~]|~[01])*)+$",
-      "description": "JSON Pointer from the root of this document.",
+      "description": "Path to another place in this record, written as a JSON Pointer, such as /statistics/proficiencyBonus/value.",
       "examples": [
         "/statistics/armorClass"
       ]
@@ -4994,7 +4994,7 @@
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "required": [
@@ -5053,7 +5053,7 @@
               },
               "extensions": {
                 "$ref": "#/$defs/extensions",
-                "description": "Application data."
+                "description": "Extra data that belongs to one app."
               }
             },
             "required": [
@@ -5109,7 +5109,7 @@
               },
               "extensions": {
                 "$ref": "#/$defs/extensions",
-                "description": "Application data."
+                "description": "Extra data that belongs to one app."
               }
             },
             "required": [
@@ -5127,7 +5127,7 @@
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "required": [
@@ -5177,7 +5177,7 @@
             },
             "extensions": {
               "$ref": "#/$defs/extensions",
-              "description": "Application data."
+              "description": "Extra data that belongs to one app."
             }
           },
           "required": [
@@ -5210,7 +5210,7 @@
             },
             "extensions": {
               "$ref": "#/$defs/extensions",
-              "description": "Application data."
+              "description": "Extra data that belongs to one app."
             }
           },
           "required": [
@@ -5230,7 +5230,7 @@
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "additionalProperties": false,
@@ -5313,7 +5313,7 @@
         },
         "extensions": {
           "$ref": "#/$defs/extensions",
-          "description": "Application data."
+          "description": "Extra data that belongs to one app."
         }
       },
       "required": [

@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Check Open Character JSON records. Repository quality checks only.
+"""Check Open Character JSON files.
 
-Usage: python scripts/validate.py record.json [more.json ...]
+Usage: python scripts/validate.py character.json [more.json ...]
        python scripts/validate.py --self-test
 Needs: pip install "jsonschema[format]"
 
-Structure is checked against the JSON Schema, then the consistency rules in
-SPECIFICATION.md section 8. Things that are unusual but allowed are printed as
-warnings, and never make a record fail. Whether a character is legal is not
-checked.
+Each file is checked against the JSON Schema, then against the rules in
+section 8 of SPECIFICATION.md. Things that are unusual but allowed are printed
+as warnings, and never make a file fail. Whether a character is legal under
+the game rules is not checked.
+
+--self-test checks the examples, then the sample mistakes in tests/cases.json.
 """
 import copy
 import json
@@ -350,7 +352,7 @@ def consistency(doc):
             current = holders.get(current)
         check(current is None, "/equipment/items", f"'{key}' is inside itself")
 
-    # State: a repeated entry is a defect, an amount past its limit is only unusual
+    # State: a repeated entry is a mistake, an amount past its limit is only unusual
     only_once([e["target"] for e in state.get("effective", [])], "/state/effective", "target")
     only_once([r["resource"] for r in state.get("resources", [])], "/state/resources", "pool")
     only_once([c["companion"] for c in state.get("companions", [])], "/state/companions", "companion")

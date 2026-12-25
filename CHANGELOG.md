@@ -1,28 +1,42 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+This page lists what has changed in the format, and how to update a character file you already have.
 
-First working draft: specification, schema, four examples, and tests.
+## 0.1.0 (preview)
 
-Changes to the draft since it was first published on 24 December 2026. A record written before them needs these edits:
+The first version: the specification, the schema, four example characters and a checker.
 
-| Before | Now |
+### Updating an older file
+
+The preview was first published on 24 December 2026 and has changed since. If you made a character file with an earlier copy, make these edits:
+
+| If your file has | Change it to |
 | --- | --- |
-| `modifier: 3` in ability scores | `modifier: { "value": 3 }`, and pointers to it end in `/modifier/value` |
-| Plain numbers in `spellSlots`, `pactSlots`, `senses`, `carryingCapacity`, `attunementLimit` and `attacksPerAction` | `{ "value": … }`, with an optional `derivation` |
+| `modifier: 3` in ability scores | `modifier: { "value": 3 }`. Paths that point to it now end in `/modifier/value` |
+| Plain numbers in `spellSlots`, `pactSlots`, `senses`, `carryingCapacity`, `attunementLimit` or `attacksPerAction` | `{ "value": … }`. You may add a `derivation` |
 | `abilities.increases`, with `amount` | `abilities.changes`, with `operation` and `value` |
 | `save: { "ability": "wisdom", "dc": 13 }` | `save: { "abilities": ["wisdom"], "dc": { "value": 13 } }` |
-| `save` in `statistics.saveDcs` | `saves`, a list |
+| `save` in `statistics.saveDcs` | `saves`, which is a list |
 | `type: "ranged-weapon"` for a thrown Melee weapon, such as a javelin or handaxe | `type: "melee-weapon"` with `mode: "ranged"`. A dart stays `ranged-weapon` |
-| One attack entry with both a `reach` and a `range` | Two entries, with `mode: "melee"` and `mode: "ranged"` |
-| `costs` on a spell left out the normal spell slot | `costs` lists every way to pay. Add `{ "pay": "spell-slot", "minimumSlotLevel": … }` where slots also work |
+| One attack with both a `reach` and a `range` | Two attacks, one with `mode: "melee"` and one with `mode: "ranged"` |
+| `costs` on a spell that leaves out the normal spell slot | `costs` that lists every way to pay. Where slots also work, add `{ "pay": "spell-slot", "minimumSlotLevel": … }` |
+| `costs` that do not say which pool or item is used | `costs` that name the pool in `resource` or the item in `item` |
 | Origin kind `other` for something a spell brought | Origin kind `spell` |
 | `retained` inside a form's `statistics` | `retained` on the form itself |
-| Steps `minimum` and `maximum` in a derivation | `at-least` and `at-most`, as in Open Rules Question JSON |
-| `publication` in a `citation` of `content` | `book`, with a book code such as `phb-2024`. `heading` is required |
+| Derivation steps `minimum` and `maximum` | `at-least` and `at-most` |
+| `publication` in a `citation` | `book`, with a book code such as `phb-2024`. `heading` is now required |
 
-New and optional: `mode` on an attack, `statistics.jumpDistances`, `statistics.featureValues`, `name` and `when` in `saveDcs`, `also` in a cost, and `divide` in a derivation. A cost must now name its pool or item. Numbers that cannot be negative, such as a Hit Point maximum, are checked.
+### New optional fields
 
-The recommended kinds in section 3 now include the ones that Open Rules Reference JSON uses for rules terms. An id stays the same when a later SRD adds the option.
+- `mode` on an attack
+- `statistics.jumpDistances` and `statistics.featureValues`
+- `name` and `when` in `saveDcs`
+- `also` in a cost
+- `divide` as a step in a derivation
 
-The naming advice in section 3 is more detailed. It is still advice, so no id has become invalid, but ids that differ from it are worth correcting.
+### Other changes
+
+- Numbers that cannot be negative, such as a Hit Point maximum, are now checked.
+- The recommended kinds in section 3 of the specification include the ones that Open Rules Reference JSON uses for rules terms.
+- Section 3 gives more detailed advice on naming. Ids that do not follow it are still valid.
+- An id stays the same when a newer SRD adds the option.
