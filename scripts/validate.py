@@ -18,7 +18,7 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, ValidationError, validators
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = ROOT / "schemas" / "0.1.0" / "character.schema.json"
@@ -124,9 +124,9 @@ def run_steps(steps):
             total *= value
         elif operation == "divide":
             total /= value
-        elif operation == "minimum":
+        elif operation == "at-least":
             total = max(total, value)
-        elif operation == "maximum":
+        elif operation == "at-most":
             total = min(total, value)
         if "round" in step:
             total = Fraction(math.floor(total) if step["round"] == "down" else math.ceil(total))
@@ -211,6 +211,12 @@ def consistency(doc):
     ids += [("/content", i) for i in doc.get("content", {})] + [("/statistics/skills", i) for i in stats["skills"]]
     for path, content_id in ids:
         check(content_id.split(":")[0] in doc["sources"], path, f"source of '{content_id}' is not in sources")
+
+    # Printed places
+    for content_id, entry in doc.get("content", {}).items():
+        place = entry.get("citation", {})
+        if "endPage" in place:
+            check(place["endPage"] > place["page"], f"/content/{content_id}/citation", "endPage is not higher than page")
 
     # Costs
     for path, obj in objects:
@@ -395,6 +401,15 @@ def consistency(doc):
     return problems, warnings
 
 
+def whole_pattern(validator, pattern, instance, schema):
+    """In Python a final $ also allows a line break after it. JSON Schema does not."""
+    if isinstance(instance, str) and not re.search(re.sub(r"\$$", r"\\Z", pattern), instance):
+        yield ValidationError(f"{instance!r} does not match {pattern!r}")
+
+
+SchemaValidator = validators.extend(Draft202012Validator, {"pattern": whole_pattern})
+
+
 def check_text(text, validator):
     """Return the findings by kind: json, structure, consistency and warning."""
     found = {"json": [], "structure": [], "consistency": [], "warning": []}
@@ -465,7 +480,7 @@ def self_test(validator):
 def main(arguments):
     schema = load(SCHEMA)
     Draft202012Validator.check_schema(schema)
-    validator = Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
+    validator = SchemaValidator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
     if arguments == ["--self-test"]:
         return self_test(validator)
     failed = False

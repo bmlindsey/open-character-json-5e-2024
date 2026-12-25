@@ -98,6 +98,7 @@ A reader that does not recognize an id must keep it, and should show the name.
 | `weapon-group`, `armor-group` | Groups, such as Martial weapons or Heavy armor |
 | `weapon-property`, `mastery` | Weapon properties and mastery properties |
 | `condition`, `damage-type`, `creature-type`, `creature`, `action` | Rules terms, creatures and actions |
+| `area-of-effect`, `attitude`, `hazard`, `ability`, `sense`, `rule` | Other rules terms. A record rarely needs them, but [Open Rules Reference JSON](https://github.com/bmlindsey/open-rules-reference-json-5e-2024) uses them |
 
 `option` covers Metamagic, Eldritch Invocations, maneuvers, lineages, ancestries and any similar list, so a new kind of list never needs a new kind of id. Any other lowercase word is also valid.
 
@@ -112,7 +113,7 @@ Two applications can match the same option only if they use the same prefix. The
 | `dmg-2024` | Dungeon Master's Guide (2024) |
 | `mm-2024` | Monster Manual (2024 rules, published 2025) |
 
-- **The SRD comes first.** An option that is in the SRD should use `srd-5.2`, even when the user owns the handbook. Otherwise the same spell would have two ids.
+- **The SRD comes first.** An option that is in the SRD when it first gets an id should use `srd-5.2`, even when the user owns the handbook. Otherwise the same spell would have two ids.
 - **Then the first 2024-rules book.** An option printed in several books should use the earliest one.
 - **Any other book** can use any prefix. Its title as a slug is an easy choice.
 - **Homebrew** can use any prefix that is not in this table. A distinctive one, such as the name of the setting or a domain you control (`com.example.tides`), is less likely to clash with someone else's.
@@ -149,6 +150,8 @@ Spells, feats, items and the other kinds need none. A feature gained again or im
 **One id however it was gained.** The Light spell has the same id from a class, a feat or an item. Its `source` or `origin` tells them apart. The class list picked for Magic Initiate goes in the `list` of its entry in `spellcasting.sources`, and a feat taken twice has two entries with different keys.
 
 **Before using `srd-5.2`, look the option up in the SRD.** It leaves out many handbook options, including most subclasses, backgrounds and feats. A feature or trait takes the prefix of the book it is printed in, so a handbook subclass of an SRD class is `phb-2024:subclass/fighter/example-subclass`.
+
+**An id does not change.** Once an option has a correct id, it keeps it. If a later SRD adds an option that was first in the handbook, the id still starts with `phb-2024`. Only an id that was wrong from the start is corrected. [Open Rules Reference JSON](https://github.com/bmlindsey/open-rules-reference-json-5e-2024) follows the same rule and lists the ids it has corrected.
 
 **Reprints and changes.** A reprint or an erratum keeps the id, and the source's `version` can say which printing was used. A new version that works differently, or your own variant, gets an id under its own source, and `basedOn` in `content` can name the original.
 
@@ -242,8 +245,8 @@ Steps are applied from first to last. The first must be `start`, and the final r
 | --- | --- |
 | `start` | Begin with this number |
 | `add`, `subtract`, `multiply`, `divide` | Ordinary arithmetic, with no rounding of its own. Dividing by 0 is not allowed |
-| `minimum` | Raise it to this number if it is lower |
-| `maximum` | Lower it to this number if it is higher |
+| `at-least` | Raise it to this number if it is lower |
+| `at-most` | Lower it to this number if it is higher |
 | `set` | Replace it |
 
 `round` applies after the step it is on. `down` goes to the next lower whole number and `up` to the next higher one, so -0.5 rounds down to -1. Units do not change between steps: a distance in feet stays in feet.
@@ -518,11 +521,13 @@ Details of the options in the record, keyed by content id. This is what lets a r
 | --- | --- |
 | `summary` | What it does, in the writer's own words |
 | `mechanics` | How it works, as fields |
-| `citation` | Book, page and heading where the full rule can be read |
+| `citation` | Where the full rule is printed: `book` and `heading`, and optionally `chapter`, `entry`, `page` and `endPage` |
 | `description` | Full text, which must come with `rights` |
 | `rights` | Whether that text may be passed on: `original`, `open-license` or `personal` |
 | `authors` | Who made it, when the source does not already say |
 | `basedOn`, `data` | The content it is a variant of, and any further detail in the writer's own shape |
+
+In a `citation`, `book` is `srd-5.2.1`, `phb-2024`, `dmg-2024`, `mm-2024`, `basic-rules-2024`, or a code of your own such as `tidebound:harbor-guide`. The fields mean the same as in [Open Rules Reference JSON](https://github.com/bmlindsey/open-rules-reference-json-5e-2024), so a place can be copied from one to the other. Leave out a page that nobody has looked up.
 
 What granted an option is not repeated here. It is the `origin` of the feat, feature, option or item in the record, for homebrew as for anything else.
 
@@ -595,6 +600,7 @@ A consistent record meets all of these:
 12. No container is inside itself.
 13. `maximumAmount` is not below `amount`.
 14. In `state`, no pool, companion or `effective` target is listed twice.
+15. In a `citation`, `endPage` is higher than `page`.
 
 **Warnings.** Some differences are usually mistakes but can be right for a homebrew or unusual character. A checker should report them, and must not reject the record for them:
 
