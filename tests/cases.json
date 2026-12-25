@@ -90,5 +90,6 @@
   {"name": "weapon attack with a range and no mode", "base": "fighter-1.json", "changes": [{"op": "remove", "path": "/statistics/attacks/2/mode"}], "expect": "warning", "message": "has a range and no mode"},
   {"name": "attack mode of your own", "base": "fighter-1.json", "changes": [{"op": "replace", "path": "/statistics/attacks/2/mode", "value": "tidebound:ricochet"}], "expect": "valid"},
   {"name": "familiar from a spell", "base": "wizard-4-rogue-1.json", "changes": [{"op": "add", "path": "/companions", "value": [{"key": "familiar", "name": "Pip", "relationship": "familiar", "origin": {"kind": "spell", "id": "srd-5.2:spell/find-familiar"}}]}], "expect": "valid"},
-  {"name": "misspelled origin kind", "base": "fighter-1.json", "changes": [{"op": "replace", "path": "/feats/0/origin/kind", "value": "spel"}], "expect": "structure", "message": "'spel' is not valid"}
+  {"name": "misspelled origin kind", "base": "fighter-1.json", "changes": [{"op": "replace", "path": "/feats/0/origin/kind", "value": "spel"}], "expect": "structure", "message": "'spel' is not valid"},
+  {"name": "line break after an id", "base": "fighter-1.json", "changes": [{"op": "replace", "path": "/species/ref/id", "value": "srd-5.2:species/goliath\n"}], "expect": "structure", "message": "does not match"}
 ]

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://bmlindsey.github.io/open-character-json-5e-2024/schemas/0.1.0/character.schema.json",
-  "title": "Open Character JSON Specification for 5e (2024)",
+  "title": "Open Character JSON for 5e (2024)",
   "description": "A fifth-edition character under the 2024 rules. The specification document explains the rules a schema cannot check.",
   "type": "object",
   "properties": {

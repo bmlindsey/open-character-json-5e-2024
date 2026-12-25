@@ -855,8 +855,8 @@
     {
       "key": "sorcery-points",
       "ref": {
-        "id": "srd-5.2:feature/sorcerer/sorcery-points",
-        "name": "Sorcery Points"
+        "id": "srd-5.2:feature/sorcerer/font-of-magic",
+        "name": "Font of Magic"
       },
       "origin": {
         "kind": "class",

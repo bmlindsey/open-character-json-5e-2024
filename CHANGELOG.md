@@ -21,4 +21,6 @@ Changes to the draft since it was first published on 24 December 2026. A record 
 
 New and optional: `mode` on an attack, `statistics.jumpDistances`, `statistics.featureValues`, `name` and `when` in `saveDcs`, `also` in a cost, and `divide` in a derivation. A cost must now name its pool or item. Numbers that cannot be negative, such as a Hit Point maximum, are checked.
 
+The recommended kinds in section 3 now include the ones that Open Rules Reference JSON uses for rules terms. An id stays the same when a later SRD adds the option.
+
 The naming advice in section 3 is more detailed. It is still advice, so no id has become invalid, but ids that differ from it are worth correcting.
