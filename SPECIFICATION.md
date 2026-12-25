@@ -245,8 +245,8 @@ Steps are applied from first to last. The first must be `start`, and the final r
 | --- | --- |
 | `start` | Begin with this number |
 | `add`, `subtract`, `multiply`, `divide` | Ordinary arithmetic, with no rounding of its own. Dividing by 0 is not allowed |
-| `minimum` | Raise it to this number if it is lower |
-| `maximum` | Lower it to this number if it is higher |
+| `at-least` | Raise it to this number if it is lower |
+| `at-most` | Lower it to this number if it is higher |
 | `set` | Replace it |
 
 `round` applies after the step it is on. `down` goes to the next lower whole number and `up` to the next higher one, so -0.5 rounds down to -1. Units do not change between steps: a distance in feet stays in feet.
@@ -521,11 +521,13 @@ Details of the options in the record, keyed by content id. This is what lets a r
 | --- | --- |
 | `summary` | What it does, in the writer's own words |
 | `mechanics` | How it works, as fields |
-| `citation` | Book, page and heading where the full rule can be read |
+| `citation` | Where the full rule is printed: `book` and `heading`, and optionally `chapter`, `entry`, `page` and `endPage` |
 | `description` | Full text, which must come with `rights` |
 | `rights` | Whether that text may be passed on: `original`, `open-license` or `personal` |
 | `authors` | Who made it, when the source does not already say |
 | `basedOn`, `data` | The content it is a variant of, and any further detail in the writer's own shape |
+
+In a `citation`, `book` is `srd-5.2.1`, `phb-2024`, `dmg-2024`, `mm-2024`, `basic-rules-2024`, or a code of your own such as `tidebound:harbor-guide`. The fields mean the same as in [Open Rules Reference JSON](https://github.com/bmlindsey/open-rules-reference-json-5e-2024), so a place can be copied from one to the other. Leave out a page that nobody has looked up.
 
 What granted an option is not repeated here. It is the `origin` of the feat, feature, option or item in the record, for homebrew as for anything else.
 
@@ -598,6 +600,7 @@ A consistent record meets all of these:
 12. No container is inside itself.
 13. `maximumAmount` is not below `amount`.
 14. In `state`, no pool, companion or `effective` target is listed twice.
+15. In a `citation`, `endPage` is higher than `page`.
 
 **Warnings.** Some differences are usually mistakes but can be right for a homebrew or unusual character. A checker should report them, and must not reject the record for them:
 

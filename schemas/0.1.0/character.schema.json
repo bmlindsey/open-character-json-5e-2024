@@ -3176,20 +3176,48 @@
           "type": "object",
           "description": "Where the full rule can be read.",
           "properties": {
-            "publication": {
+            "book": {
+              "type": "string",
+              "anyOf": [
+                {
+                  "enum": [
+                    "srd-5.2.1",
+                    "phb-2024",
+                    "dmg-2024",
+                    "mm-2024",
+                    "basic-rules-2024"
+                  ]
+                },
+                {
+                  "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*)*$"
+                }
+              ],
+              "description": "Book code, as in Open Rules Reference JSON. Any other book is written prefix:word."
+            },
+            "chapter": {
               "type": "string",
               "minLength": 1,
-              "description": "Book or document."
-            },
-            "page": {
-              "type": "integer",
-              "minimum": 1,
-              "description": "Page number."
+              "description": "Chapter, as printed."
             },
             "heading": {
               "type": "string",
               "minLength": 1,
-              "description": "Heading the rule is under."
+              "description": "Nearest heading, as printed, including a tag in brackets."
+            },
+            "entry": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The named part under the heading that holds the passage, when the heading covers several."
+            },
+            "page": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Page number as printed on the page."
+            },
+            "endPage": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Last page, when the passage runs on."
             },
             "extensions": {
               "$ref": "#/$defs/extensions",
@@ -3197,8 +3225,14 @@
             }
           },
           "required": [
-            "publication"
+            "book",
+            "heading"
           ],
+          "dependentRequired": {
+            "endPage": [
+              "page"
+            ]
+          },
           "additionalProperties": false
         },
         "mechanics": {
@@ -4992,11 +5026,11 @@
                   "subtract",
                   "multiply",
                   "divide",
-                  "minimum",
-                  "maximum",
+                  "at-least",
+                  "at-most",
                   "set"
                 ],
-                "description": "minimum: raise the running value to at least this. maximum: lower it to at most this."
+                "description": "at-least: raise the running value to this if it is lower. at-most: lower it to this if it is higher."
               },
               "value": {
                 "type": "number",
