@@ -172,7 +172,9 @@ Spells, feats, items and the other kinds need no middle part. A feature that imp
 
 **Check the SRD before using `srd-5.2`.** The SRD leaves out many handbook options, including most subclasses, backgrounds and feats. A feature or trait takes the prefix of the book it is printed in, so a handbook subclass of an SRD class is `phb-2024:subclass/fighter/example-subclass`.
 
-**A correct id never changes.** If an option was first in the handbook and a newer SRD adds it, its id still starts with `phb-2024`. Only an id that was wrong from the start is corrected. [Open Rules Reference JSON](https://github.com/bmlindsey/open-rules-reference-json-5e-2024) follows the same rule and lists the ids it has corrected.
+**A correct id does not change from version 1.0.0 on.** Before version 1.0.0 of this specification, the id for an option may still change, and the [changelog](CHANGELOG.md) explains each change. From 1.0.0 on, an id stays the same. If an option was first in the handbook and a newer SRD adds it, its id still starts with `phb-2024`. Only an id that was wrong from the start is corrected.
+
+[Open Rules Reference JSON](https://github.com/bmlindsey/open-rules-reference-json-5e-2024) follows the same rule, but counts from version 1.0.0 of each collection of references. It lists an old id in `formerIds` or explains the change in the changelog.
 
 **Reprints and variants.** A reprint or a printed correction keeps the id, and the source's `version` can say which printing was used. A new version that works differently, or your own variant, gets an id under its own source. `basedOn` in `content` can name the original.
 

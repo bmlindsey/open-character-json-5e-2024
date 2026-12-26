@@ -39,4 +39,4 @@ The preview was first published on 24 December 2026 and has changed since. If yo
 - Numbers that cannot be negative, such as a Hit Point maximum, are now checked.
 - The recommended kinds in section 3 of the specification include the ones that Open Rules Reference JSON uses for rules terms.
 - Section 3 gives more detailed advice on naming. Ids that do not follow it are still valid.
-- An id stays the same when a newer SRD adds the option.
+- Ids may still change before version 1.0.0. From 1.0.0 on, a correct id stays the same, even when a newer SRD adds the option.
