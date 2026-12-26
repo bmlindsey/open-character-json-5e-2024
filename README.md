@@ -59,6 +59,8 @@ This is version 0.1.0, a preview. The format can still change, and the [changelo
 - [Open Rules Reference JSON](https://github.com/bmlindsey/open-rules-reference-json-5e-2024) lists where each rule, spell, feat or condition is printed. It uses the same ids.
 - [Open Rules Question JSON](https://github.com/bmlindsey/open-rules-question-json-5e-2024) describes worked rules questions, which can take numbers from a character file.
 
+[How the three formats work together](https://github.com/bmlindsey/open-rules-question-json-5e-2024/blob/main/WORKING_TOGETHER.md) explains the connections with a full example.
+
 ## License
 
 You may use this format for anything, under the [MIT License](LICENSE). Names and numbers from the System Reference Document stay under the CC-BY-4.0 license, as credited in the [notice](NOTICE.md). No rules text is included.
