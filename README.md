@@ -63,6 +63,6 @@ This is version 0.1.0, a preview. The format can still change, and the [changelo
 
 ## License
 
-You may use this format for anything, under the [MIT License](LICENSE). Names and numbers from the System Reference Document stay under the CC-BY-4.0 license, as credited in the [notice](NOTICE.md). No rules text is included.
+You may use this format for anything, under the [MIT License](LICENSE). The names and numbers credited in the [notice](NOTICE.md) stay under the CC-BY-4.0 license. No rules text is included.
 
 This is an independent, unofficial project. It is compatible with fifth edition.

@@ -127,7 +127,7 @@ Two apps can recognize the same option only if they use the same prefix for its 
 
 | Prefix | Source |
 | --- | --- |
-| `5e-2024` | Anything printed in the official 2024 core rules: the Player's Handbook, Dungeon Master's Guide, Monster Manual and System Reference Document (SRD) |
+| `5e-2024` | Anything printed in the official 2024 core rules: the Player's Handbook, Dungeon Master's Guide and Monster Manual |
 | Any other prefix | Everything else, such as other books and homebrew |
 
 **The prefix says whose rules they are.** `5e-2024` does not say which book prints an option, or that its text may be copied. The book goes in a `citation`, described under `content` in section 6. Section 10 covers what may be shared.
@@ -149,7 +149,7 @@ Two records can be compared only when they use the same id for the same option. 
 
 - Use the name as the source prints it, singular or plural. Leave out details about the character, such as a quantity, a level or how it was gained.
 - Replace accented letters with plain ones. Write `&` as `and`, and a `+` before a number as `plus`.
-- For the core rules, take the name from the Player's Handbook if it is there. Otherwise, use the core book that prints it. The SRD prints a few options under a different name, which `name` may show.
+- For the core rules, take the name from the Player's Handbook if it is there. Otherwise, use the core book that prints it.
 
 **The middle parts** say what an option belongs to:
 
@@ -326,7 +326,7 @@ One entry for each source prefix used in the record. Each has a name and the rul
 }
 ```
 
-**The core rules have one entry.** `5e-2024` covers all the core books and the SRD. Do not give it the SRD's license, because it also covers books that are not openly licensed.
+**The core rules have one entry.** `5e-2024` covers all the core books. Do not give it a `license`, because those books are not openly licensed.
 
 **The rules edition is always clear.** Every id names its source, and every source must state its `ruleset`. A character can combine a 2024 class, an older subclass and a homebrew feat. That record has three sources, and each part shows its own edition. Older books are marked `"ruleset": "5e-2014"`. Homebrew states the edition it was written for.
 
@@ -660,7 +660,7 @@ You should include an entry with a `summary` or `mechanics` for every homebrew o
 }
 ```
 
-**Citations.** `book` is `srd-5.2.1`, `phb-2024`, `dmg-2024`, `mm-2024`, `basic-rules-2024`, or a code of your own such as `tidebound:harbor-guide`. The fields mean the same as in [Open Rules Reference JSON](https://github.com/bmlindsey/open-rules-reference-json-5e-2024), so a citation can be copied from one to the other. Leave out a page number that nobody has looked up.
+**Citations.** `book` is `phb-2024`, `dmg-2024`, `mm-2024`, `basic-rules-2024`, or a code of your own such as `tidebound:harbor-guide`. The fields mean the same as in [Open Rules Reference JSON](https://github.com/bmlindsey/open-rules-reference-json-5e-2024), so a citation can be copied from one to the other. Leave out a page number that nobody has looked up.
 
 **Mechanics.** Every field in `mechanics` is optional. Which ones to fill in depends on what the entry is:
 
@@ -750,15 +750,15 @@ With those three present, any number can be traced back to a decision. In the [l
 
 This section describes how the files here were made and what to consider when sharing your own. It is not legal advice.
 
-**What is published here.** The specification, schema, examples and tests contain names, ids and numbers of game options, and homebrew written for the examples. They contain no rules text. Every published game option they name is in SRD 5.2.1 (the System Reference Document), which is available under the CC-BY-4.0 license and is credited in [`NOTICE.md`](NOTICE.md). Everything else is under the [MIT License](LICENSE).
+**What is published here.** The specification, schema, examples and tests contain names, ids and numbers of game options, and homebrew written for the examples. They contain no rules text. The names and numbers of published game options are available under the CC-BY-4.0 license, and are credited in [`NOTICE.md`](NOTICE.md). Everything else is under the [MIT License](LICENSE).
 
-**Options outside the SRD.** Most subclasses, feats and backgrounds are in books that are not openly licensed. A record can still use them. It names the option, gives the source, and holds the player's choices and the resulting numbers:
+**Options from published books.** Most books are not openly licensed. A record can still use their options. It names the option, gives the source, and holds the player's choices and the resulting numbers:
 
 ```json
 { "id": "5e-2024:subclass/fighter/example-subclass", "name": "Example Subclass" }
 ```
 
-An id does not show whether an option is in the SRD. Ids for the core rules all start with `5e-2024`, including options from books that are not openly licensed. Before you share rules text, check the SRD itself.
+An id does not show whether the text of an option may be shared. Before you share rules text, check its license.
 
 **What you may add to your own records.** A private record may hold more, in `content`. A `summary` and `effects` must be in the writer's own words. Copied text belongs only in `description`, with its `rights`:
 
@@ -770,4 +770,4 @@ An id does not show whether an option is in the SRD. Ids for the core rules all 
 
 The rest of the record still works after the text is removed.
 
-**Names and trademarks.** The format does not use the game's trademarks in its name, and apps should not suggest that the game's publisher endorses them. The SRD permits the phrases "compatible with fifth edition" and "5E compatible".
+**Names and trademarks.** The format does not use the game's trademarks in its name, and apps should not suggest that the game's publisher endorses them. This project describes itself as "compatible with fifth edition".
