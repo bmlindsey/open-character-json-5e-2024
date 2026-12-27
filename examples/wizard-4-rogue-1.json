@@ -13,11 +13,8 @@
     }
   },
   "sources": {
-    "srd-5.2": {
-      "name": "System Reference Document 5.2.1",
-      "version": "5.2.1",
-      "url": "https://www.dndbeyond.com/srd",
-      "license": "CC-BY-4.0",
+    "5e-2024": {
+      "name": "Core Rulebooks (2024)",
       "ruleset": "5e-2024"
     },
     "lanternworks": {
@@ -42,18 +39,18 @@
   },
   "species": {
     "ref": {
-      "id": "srd-5.2:species/elf",
+      "id": "5e-2024:species/elf",
       "name": "Elf"
     },
     "creatureType": {
-      "id": "srd-5.2:creature-type/humanoid",
+      "id": "5e-2024:creature-type/humanoid",
       "name": "Humanoid"
     },
     "size": "medium"
   },
   "background": {
     "ref": {
-      "id": "srd-5.2:background/sage",
+      "id": "5e-2024:background/sage",
       "name": "Sage"
     }
   },
@@ -63,18 +60,18 @@
     "classes": [
       {
         "class": {
-          "id": "srd-5.2:class/wizard",
+          "id": "5e-2024:class/wizard",
           "name": "Wizard"
         },
         "level": 4,
         "subclass": {
-          "id": "srd-5.2:subclass/wizard/evoker",
+          "id": "5e-2024:subclass/wizard/evoker",
           "name": "Evoker"
         }
       },
       {
         "class": {
-          "id": "srd-5.2:class/rogue",
+          "id": "5e-2024:class/rogue",
           "name": "Rogue"
         },
         "level": 1
@@ -83,7 +80,7 @@
     "history": [
       {
         "class": {
-          "id": "srd-5.2:class/wizard",
+          "id": "5e-2024:class/wizard",
           "name": "Wizard"
         },
         "hitPoints": {
@@ -93,7 +90,7 @@
       },
       {
         "class": {
-          "id": "srd-5.2:class/rogue",
+          "id": "5e-2024:class/rogue",
           "name": "Rogue"
         },
         "hitPoints": {
@@ -103,7 +100,7 @@
       },
       {
         "class": {
-          "id": "srd-5.2:class/wizard",
+          "id": "5e-2024:class/wizard",
           "name": "Wizard"
         },
         "hitPoints": {
@@ -113,7 +110,7 @@
       },
       {
         "class": {
-          "id": "srd-5.2:class/wizard",
+          "id": "5e-2024:class/wizard",
           "name": "Wizard"
         },
         "hitPoints": {
@@ -123,7 +120,7 @@
       },
       {
         "class": {
-          "id": "srd-5.2:class/wizard",
+          "id": "5e-2024:class/wizard",
           "name": "Wizard"
         },
         "hitPoints": {
@@ -151,7 +148,7 @@
         "maximum": 20,
         "origin": {
           "kind": "background",
-          "id": "srd-5.2:background/sage"
+          "id": "5e-2024:background/sage"
         }
       },
       {
@@ -161,7 +158,7 @@
         "maximum": 20,
         "origin": {
           "kind": "background",
-          "id": "srd-5.2:background/sage"
+          "id": "5e-2024:background/sage"
         }
       },
       {
@@ -171,7 +168,7 @@
         "maximum": 20,
         "origin": {
           "kind": "feat",
-          "id": "srd-5.2:feat/ability-score-improvement",
+          "id": "5e-2024:feat/ability-score-improvement",
           "characterLevel": 5,
           "entry": "asi-1"
         }
@@ -183,7 +180,7 @@
         "maximum": 20,
         "origin": {
           "kind": "feat",
-          "id": "srd-5.2:feat/ability-score-improvement",
+          "id": "5e-2024:feat/ability-score-improvement",
           "characterLevel": 5,
           "entry": "asi-1"
         }
@@ -196,7 +193,7 @@
         "ability": "intelligence",
         "origin": {
           "kind": "class",
-          "id": "srd-5.2:class/wizard",
+          "id": "5e-2024:class/wizard",
           "characterLevel": 1
         }
       },
@@ -204,7 +201,7 @@
         "ability": "wisdom",
         "origin": {
           "kind": "class",
-          "id": "srd-5.2:class/wizard",
+          "id": "5e-2024:class/wizard",
           "characterLevel": 1
         }
       }
@@ -212,106 +209,106 @@
     "skills": [
       {
         "ref": {
-          "id": "srd-5.2:skill/arcana",
+          "id": "5e-2024:skill/arcana",
           "name": "Arcana"
         },
         "rank": "proficient",
         "origin": {
           "kind": "background",
-          "id": "srd-5.2:background/sage"
+          "id": "5e-2024:background/sage"
         }
       },
       {
         "ref": {
-          "id": "srd-5.2:skill/history",
+          "id": "5e-2024:skill/history",
           "name": "History"
         },
         "rank": "proficient",
         "origin": {
           "kind": "background",
-          "id": "srd-5.2:background/sage"
+          "id": "5e-2024:background/sage"
         }
       },
       {
         "ref": {
-          "id": "srd-5.2:skill/investigation",
+          "id": "5e-2024:skill/investigation",
           "name": "Investigation"
         },
         "rank": "proficient",
         "origin": {
           "kind": "class",
-          "id": "srd-5.2:class/wizard",
+          "id": "5e-2024:class/wizard",
           "characterLevel": 1
         }
       },
       {
         "ref": {
-          "id": "srd-5.2:skill/insight",
+          "id": "5e-2024:skill/insight",
           "name": "Insight"
         },
         "rank": "proficient",
         "origin": {
           "kind": "class",
-          "id": "srd-5.2:class/wizard",
+          "id": "5e-2024:class/wizard",
           "characterLevel": 1
         }
       },
       {
         "ref": {
-          "id": "srd-5.2:skill/perception",
+          "id": "5e-2024:skill/perception",
           "name": "Perception"
         },
         "rank": "proficient",
         "origin": {
           "kind": "species",
-          "id": "srd-5.2:trait/elf/keen-senses"
+          "id": "5e-2024:trait/elf/keen-senses"
         }
       },
       {
         "ref": {
-          "id": "srd-5.2:skill/stealth",
+          "id": "5e-2024:skill/stealth",
           "name": "Stealth"
         },
         "rank": "proficient",
         "origin": {
           "kind": "class",
-          "id": "srd-5.2:class/rogue",
+          "id": "5e-2024:class/rogue",
           "characterLevel": 2
         }
       },
       {
         "ref": {
-          "id": "srd-5.2:skill/stealth",
+          "id": "5e-2024:skill/stealth",
           "name": "Stealth"
         },
         "rank": "expertise",
         "origin": {
           "kind": "feature",
-          "id": "srd-5.2:feature/rogue/expertise",
+          "id": "5e-2024:feature/rogue/expertise",
           "characterLevel": 2
         }
       },
       {
         "ref": {
-          "id": "srd-5.2:skill/investigation",
+          "id": "5e-2024:skill/investigation",
           "name": "Investigation"
         },
         "rank": "expertise",
         "origin": {
           "kind": "feature",
-          "id": "srd-5.2:feature/rogue/expertise",
+          "id": "5e-2024:feature/rogue/expertise",
           "characterLevel": 2
         }
       },
       {
         "ref": {
-          "id": "srd-5.2:skill/arcana",
+          "id": "5e-2024:skill/arcana",
           "name": "Arcana"
         },
         "rank": "expertise",
         "origin": {
           "kind": "feature",
-          "id": "srd-5.2:feature/wizard/scholar",
+          "id": "5e-2024:feature/wizard/scholar",
           "characterLevel": 3
         }
       }
@@ -319,24 +316,24 @@
     "tools": [
       {
         "ref": {
-          "id": "srd-5.2:tool/calligraphers-supplies",
+          "id": "5e-2024:tool/calligraphers-supplies",
           "name": "Calligrapher's Supplies"
         },
         "rank": "proficient",
         "origin": {
           "kind": "background",
-          "id": "srd-5.2:background/sage"
+          "id": "5e-2024:background/sage"
         }
       },
       {
         "ref": {
-          "id": "srd-5.2:tool/thieves-tools",
+          "id": "5e-2024:tool/thieves-tools",
           "name": "Thieves' Tools"
         },
         "rank": "proficient",
         "origin": {
           "kind": "class",
-          "id": "srd-5.2:class/rogue",
+          "id": "5e-2024:class/rogue",
           "characterLevel": 2
         }
       }
@@ -344,12 +341,12 @@
     "weapons": [
       {
         "ref": {
-          "id": "srd-5.2:weapon-group/simple",
+          "id": "5e-2024:weapon-group/simple",
           "name": "Simple"
         },
         "origin": {
           "kind": "class",
-          "id": "srd-5.2:class/wizard",
+          "id": "5e-2024:class/wizard",
           "characterLevel": 1
         }
       }
@@ -357,12 +354,12 @@
     "armor": [
       {
         "ref": {
-          "id": "srd-5.2:armor-group/light",
+          "id": "5e-2024:armor-group/light",
           "name": "Light"
         },
         "origin": {
           "kind": "class",
-          "id": "srd-5.2:class/rogue",
+          "id": "5e-2024:class/rogue",
           "characterLevel": 2
         }
       }
@@ -370,7 +367,7 @@
     "languages": [
       {
         "ref": {
-          "id": "srd-5.2:language/common",
+          "id": "5e-2024:language/common",
           "name": "Common"
         },
         "origin": {
@@ -379,7 +376,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:language/elvish",
+          "id": "5e-2024:language/elvish",
           "name": "Elvish"
         },
         "origin": {
@@ -388,7 +385,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:language/draconic",
+          "id": "5e-2024:language/draconic",
           "name": "Draconic"
         },
         "origin": {
@@ -397,23 +394,23 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:language/thieves-cant",
+          "id": "5e-2024:language/thieves-cant",
           "name": "Thieves' Cant"
         },
         "origin": {
           "kind": "feature",
-          "id": "srd-5.2:feature/rogue/thieves-cant",
+          "id": "5e-2024:feature/rogue/thieves-cant",
           "characterLevel": 2
         }
       },
       {
         "ref": {
-          "id": "srd-5.2:language/sylvan",
+          "id": "5e-2024:language/sylvan",
           "name": "Sylvan"
         },
         "origin": {
           "kind": "feature",
-          "id": "srd-5.2:feature/rogue/thieves-cant",
+          "id": "5e-2024:feature/rogue/thieves-cant",
           "characterLevel": 2
         }
       }
@@ -423,23 +420,23 @@
     {
       "key": "magic-initiate",
       "ref": {
-        "id": "srd-5.2:feat/magic-initiate",
+        "id": "5e-2024:feat/magic-initiate",
         "name": "Magic Initiate"
       },
       "origin": {
         "kind": "background",
-        "id": "srd-5.2:background/sage"
+        "id": "5e-2024:background/sage"
       }
     },
     {
       "key": "asi-1",
       "ref": {
-        "id": "srd-5.2:feat/ability-score-improvement",
+        "id": "5e-2024:feat/ability-score-improvement",
         "name": "Ability Score Improvement"
       },
       "origin": {
         "kind": "feature",
-        "id": "srd-5.2:feature/wizard/ability-score-improvement",
+        "id": "5e-2024:feature/wizard/ability-score-improvement",
         "characterLevel": 5
       }
     }
@@ -447,34 +444,34 @@
   "features": [
     {
       "ref": {
-        "id": "srd-5.2:feature/wizard/spellcasting",
+        "id": "5e-2024:feature/wizard/spellcasting",
         "name": "Spellcasting"
       },
       "origin": {
         "kind": "class",
-        "id": "srd-5.2:class/wizard",
+        "id": "5e-2024:class/wizard",
         "characterLevel": 1
       }
     },
     {
       "ref": {
-        "id": "srd-5.2:feature/wizard/ritual-adept",
+        "id": "5e-2024:feature/wizard/ritual-adept",
         "name": "Ritual Adept"
       },
       "origin": {
         "kind": "class",
-        "id": "srd-5.2:class/wizard",
+        "id": "5e-2024:class/wizard",
         "characterLevel": 1
       }
     },
     {
       "ref": {
-        "id": "srd-5.2:feature/wizard/arcane-recovery",
+        "id": "5e-2024:feature/wizard/arcane-recovery",
         "name": "Arcane Recovery"
       },
       "origin": {
         "kind": "class",
-        "id": "srd-5.2:class/wizard",
+        "id": "5e-2024:class/wizard",
         "characterLevel": 1
       },
       "costs": [
@@ -486,129 +483,129 @@
     },
     {
       "ref": {
-        "id": "srd-5.2:feature/rogue/expertise",
+        "id": "5e-2024:feature/rogue/expertise",
         "name": "Expertise"
       },
       "origin": {
         "kind": "class",
-        "id": "srd-5.2:class/rogue",
+        "id": "5e-2024:class/rogue",
         "characterLevel": 2
       }
     },
     {
       "ref": {
-        "id": "srd-5.2:feature/rogue/sneak-attack",
+        "id": "5e-2024:feature/rogue/sneak-attack",
         "name": "Sneak Attack"
       },
       "origin": {
         "kind": "class",
-        "id": "srd-5.2:class/rogue",
+        "id": "5e-2024:class/rogue",
         "characterLevel": 2
       }
     },
     {
       "ref": {
-        "id": "srd-5.2:feature/rogue/thieves-cant",
+        "id": "5e-2024:feature/rogue/thieves-cant",
         "name": "Thieves' Cant"
       },
       "origin": {
         "kind": "class",
-        "id": "srd-5.2:class/rogue",
+        "id": "5e-2024:class/rogue",
         "characterLevel": 2
       }
     },
     {
       "ref": {
-        "id": "srd-5.2:feature/rogue/weapon-mastery",
+        "id": "5e-2024:feature/rogue/weapon-mastery",
         "name": "Weapon Mastery"
       },
       "origin": {
         "kind": "class",
-        "id": "srd-5.2:class/rogue",
+        "id": "5e-2024:class/rogue",
         "characterLevel": 2
       }
     },
     {
       "ref": {
-        "id": "srd-5.2:feature/wizard/scholar",
+        "id": "5e-2024:feature/wizard/scholar",
         "name": "Scholar"
       },
       "origin": {
         "kind": "class",
-        "id": "srd-5.2:class/wizard",
+        "id": "5e-2024:class/wizard",
         "characterLevel": 3
       }
     },
     {
       "ref": {
-        "id": "srd-5.2:feature/wizard/evoker/evocation-savant",
+        "id": "5e-2024:feature/wizard/evoker/evocation-savant",
         "name": "Evocation Savant"
       },
       "origin": {
         "kind": "subclass",
-        "id": "srd-5.2:subclass/wizard/evoker",
+        "id": "5e-2024:subclass/wizard/evoker",
         "characterLevel": 4
       }
     },
     {
       "ref": {
-        "id": "srd-5.2:feature/wizard/evoker/potent-cantrip",
+        "id": "5e-2024:feature/wizard/evoker/potent-cantrip",
         "name": "Potent Cantrip"
       },
       "origin": {
         "kind": "subclass",
-        "id": "srd-5.2:subclass/wizard/evoker",
+        "id": "5e-2024:subclass/wizard/evoker",
         "characterLevel": 4
       }
     },
     {
       "ref": {
-        "id": "srd-5.2:trait/elf/darkvision",
+        "id": "5e-2024:trait/elf/darkvision",
         "name": "Darkvision"
       },
       "origin": {
         "kind": "species",
-        "id": "srd-5.2:species/elf"
+        "id": "5e-2024:species/elf"
       }
     },
     {
       "ref": {
-        "id": "srd-5.2:trait/elf/elven-lineage",
+        "id": "5e-2024:trait/elf/elven-lineage",
         "name": "Elven Lineage"
       },
       "origin": {
         "kind": "species",
-        "id": "srd-5.2:species/elf"
+        "id": "5e-2024:species/elf"
       }
     },
     {
       "ref": {
-        "id": "srd-5.2:trait/elf/fey-ancestry",
+        "id": "5e-2024:trait/elf/fey-ancestry",
         "name": "Fey Ancestry"
       },
       "origin": {
         "kind": "species",
-        "id": "srd-5.2:species/elf"
+        "id": "5e-2024:species/elf"
       }
     },
     {
       "ref": {
-        "id": "srd-5.2:trait/elf/keen-senses",
+        "id": "5e-2024:trait/elf/keen-senses",
         "name": "Keen Senses"
       },
       "origin": {
         "kind": "species",
-        "id": "srd-5.2:species/elf"
+        "id": "5e-2024:species/elf"
       }
     },
     {
       "ref": {
-        "id": "srd-5.2:trait/elf/trance",
+        "id": "5e-2024:trait/elf/trance",
         "name": "Trance"
       },
       "origin": {
         "kind": "species",
-        "id": "srd-5.2:species/elf"
+        "id": "5e-2024:species/elf"
       }
     }
   ],
@@ -616,41 +613,41 @@
     {
       "key": "lineage",
       "feature": {
-        "id": "srd-5.2:trait/elf/elven-lineage",
+        "id": "5e-2024:trait/elf/elven-lineage",
         "name": "Elven Lineage"
       },
       "selected": [
         {
-          "id": "srd-5.2:option/elven-lineage/high-elf",
+          "id": "5e-2024:option/elven-lineage/high-elf",
           "name": "High Elf"
         }
       ],
       "origin": {
         "kind": "species",
-        "id": "srd-5.2:species/elf"
+        "id": "5e-2024:species/elf"
       }
     }
   ],
   "weaponMasteries": [
     {
       "weapon": {
-        "id": "srd-5.2:weapon/dagger",
+        "id": "5e-2024:weapon/dagger",
         "name": "Dagger"
       },
       "origin": {
         "kind": "feature",
-        "id": "srd-5.2:feature/rogue/weapon-mastery",
+        "id": "5e-2024:feature/rogue/weapon-mastery",
         "characterLevel": 2
       }
     },
     {
       "weapon": {
-        "id": "srd-5.2:weapon/light-crossbow",
+        "id": "5e-2024:weapon/light-crossbow",
         "name": "Light Crossbow"
       },
       "origin": {
         "kind": "feature",
-        "id": "srd-5.2:feature/rogue/weapon-mastery",
+        "id": "5e-2024:feature/rogue/weapon-mastery",
         "characterLevel": 2
       }
     }
@@ -662,12 +659,12 @@
         "kind": "spellcasting",
         "ability": "intelligence",
         "list": {
-          "id": "srd-5.2:class/wizard",
+          "id": "5e-2024:class/wizard",
           "name": "Wizard"
         },
         "origin": {
           "kind": "class",
-          "id": "srd-5.2:class/wizard",
+          "id": "5e-2024:class/wizard",
           "characterLevel": 1
         }
       },
@@ -676,12 +673,12 @@
         "kind": "granted",
         "ability": "intelligence",
         "list": {
-          "id": "srd-5.2:class/wizard",
+          "id": "5e-2024:class/wizard",
           "name": "Wizard"
         },
         "origin": {
           "kind": "feat",
-          "id": "srd-5.2:feat/magic-initiate",
+          "id": "5e-2024:feat/magic-initiate",
           "characterLevel": 1,
           "entry": "magic-initiate"
         }
@@ -692,7 +689,7 @@
         "ability": "intelligence",
         "origin": {
           "kind": "species",
-          "id": "srd-5.2:option/elven-lineage/high-elf",
+          "id": "5e-2024:option/elven-lineage/high-elf",
           "characterLevel": 1,
           "entry": "lineage"
         }
@@ -701,7 +698,7 @@
     "spells": [
       {
         "ref": {
-          "id": "srd-5.2:spell/fire-bolt",
+          "id": "5e-2024:spell/fire-bolt",
           "name": "Fire Bolt"
         },
         "source": "wizard",
@@ -709,7 +706,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/light",
+          "id": "5e-2024:spell/light",
           "name": "Light"
         },
         "source": "wizard",
@@ -717,7 +714,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/mage-hand",
+          "id": "5e-2024:spell/mage-hand",
           "name": "Mage Hand"
         },
         "source": "wizard",
@@ -725,7 +722,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/minor-illusion",
+          "id": "5e-2024:spell/minor-illusion",
           "name": "Minor Illusion"
         },
         "source": "wizard",
@@ -733,7 +730,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/detect-magic",
+          "id": "5e-2024:spell/detect-magic",
           "name": "Detect Magic"
         },
         "source": "wizard",
@@ -743,7 +740,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/find-familiar",
+          "id": "5e-2024:spell/find-familiar",
           "name": "Find Familiar"
         },
         "source": "wizard",
@@ -753,7 +750,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/mage-armor",
+          "id": "5e-2024:spell/mage-armor",
           "name": "Mage Armor"
         },
         "source": "wizard",
@@ -763,7 +760,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/magic-missile",
+          "id": "5e-2024:spell/magic-missile",
           "name": "Magic Missile"
         },
         "source": "wizard",
@@ -773,7 +770,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/shield",
+          "id": "5e-2024:spell/shield",
           "name": "Shield"
         },
         "source": "wizard",
@@ -783,7 +780,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/sleep",
+          "id": "5e-2024:spell/sleep",
           "name": "Sleep"
         },
         "source": "wizard",
@@ -793,7 +790,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/comprehend-languages",
+          "id": "5e-2024:spell/comprehend-languages",
           "name": "Comprehend Languages"
         },
         "source": "wizard",
@@ -803,7 +800,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/identify",
+          "id": "5e-2024:spell/identify",
           "name": "Identify"
         },
         "source": "wizard",
@@ -813,7 +810,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/web",
+          "id": "5e-2024:spell/web",
           "name": "Web"
         },
         "source": "wizard",
@@ -823,7 +820,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/mirror-image",
+          "id": "5e-2024:spell/mirror-image",
           "name": "Mirror Image"
         },
         "source": "wizard",
@@ -833,7 +830,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/invisibility",
+          "id": "5e-2024:spell/invisibility",
           "name": "Invisibility"
         },
         "source": "wizard",
@@ -843,7 +840,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/hold-person",
+          "id": "5e-2024:spell/hold-person",
           "name": "Hold Person"
         },
         "source": "wizard",
@@ -853,7 +850,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/burning-hands",
+          "id": "5e-2024:spell/burning-hands",
           "name": "Burning Hands"
         },
         "source": "wizard",
@@ -863,7 +860,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/shatter",
+          "id": "5e-2024:spell/shatter",
           "name": "Shatter"
         },
         "source": "wizard",
@@ -873,7 +870,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/message",
+          "id": "5e-2024:spell/message",
           "name": "Message"
         },
         "source": "initiate",
@@ -881,7 +878,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/mending",
+          "id": "5e-2024:spell/mending",
           "name": "Mending"
         },
         "source": "initiate",
@@ -889,7 +886,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/feather-fall",
+          "id": "5e-2024:spell/feather-fall",
           "name": "Feather Fall"
         },
         "source": "initiate",
@@ -908,7 +905,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/prestidigitation",
+          "id": "5e-2024:spell/prestidigitation",
           "name": "Prestidigitation"
         },
         "source": "high-elf",
@@ -916,7 +913,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/detect-magic",
+          "id": "5e-2024:spell/detect-magic",
           "name": "Detect Magic"
         },
         "source": "high-elf",
@@ -935,7 +932,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/misty-step",
+          "id": "5e-2024:spell/misty-step",
           "name": "Misty Step"
         },
         "source": "high-elf",
@@ -958,12 +955,12 @@
     {
       "key": "arcane-recovery",
       "ref": {
-        "id": "srd-5.2:feature/wizard/arcane-recovery",
+        "id": "5e-2024:feature/wizard/arcane-recovery",
         "name": "Arcane Recovery"
       },
       "origin": {
         "kind": "class",
-        "id": "srd-5.2:class/wizard",
+        "id": "5e-2024:class/wizard",
         "characterLevel": 1
       },
       "maximum": {
@@ -980,12 +977,12 @@
     {
       "key": "free-feather-fall",
       "ref": {
-        "id": "srd-5.2:spell/feather-fall",
+        "id": "5e-2024:spell/feather-fall",
         "name": "Feather Fall"
       },
       "origin": {
         "kind": "feat",
-        "id": "srd-5.2:feat/magic-initiate",
+        "id": "5e-2024:feat/magic-initiate",
         "characterLevel": 1,
         "entry": "magic-initiate"
       },
@@ -1003,12 +1000,12 @@
     {
       "key": "free-detect-magic",
       "ref": {
-        "id": "srd-5.2:spell/detect-magic",
+        "id": "5e-2024:spell/detect-magic",
         "name": "Detect Magic"
       },
       "origin": {
         "kind": "species",
-        "id": "srd-5.2:option/elven-lineage/high-elf",
+        "id": "5e-2024:option/elven-lineage/high-elf",
         "characterLevel": 3,
         "entry": "lineage"
       },
@@ -1026,12 +1023,12 @@
     {
       "key": "free-misty-step",
       "ref": {
-        "id": "srd-5.2:spell/misty-step",
+        "id": "5e-2024:spell/misty-step",
         "name": "Misty Step"
       },
       "origin": {
         "kind": "species",
-        "id": "srd-5.2:option/elven-lineage/high-elf",
+        "id": "5e-2024:option/elven-lineage/high-elf",
         "characterLevel": 5,
         "entry": "lineage"
       },
@@ -1074,7 +1071,7 @@
       {
         "key": "armor",
         "ref": {
-          "id": "srd-5.2:armor/leather-armor",
+          "id": "5e-2024:armor/leather-armor",
           "name": "Leather Armor"
         },
         "quantity": 1,
@@ -1084,7 +1081,7 @@
       {
         "key": "cloak",
         "ref": {
-          "id": "srd-5.2:magic-item/cloak-of-protection",
+          "id": "5e-2024:magic-item/cloak-of-protection",
           "name": "Cloak of Protection"
         },
         "quantity": 1,
@@ -1094,7 +1091,7 @@
       {
         "key": "dagger",
         "ref": {
-          "id": "srd-5.2:weapon/dagger",
+          "id": "5e-2024:weapon/dagger",
           "name": "Dagger"
         },
         "quantity": 2,
@@ -1104,7 +1101,7 @@
       {
         "key": "crossbow",
         "ref": {
-          "id": "srd-5.2:weapon/light-crossbow",
+          "id": "5e-2024:weapon/light-crossbow",
           "name": "Light Crossbow"
         },
         "quantity": 1,
@@ -1114,7 +1111,7 @@
       {
         "key": "pack",
         "ref": {
-          "id": "srd-5.2:gear/backpack",
+          "id": "5e-2024:gear/backpack",
           "name": "Backpack"
         },
         "quantity": 1,
@@ -1124,7 +1121,7 @@
       {
         "key": "bolts",
         "ref": {
-          "id": "srd-5.2:gear/bolts",
+          "id": "5e-2024:gear/bolts",
           "name": "Bolts"
         },
         "quantity": 20,
@@ -1135,7 +1132,7 @@
       {
         "key": "spellbook",
         "ref": {
-          "id": "srd-5.2:gear/spellbook",
+          "id": "5e-2024:gear/spellbook",
           "name": "Spellbook"
         },
         "quantity": 1,
@@ -1452,7 +1449,7 @@
               "operation": "add",
               "value": 1,
               "source": {
-                "id": "srd-5.2:magic-item/cloak-of-protection",
+                "id": "5e-2024:magic-item/cloak-of-protection",
                 "name": "Cloak of Protection"
               }
             }
@@ -1475,7 +1472,7 @@
               "operation": "add",
               "value": 1,
               "source": {
-                "id": "srd-5.2:magic-item/cloak-of-protection",
+                "id": "5e-2024:magic-item/cloak-of-protection",
                 "name": "Cloak of Protection"
               }
             }
@@ -1498,7 +1495,7 @@
               "operation": "add",
               "value": 1,
               "source": {
-                "id": "srd-5.2:magic-item/cloak-of-protection",
+                "id": "5e-2024:magic-item/cloak-of-protection",
                 "name": "Cloak of Protection"
               }
             }
@@ -1527,7 +1524,7 @@
               "operation": "add",
               "value": 1,
               "source": {
-                "id": "srd-5.2:magic-item/cloak-of-protection",
+                "id": "5e-2024:magic-item/cloak-of-protection",
                 "name": "Cloak of Protection"
               }
             }
@@ -1556,7 +1553,7 @@
               "operation": "add",
               "value": 1,
               "source": {
-                "id": "srd-5.2:magic-item/cloak-of-protection",
+                "id": "5e-2024:magic-item/cloak-of-protection",
                 "name": "Cloak of Protection"
               }
             }
@@ -1579,7 +1576,7 @@
               "operation": "add",
               "value": 1,
               "source": {
-                "id": "srd-5.2:magic-item/cloak-of-protection",
+                "id": "5e-2024:magic-item/cloak-of-protection",
                 "name": "Cloak of Protection"
               }
             }
@@ -1589,7 +1586,7 @@
       }
     },
     "skills": {
-      "srd-5.2:skill/acrobatics": {
+      "5e-2024:skill/acrobatics": {
         "ability": "dexterity",
         "training": "none",
         "value": 2,
@@ -1604,7 +1601,7 @@
           ]
         }
       },
-      "srd-5.2:skill/animal-handling": {
+      "5e-2024:skill/animal-handling": {
         "ability": "wisdom",
         "training": "none",
         "value": 1,
@@ -1619,7 +1616,7 @@
           ]
         }
       },
-      "srd-5.2:skill/arcana": {
+      "5e-2024:skill/arcana": {
         "ability": "intelligence",
         "training": "expertise",
         "value": 10,
@@ -1639,7 +1636,7 @@
           ]
         }
       },
-      "srd-5.2:skill/athletics": {
+      "5e-2024:skill/athletics": {
         "ability": "strength",
         "training": "none",
         "value": -1,
@@ -1654,7 +1651,7 @@
           ]
         }
       },
-      "srd-5.2:skill/deception": {
+      "5e-2024:skill/deception": {
         "ability": "charisma",
         "training": "none",
         "value": 0,
@@ -1669,7 +1666,7 @@
           ]
         }
       },
-      "srd-5.2:skill/history": {
+      "5e-2024:skill/history": {
         "ability": "intelligence",
         "training": "proficient",
         "value": 7,
@@ -1690,7 +1687,7 @@
           ]
         }
       },
-      "srd-5.2:skill/insight": {
+      "5e-2024:skill/insight": {
         "ability": "wisdom",
         "training": "proficient",
         "value": 4,
@@ -1711,7 +1708,7 @@
           ]
         }
       },
-      "srd-5.2:skill/intimidation": {
+      "5e-2024:skill/intimidation": {
         "ability": "charisma",
         "training": "none",
         "value": 0,
@@ -1726,7 +1723,7 @@
           ]
         }
       },
-      "srd-5.2:skill/investigation": {
+      "5e-2024:skill/investigation": {
         "ability": "intelligence",
         "training": "expertise",
         "value": 10,
@@ -1746,7 +1743,7 @@
           ]
         }
       },
-      "srd-5.2:skill/medicine": {
+      "5e-2024:skill/medicine": {
         "ability": "wisdom",
         "training": "none",
         "value": 1,
@@ -1761,7 +1758,7 @@
           ]
         }
       },
-      "srd-5.2:skill/nature": {
+      "5e-2024:skill/nature": {
         "ability": "intelligence",
         "training": "none",
         "value": 4,
@@ -1776,7 +1773,7 @@
           ]
         }
       },
-      "srd-5.2:skill/perception": {
+      "5e-2024:skill/perception": {
         "ability": "wisdom",
         "training": "proficient",
         "value": 4,
@@ -1797,7 +1794,7 @@
           ]
         }
       },
-      "srd-5.2:skill/performance": {
+      "5e-2024:skill/performance": {
         "ability": "charisma",
         "training": "none",
         "value": 0,
@@ -1812,7 +1809,7 @@
           ]
         }
       },
-      "srd-5.2:skill/persuasion": {
+      "5e-2024:skill/persuasion": {
         "ability": "charisma",
         "training": "none",
         "value": 0,
@@ -1827,7 +1824,7 @@
           ]
         }
       },
-      "srd-5.2:skill/religion": {
+      "5e-2024:skill/religion": {
         "ability": "intelligence",
         "training": "none",
         "value": 4,
@@ -1842,7 +1839,7 @@
           ]
         }
       },
-      "srd-5.2:skill/sleight-of-hand": {
+      "5e-2024:skill/sleight-of-hand": {
         "ability": "dexterity",
         "training": "none",
         "value": 2,
@@ -1857,7 +1854,7 @@
           ]
         }
       },
-      "srd-5.2:skill/stealth": {
+      "5e-2024:skill/stealth": {
         "ability": "dexterity",
         "training": "expertise",
         "value": 8,
@@ -1877,7 +1874,7 @@
           ]
         }
       },
-      "srd-5.2:skill/survival": {
+      "5e-2024:skill/survival": {
         "ability": "wisdom",
         "training": "none",
         "value": 1,
@@ -1906,7 +1903,7 @@
             "label": "Perception bonus",
             "operation": "add",
             "value": 4,
-            "input": "/statistics/skills/srd-5.2:skill~1perception/value"
+            "input": "/statistics/skills/5e-2024:skill~1perception/value"
           }
         ]
       }
@@ -1963,7 +1960,7 @@
             "operation": "start",
             "value": 11,
             "source": {
-              "id": "srd-5.2:armor/leather-armor",
+              "id": "5e-2024:armor/leather-armor",
               "name": "Leather Armor"
             }
           },
@@ -1978,7 +1975,7 @@
             "operation": "add",
             "value": 1,
             "source": {
-              "id": "srd-5.2:magic-item/cloak-of-protection",
+              "id": "5e-2024:magic-item/cloak-of-protection",
               "name": "Cloak of Protection"
             }
           }
@@ -2310,7 +2307,7 @@
             },
             "types": [
               {
-                "id": "srd-5.2:damage-type/piercing",
+                "id": "5e-2024:damage-type/piercing",
                 "name": "Piercing"
               }
             ]
@@ -2321,21 +2318,21 @@
         "ready": true,
         "properties": [
           {
-            "id": "srd-5.2:weapon-property/finesse",
+            "id": "5e-2024:weapon-property/finesse",
             "name": "Finesse"
           },
           {
-            "id": "srd-5.2:weapon-property/light",
+            "id": "5e-2024:weapon-property/light",
             "name": "Light"
           },
           {
-            "id": "srd-5.2:weapon-property/thrown",
+            "id": "5e-2024:weapon-property/thrown",
             "name": "Thrown"
           }
         ],
         "reach": 5,
         "mastery": {
-          "id": "srd-5.2:mastery/nick",
+          "id": "5e-2024:mastery/nick",
           "name": "Nick"
         }
       },
@@ -2380,7 +2377,7 @@
             },
             "types": [
               {
-                "id": "srd-5.2:damage-type/piercing",
+                "id": "5e-2024:damage-type/piercing",
                 "name": "Piercing"
               }
             ]
@@ -2391,15 +2388,15 @@
         "ready": true,
         "properties": [
           {
-            "id": "srd-5.2:weapon-property/finesse",
+            "id": "5e-2024:weapon-property/finesse",
             "name": "Finesse"
           },
           {
-            "id": "srd-5.2:weapon-property/light",
+            "id": "5e-2024:weapon-property/light",
             "name": "Light"
           },
           {
-            "id": "srd-5.2:weapon-property/thrown",
+            "id": "5e-2024:weapon-property/thrown",
             "name": "Thrown"
           }
         ],
@@ -2408,7 +2405,7 @@
           "long": 60
         },
         "mastery": {
-          "id": "srd-5.2:mastery/nick",
+          "id": "5e-2024:mastery/nick",
           "name": "Nick"
         }
       },
@@ -2453,7 +2450,7 @@
             },
             "types": [
               {
-                "id": "srd-5.2:damage-type/piercing",
+                "id": "5e-2024:damage-type/piercing",
                 "name": "Piercing"
               }
             ]
@@ -2464,15 +2461,15 @@
         "ready": false,
         "properties": [
           {
-            "id": "srd-5.2:weapon-property/ammunition",
+            "id": "5e-2024:weapon-property/ammunition",
             "name": "Ammunition"
           },
           {
-            "id": "srd-5.2:weapon-property/loading",
+            "id": "5e-2024:weapon-property/loading",
             "name": "Loading"
           },
           {
-            "id": "srd-5.2:weapon-property/two-handed",
+            "id": "5e-2024:weapon-property/two-handed",
             "name": "Two-Handed"
           }
         ],
@@ -2481,7 +2478,7 @@
           "long": 320
         },
         "mastery": {
-          "id": "srd-5.2:mastery/slow",
+          "id": "5e-2024:mastery/slow",
           "name": "Slow"
         }
       },
@@ -2512,7 +2509,7 @@
             "dice": "2d10",
             "types": [
               {
-                "id": "srd-5.2:damage-type/fire",
+                "id": "5e-2024:damage-type/fire",
                 "name": "Fire"
               }
             ]
@@ -2521,7 +2518,7 @@
         "type": "ranged-spell",
         "ready": true,
         "spell": {
-          "id": "srd-5.2:spell/fire-bolt",
+          "id": "5e-2024:spell/fire-bolt",
           "name": "Fire Bolt"
         },
         "range": {
@@ -2532,7 +2529,7 @@
     "featureValues": [
       {
         "ref": {
-          "id": "srd-5.2:feature/rogue/sneak-attack",
+          "id": "5e-2024:feature/rogue/sneak-attack",
           "name": "Sneak Attack"
         },
         "value": 1,
@@ -2568,7 +2565,7 @@
     "exhaustion": 1,
     "concentration": {
       "spell": {
-        "id": "srd-5.2:spell/web",
+        "id": "5e-2024:spell/web",
         "name": "Web"
       },
       "source": "wizard"
@@ -2635,7 +2632,7 @@
     "com.example.sheet": {
       "theme": "parchment",
       "pinnedSpells": [
-        "srd-5.2:spell/shield"
+        "5e-2024:spell/shield"
       ]
     }
   }
