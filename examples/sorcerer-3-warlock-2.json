@@ -5,11 +5,8 @@
   "ruleset": "5e-2024",
   "id": "f3d9c8b7-1e2a-4b6d-a0c4-9e8f7a6b5c03",
   "sources": {
-    "srd-5.2": {
-      "name": "System Reference Document 5.2.1",
-      "version": "5.2.1",
-      "url": "https://www.dndbeyond.com/srd",
-      "license": "CC-BY-4.0",
+    "5e-2024": {
+      "name": "Core Rulebooks (2024)",
       "ruleset": "5e-2024"
     },
     "lanternworks": {
@@ -26,11 +23,11 @@
   },
   "species": {
     "ref": {
-      "id": "srd-5.2:species/tiefling",
+      "id": "5e-2024:species/tiefling",
       "name": "Tiefling"
     },
     "creatureType": {
-      "id": "srd-5.2:creature-type/humanoid",
+      "id": "5e-2024:creature-type/humanoid",
       "name": "Humanoid"
     },
     "size": "medium"
@@ -46,18 +43,18 @@
     "classes": [
       {
         "class": {
-          "id": "srd-5.2:class/sorcerer",
+          "id": "5e-2024:class/sorcerer",
           "name": "Sorcerer"
         },
         "level": 3,
         "subclass": {
-          "id": "srd-5.2:subclass/sorcerer/draconic-sorcery",
+          "id": "5e-2024:subclass/sorcerer/draconic-sorcery",
           "name": "Draconic Sorcery"
         }
       },
       {
         "class": {
-          "id": "srd-5.2:class/warlock",
+          "id": "5e-2024:class/warlock",
           "name": "Warlock"
         },
         "level": 2
@@ -66,7 +63,7 @@
     "history": [
       {
         "class": {
-          "id": "srd-5.2:class/sorcerer",
+          "id": "5e-2024:class/sorcerer",
           "name": "Sorcerer"
         },
         "hitPoints": {
@@ -76,7 +73,7 @@
       },
       {
         "class": {
-          "id": "srd-5.2:class/warlock",
+          "id": "5e-2024:class/warlock",
           "name": "Warlock"
         },
         "hitPoints": {
@@ -86,7 +83,7 @@
       },
       {
         "class": {
-          "id": "srd-5.2:class/warlock",
+          "id": "5e-2024:class/warlock",
           "name": "Warlock"
         },
         "hitPoints": {
@@ -96,7 +93,7 @@
       },
       {
         "class": {
-          "id": "srd-5.2:class/sorcerer",
+          "id": "5e-2024:class/sorcerer",
           "name": "Sorcerer"
         },
         "hitPoints": {
@@ -106,7 +103,7 @@
       },
       {
         "class": {
-          "id": "srd-5.2:class/sorcerer",
+          "id": "5e-2024:class/sorcerer",
           "name": "Sorcerer"
         },
         "hitPoints": {
@@ -155,7 +152,7 @@
         "ability": "constitution",
         "origin": {
           "kind": "class",
-          "id": "srd-5.2:class/sorcerer",
+          "id": "5e-2024:class/sorcerer",
           "characterLevel": 1
         }
       },
@@ -163,7 +160,7 @@
         "ability": "charisma",
         "origin": {
           "kind": "class",
-          "id": "srd-5.2:class/sorcerer",
+          "id": "5e-2024:class/sorcerer",
           "characterLevel": 1
         }
       }
@@ -171,7 +168,7 @@
     "skills": [
       {
         "ref": {
-          "id": "srd-5.2:skill/perception",
+          "id": "5e-2024:skill/perception",
           "name": "Perception"
         },
         "rank": "proficient",
@@ -182,7 +179,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:skill/persuasion",
+          "id": "5e-2024:skill/persuasion",
           "name": "Persuasion"
         },
         "rank": "proficient",
@@ -193,25 +190,25 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:skill/arcana",
+          "id": "5e-2024:skill/arcana",
           "name": "Arcana"
         },
         "rank": "proficient",
         "origin": {
           "kind": "class",
-          "id": "srd-5.2:class/sorcerer",
+          "id": "5e-2024:class/sorcerer",
           "characterLevel": 1
         }
       },
       {
         "ref": {
-          "id": "srd-5.2:skill/deception",
+          "id": "5e-2024:skill/deception",
           "name": "Deception"
         },
         "rank": "proficient",
         "origin": {
           "kind": "class",
-          "id": "srd-5.2:class/sorcerer",
+          "id": "5e-2024:class/sorcerer",
           "characterLevel": 1
         }
       }
@@ -219,7 +216,7 @@
     "tools": [
       {
         "ref": {
-          "id": "srd-5.2:tool/tinkers-tools",
+          "id": "5e-2024:tool/tinkers-tools",
           "name": "Tinker's Tools"
         },
         "rank": "proficient",
@@ -232,12 +229,12 @@
     "weapons": [
       {
         "ref": {
-          "id": "srd-5.2:weapon-group/simple",
+          "id": "5e-2024:weapon-group/simple",
           "name": "Simple"
         },
         "origin": {
           "kind": "class",
-          "id": "srd-5.2:class/sorcerer",
+          "id": "5e-2024:class/sorcerer",
           "characterLevel": 1
         }
       }
@@ -245,12 +242,12 @@
     "armor": [
       {
         "ref": {
-          "id": "srd-5.2:armor-group/light",
+          "id": "5e-2024:armor-group/light",
           "name": "Light"
         },
         "origin": {
           "kind": "class",
-          "id": "srd-5.2:class/warlock",
+          "id": "5e-2024:class/warlock",
           "characterLevel": 2
         }
       }
@@ -258,7 +255,7 @@
     "languages": [
       {
         "ref": {
-          "id": "srd-5.2:language/common",
+          "id": "5e-2024:language/common",
           "name": "Common"
         },
         "origin": {
@@ -267,7 +264,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:language/goblin",
+          "id": "5e-2024:language/goblin",
           "name": "Goblin"
         },
         "origin": {
@@ -276,7 +273,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:language/draconic",
+          "id": "5e-2024:language/draconic",
           "name": "Draconic"
         },
         "origin": {
@@ -289,7 +286,7 @@
     {
       "key": "alert",
       "ref": {
-        "id": "srd-5.2:feat/alert",
+        "id": "5e-2024:feat/alert",
         "name": "Alert"
       },
       "origin": {
@@ -301,23 +298,23 @@
   "features": [
     {
       "ref": {
-        "id": "srd-5.2:feature/sorcerer/spellcasting",
+        "id": "5e-2024:feature/sorcerer/spellcasting",
         "name": "Spellcasting"
       },
       "origin": {
         "kind": "class",
-        "id": "srd-5.2:class/sorcerer",
+        "id": "5e-2024:class/sorcerer",
         "characterLevel": 1
       }
     },
     {
       "ref": {
-        "id": "srd-5.2:feature/sorcerer/innate-sorcery",
+        "id": "5e-2024:feature/sorcerer/innate-sorcery",
         "name": "Innate Sorcery"
       },
       "origin": {
         "kind": "class",
-        "id": "srd-5.2:class/sorcerer",
+        "id": "5e-2024:class/sorcerer",
         "characterLevel": 1
       },
       "costs": [
@@ -329,34 +326,34 @@
     },
     {
       "ref": {
-        "id": "srd-5.2:feature/warlock/eldritch-invocations",
+        "id": "5e-2024:feature/warlock/eldritch-invocations",
         "name": "Eldritch Invocations"
       },
       "origin": {
         "kind": "class",
-        "id": "srd-5.2:class/warlock",
+        "id": "5e-2024:class/warlock",
         "characterLevel": 2
       }
     },
     {
       "ref": {
-        "id": "srd-5.2:feature/warlock/pact-magic",
+        "id": "5e-2024:feature/warlock/pact-magic",
         "name": "Pact Magic"
       },
       "origin": {
         "kind": "class",
-        "id": "srd-5.2:class/warlock",
+        "id": "5e-2024:class/warlock",
         "characterLevel": 2
       }
     },
     {
       "ref": {
-        "id": "srd-5.2:feature/warlock/magical-cunning",
+        "id": "5e-2024:feature/warlock/magical-cunning",
         "name": "Magical Cunning"
       },
       "origin": {
         "kind": "class",
-        "id": "srd-5.2:class/warlock",
+        "id": "5e-2024:class/warlock",
         "characterLevel": 3
       },
       "costs": [
@@ -368,12 +365,12 @@
     },
     {
       "ref": {
-        "id": "srd-5.2:feature/sorcerer/font-of-magic",
+        "id": "5e-2024:feature/sorcerer/font-of-magic",
         "name": "Font of Magic"
       },
       "origin": {
         "kind": "class",
-        "id": "srd-5.2:class/sorcerer",
+        "id": "5e-2024:class/sorcerer",
         "characterLevel": 4
       },
       "costs": [
@@ -385,12 +382,12 @@
     },
     {
       "ref": {
-        "id": "srd-5.2:feature/sorcerer/metamagic",
+        "id": "5e-2024:feature/sorcerer/metamagic",
         "name": "Metamagic"
       },
       "origin": {
         "kind": "class",
-        "id": "srd-5.2:class/sorcerer",
+        "id": "5e-2024:class/sorcerer",
         "characterLevel": 4
       },
       "costs": [
@@ -402,54 +399,54 @@
     },
     {
       "ref": {
-        "id": "srd-5.2:feature/sorcerer/draconic-sorcery/draconic-resilience",
+        "id": "5e-2024:feature/sorcerer/draconic-sorcery/draconic-resilience",
         "name": "Draconic Resilience"
       },
       "origin": {
         "kind": "subclass",
-        "id": "srd-5.2:subclass/sorcerer/draconic-sorcery",
+        "id": "5e-2024:subclass/sorcerer/draconic-sorcery",
         "characterLevel": 5
       }
     },
     {
       "ref": {
-        "id": "srd-5.2:feature/sorcerer/draconic-sorcery/draconic-spells",
+        "id": "5e-2024:feature/sorcerer/draconic-sorcery/draconic-spells",
         "name": "Draconic Spells"
       },
       "origin": {
         "kind": "subclass",
-        "id": "srd-5.2:subclass/sorcerer/draconic-sorcery",
+        "id": "5e-2024:subclass/sorcerer/draconic-sorcery",
         "characterLevel": 5
       }
     },
     {
       "ref": {
-        "id": "srd-5.2:trait/tiefling/darkvision",
+        "id": "5e-2024:trait/tiefling/darkvision",
         "name": "Darkvision"
       },
       "origin": {
         "kind": "species",
-        "id": "srd-5.2:species/tiefling"
+        "id": "5e-2024:species/tiefling"
       }
     },
     {
       "ref": {
-        "id": "srd-5.2:trait/tiefling/fiendish-legacy",
+        "id": "5e-2024:trait/tiefling/fiendish-legacy",
         "name": "Fiendish Legacy"
       },
       "origin": {
         "kind": "species",
-        "id": "srd-5.2:species/tiefling"
+        "id": "5e-2024:species/tiefling"
       }
     },
     {
       "ref": {
-        "id": "srd-5.2:trait/tiefling/otherworldly-presence",
+        "id": "5e-2024:trait/tiefling/otherworldly-presence",
         "name": "Otherworldly Presence"
       },
       "origin": {
         "kind": "species",
-        "id": "srd-5.2:species/tiefling"
+        "id": "5e-2024:species/tiefling"
       }
     }
   ],
@@ -457,70 +454,70 @@
     {
       "key": "legacy",
       "feature": {
-        "id": "srd-5.2:trait/tiefling/fiendish-legacy",
+        "id": "5e-2024:trait/tiefling/fiendish-legacy",
         "name": "Fiendish Legacy"
       },
       "selected": [
         {
-          "id": "srd-5.2:option/fiendish-legacy/infernal",
+          "id": "5e-2024:option/fiendish-legacy/infernal",
           "name": "Infernal"
         }
       ],
       "origin": {
         "kind": "species",
-        "id": "srd-5.2:species/tiefling"
+        "id": "5e-2024:species/tiefling"
       }
     },
     {
       "key": "armor-of-shadows",
       "feature": {
-        "id": "srd-5.2:feature/warlock/eldritch-invocations",
+        "id": "5e-2024:feature/warlock/eldritch-invocations",
         "name": "Eldritch Invocations"
       },
       "selected": [
         {
-          "id": "srd-5.2:option/eldritch-invocations/armor-of-shadows",
+          "id": "5e-2024:option/eldritch-invocations/armor-of-shadows",
           "name": "Armor of Shadows"
         }
       ],
       "origin": {
         "kind": "feature",
-        "id": "srd-5.2:feature/warlock/eldritch-invocations",
+        "id": "5e-2024:feature/warlock/eldritch-invocations",
         "characterLevel": 2
       }
     },
     {
       "key": "agonizing-blast",
       "feature": {
-        "id": "srd-5.2:feature/warlock/eldritch-invocations",
+        "id": "5e-2024:feature/warlock/eldritch-invocations",
         "name": "Eldritch Invocations"
       },
       "selected": [
         {
-          "id": "srd-5.2:option/eldritch-invocations/agonizing-blast",
+          "id": "5e-2024:option/eldritch-invocations/agonizing-blast",
           "name": "Agonizing Blast"
         }
       ],
       "origin": {
         "kind": "feature",
-        "id": "srd-5.2:feature/warlock/eldritch-invocations",
+        "id": "5e-2024:feature/warlock/eldritch-invocations",
         "characterLevel": 3
       }
     },
     {
       "feature": {
-        "id": "srd-5.2:option/eldritch-invocations/agonizing-blast",
+        "id": "5e-2024:option/eldritch-invocations/agonizing-blast",
         "name": "Agonizing Blast"
       },
       "selected": [
         {
-          "id": "srd-5.2:spell/eldritch-blast",
+          "id": "5e-2024:spell/eldritch-blast",
           "name": "Eldritch Blast"
         }
       ],
       "origin": {
         "kind": "feature",
-        "id": "srd-5.2:option/eldritch-invocations/agonizing-blast",
+        "id": "5e-2024:option/eldritch-invocations/agonizing-blast",
         "characterLevel": 3,
         "entry": "agonizing-blast"
       }
@@ -528,57 +525,57 @@
     {
       "key": "repelling-blast",
       "feature": {
-        "id": "srd-5.2:feature/warlock/eldritch-invocations",
+        "id": "5e-2024:feature/warlock/eldritch-invocations",
         "name": "Eldritch Invocations"
       },
       "selected": [
         {
-          "id": "srd-5.2:option/eldritch-invocations/repelling-blast",
+          "id": "5e-2024:option/eldritch-invocations/repelling-blast",
           "name": "Repelling Blast"
         }
       ],
       "origin": {
         "kind": "feature",
-        "id": "srd-5.2:feature/warlock/eldritch-invocations",
+        "id": "5e-2024:feature/warlock/eldritch-invocations",
         "characterLevel": 3
       }
     },
     {
       "feature": {
-        "id": "srd-5.2:option/eldritch-invocations/repelling-blast",
+        "id": "5e-2024:option/eldritch-invocations/repelling-blast",
         "name": "Repelling Blast"
       },
       "selected": [
         {
-          "id": "srd-5.2:spell/eldritch-blast",
+          "id": "5e-2024:spell/eldritch-blast",
           "name": "Eldritch Blast"
         }
       ],
       "origin": {
         "kind": "feature",
-        "id": "srd-5.2:option/eldritch-invocations/repelling-blast",
+        "id": "5e-2024:option/eldritch-invocations/repelling-blast",
         "characterLevel": 3,
         "entry": "repelling-blast"
       }
     },
     {
       "feature": {
-        "id": "srd-5.2:feature/sorcerer/metamagic",
+        "id": "5e-2024:feature/sorcerer/metamagic",
         "name": "Metamagic"
       },
       "selected": [
         {
-          "id": "srd-5.2:option/metamagic/quickened-spell",
+          "id": "5e-2024:option/metamagic/quickened-spell",
           "name": "Quickened Spell"
         },
         {
-          "id": "srd-5.2:option/metamagic/subtle-spell",
+          "id": "5e-2024:option/metamagic/subtle-spell",
           "name": "Subtle Spell"
         }
       ],
       "origin": {
         "kind": "feature",
-        "id": "srd-5.2:feature/sorcerer/metamagic",
+        "id": "5e-2024:feature/sorcerer/metamagic",
         "characterLevel": 4
       }
     }
@@ -590,12 +587,12 @@
         "kind": "spellcasting",
         "ability": "charisma",
         "list": {
-          "id": "srd-5.2:class/sorcerer",
+          "id": "5e-2024:class/sorcerer",
           "name": "Sorcerer"
         },
         "origin": {
           "kind": "class",
-          "id": "srd-5.2:class/sorcerer",
+          "id": "5e-2024:class/sorcerer",
           "characterLevel": 1
         }
       },
@@ -604,12 +601,12 @@
         "kind": "pact-magic",
         "ability": "charisma",
         "list": {
-          "id": "srd-5.2:class/warlock",
+          "id": "5e-2024:class/warlock",
           "name": "Warlock"
         },
         "origin": {
           "kind": "class",
-          "id": "srd-5.2:class/warlock",
+          "id": "5e-2024:class/warlock",
           "characterLevel": 2
         }
       },
@@ -619,7 +616,7 @@
         "ability": "charisma",
         "origin": {
           "kind": "species",
-          "id": "srd-5.2:option/fiendish-legacy/infernal",
+          "id": "5e-2024:option/fiendish-legacy/infernal",
           "characterLevel": 1,
           "entry": "legacy"
         }
@@ -628,7 +625,7 @@
     "spells": [
       {
         "ref": {
-          "id": "srd-5.2:spell/light",
+          "id": "5e-2024:spell/light",
           "name": "Light"
         },
         "source": "sorcerer",
@@ -636,7 +633,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/mage-hand",
+          "id": "5e-2024:spell/mage-hand",
           "name": "Mage Hand"
         },
         "source": "sorcerer",
@@ -644,7 +641,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/message",
+          "id": "5e-2024:spell/message",
           "name": "Message"
         },
         "source": "sorcerer",
@@ -652,7 +649,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/ray-of-frost",
+          "id": "5e-2024:spell/ray-of-frost",
           "name": "Ray of Frost"
         },
         "source": "sorcerer",
@@ -660,7 +657,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/shield",
+          "id": "5e-2024:spell/shield",
           "name": "Shield"
         },
         "source": "sorcerer",
@@ -669,7 +666,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/magic-missile",
+          "id": "5e-2024:spell/magic-missile",
           "name": "Magic Missile"
         },
         "source": "sorcerer",
@@ -678,7 +675,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/charm-person",
+          "id": "5e-2024:spell/charm-person",
           "name": "Charm Person"
         },
         "source": "sorcerer",
@@ -687,7 +684,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/sleep",
+          "id": "5e-2024:spell/sleep",
           "name": "Sleep"
         },
         "source": "sorcerer",
@@ -696,7 +693,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/misty-step",
+          "id": "5e-2024:spell/misty-step",
           "name": "Misty Step"
         },
         "source": "sorcerer",
@@ -705,7 +702,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/suggestion",
+          "id": "5e-2024:spell/suggestion",
           "name": "Suggestion"
         },
         "source": "sorcerer",
@@ -714,7 +711,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/alter-self",
+          "id": "5e-2024:spell/alter-self",
           "name": "Alter Self"
         },
         "source": "sorcerer",
@@ -723,7 +720,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/chromatic-orb",
+          "id": "5e-2024:spell/chromatic-orb",
           "name": "Chromatic Orb"
         },
         "source": "sorcerer",
@@ -732,7 +729,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/command",
+          "id": "5e-2024:spell/command",
           "name": "Command"
         },
         "source": "sorcerer",
@@ -741,7 +738,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/dragons-breath",
+          "id": "5e-2024:spell/dragons-breath",
           "name": "Dragon's Breath"
         },
         "source": "sorcerer",
@@ -750,7 +747,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/eldritch-blast",
+          "id": "5e-2024:spell/eldritch-blast",
           "name": "Eldritch Blast"
         },
         "source": "warlock",
@@ -758,7 +755,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/minor-illusion",
+          "id": "5e-2024:spell/minor-illusion",
           "name": "Minor Illusion"
         },
         "source": "warlock",
@@ -766,7 +763,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/hex",
+          "id": "5e-2024:spell/hex",
           "name": "Hex"
         },
         "source": "warlock",
@@ -775,7 +772,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/hellish-rebuke",
+          "id": "5e-2024:spell/hellish-rebuke",
           "name": "Hellish Rebuke"
         },
         "source": "warlock",
@@ -784,7 +781,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/comprehend-languages",
+          "id": "5e-2024:spell/comprehend-languages",
           "name": "Comprehend Languages"
         },
         "source": "warlock",
@@ -793,7 +790,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/fire-bolt",
+          "id": "5e-2024:spell/fire-bolt",
           "name": "Fire Bolt"
         },
         "source": "infernal",
@@ -801,7 +798,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/thaumaturgy",
+          "id": "5e-2024:spell/thaumaturgy",
           "name": "Thaumaturgy"
         },
         "source": "infernal",
@@ -809,7 +806,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/hellish-rebuke",
+          "id": "5e-2024:spell/hellish-rebuke",
           "name": "Hellish Rebuke"
         },
         "source": "infernal",
@@ -832,7 +829,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:spell/darkness",
+          "id": "5e-2024:spell/darkness",
           "name": "Darkness"
         },
         "source": "infernal",
@@ -855,12 +852,12 @@
     {
       "key": "sorcery-points",
       "ref": {
-        "id": "srd-5.2:feature/sorcerer/font-of-magic",
+        "id": "5e-2024:feature/sorcerer/font-of-magic",
         "name": "Font of Magic"
       },
       "origin": {
         "kind": "class",
-        "id": "srd-5.2:class/sorcerer",
+        "id": "5e-2024:class/sorcerer",
         "characterLevel": 4
       },
       "maximum": {
@@ -877,12 +874,12 @@
     {
       "key": "innate-sorcery",
       "ref": {
-        "id": "srd-5.2:feature/sorcerer/innate-sorcery",
+        "id": "5e-2024:feature/sorcerer/innate-sorcery",
         "name": "Innate Sorcery"
       },
       "origin": {
         "kind": "class",
-        "id": "srd-5.2:class/sorcerer",
+        "id": "5e-2024:class/sorcerer",
         "characterLevel": 1
       },
       "maximum": {
@@ -899,12 +896,12 @@
     {
       "key": "magical-cunning",
       "ref": {
-        "id": "srd-5.2:feature/warlock/magical-cunning",
+        "id": "5e-2024:feature/warlock/magical-cunning",
         "name": "Magical Cunning"
       },
       "origin": {
         "kind": "class",
-        "id": "srd-5.2:class/warlock",
+        "id": "5e-2024:class/warlock",
         "characterLevel": 3
       },
       "maximum": {
@@ -921,12 +918,12 @@
     {
       "key": "free-hellish-rebuke",
       "ref": {
-        "id": "srd-5.2:spell/hellish-rebuke",
+        "id": "5e-2024:spell/hellish-rebuke",
         "name": "Hellish Rebuke"
       },
       "origin": {
         "kind": "species",
-        "id": "srd-5.2:option/fiendish-legacy/infernal",
+        "id": "5e-2024:option/fiendish-legacy/infernal",
         "characterLevel": 3,
         "entry": "legacy"
       },
@@ -944,12 +941,12 @@
     {
       "key": "free-darkness",
       "ref": {
-        "id": "srd-5.2:spell/darkness",
+        "id": "5e-2024:spell/darkness",
         "name": "Darkness"
       },
       "origin": {
         "kind": "species",
-        "id": "srd-5.2:option/fiendish-legacy/infernal",
+        "id": "5e-2024:option/fiendish-legacy/infernal",
         "characterLevel": 5,
         "entry": "legacy"
       },
@@ -970,7 +967,7 @@
       {
         "key": "focus",
         "ref": {
-          "id": "srd-5.2:gear/crystal",
+          "id": "5e-2024:gear/crystal",
           "name": "Crystal"
         },
         "quantity": 1,
@@ -1334,7 +1331,7 @@
       }
     },
     "skills": {
-      "srd-5.2:skill/acrobatics": {
+      "5e-2024:skill/acrobatics": {
         "ability": "dexterity",
         "training": "none",
         "value": 2,
@@ -1349,7 +1346,7 @@
           ]
         }
       },
-      "srd-5.2:skill/animal-handling": {
+      "5e-2024:skill/animal-handling": {
         "ability": "wisdom",
         "training": "none",
         "value": 1,
@@ -1364,7 +1361,7 @@
           ]
         }
       },
-      "srd-5.2:skill/arcana": {
+      "5e-2024:skill/arcana": {
         "ability": "intelligence",
         "training": "proficient",
         "value": 3,
@@ -1385,7 +1382,7 @@
           ]
         }
       },
-      "srd-5.2:skill/athletics": {
+      "5e-2024:skill/athletics": {
         "ability": "strength",
         "training": "none",
         "value": -1,
@@ -1400,7 +1397,7 @@
           ]
         }
       },
-      "srd-5.2:skill/deception": {
+      "5e-2024:skill/deception": {
         "ability": "charisma",
         "training": "proficient",
         "value": 6,
@@ -1421,7 +1418,7 @@
           ]
         }
       },
-      "srd-5.2:skill/history": {
+      "5e-2024:skill/history": {
         "ability": "intelligence",
         "training": "none",
         "value": 0,
@@ -1436,7 +1433,7 @@
           ]
         }
       },
-      "srd-5.2:skill/insight": {
+      "5e-2024:skill/insight": {
         "ability": "wisdom",
         "training": "none",
         "value": 1,
@@ -1451,7 +1448,7 @@
           ]
         }
       },
-      "srd-5.2:skill/intimidation": {
+      "5e-2024:skill/intimidation": {
         "ability": "charisma",
         "training": "none",
         "value": 3,
@@ -1466,7 +1463,7 @@
           ]
         }
       },
-      "srd-5.2:skill/investigation": {
+      "5e-2024:skill/investigation": {
         "ability": "intelligence",
         "training": "none",
         "value": 0,
@@ -1481,7 +1478,7 @@
           ]
         }
       },
-      "srd-5.2:skill/medicine": {
+      "5e-2024:skill/medicine": {
         "ability": "wisdom",
         "training": "none",
         "value": 1,
@@ -1496,7 +1493,7 @@
           ]
         }
       },
-      "srd-5.2:skill/nature": {
+      "5e-2024:skill/nature": {
         "ability": "intelligence",
         "training": "none",
         "value": 0,
@@ -1511,7 +1508,7 @@
           ]
         }
       },
-      "srd-5.2:skill/perception": {
+      "5e-2024:skill/perception": {
         "ability": "wisdom",
         "training": "proficient",
         "value": 4,
@@ -1532,7 +1529,7 @@
           ]
         }
       },
-      "srd-5.2:skill/performance": {
+      "5e-2024:skill/performance": {
         "ability": "charisma",
         "training": "none",
         "value": 3,
@@ -1547,7 +1544,7 @@
           ]
         }
       },
-      "srd-5.2:skill/persuasion": {
+      "5e-2024:skill/persuasion": {
         "ability": "charisma",
         "training": "proficient",
         "value": 6,
@@ -1568,7 +1565,7 @@
           ]
         }
       },
-      "srd-5.2:skill/religion": {
+      "5e-2024:skill/religion": {
         "ability": "intelligence",
         "training": "none",
         "value": 0,
@@ -1583,7 +1580,7 @@
           ]
         }
       },
-      "srd-5.2:skill/sleight-of-hand": {
+      "5e-2024:skill/sleight-of-hand": {
         "ability": "dexterity",
         "training": "none",
         "value": 2,
@@ -1598,7 +1595,7 @@
           ]
         }
       },
-      "srd-5.2:skill/stealth": {
+      "5e-2024:skill/stealth": {
         "ability": "dexterity",
         "training": "none",
         "value": 2,
@@ -1613,7 +1610,7 @@
           ]
         }
       },
-      "srd-5.2:skill/survival": {
+      "5e-2024:skill/survival": {
         "ability": "wisdom",
         "training": "none",
         "value": 1,
@@ -1642,7 +1639,7 @@
             "label": "Perception bonus",
             "operation": "add",
             "value": 4,
-            "input": "/statistics/skills/srd-5.2:skill~1perception/value"
+            "input": "/statistics/skills/5e-2024:skill~1perception/value"
           }
         ]
       }
@@ -1691,7 +1688,7 @@
             "operation": "add",
             "value": 3,
             "source": {
-              "id": "srd-5.2:feature/sorcerer/draconic-sorcery/draconic-resilience",
+              "id": "5e-2024:feature/sorcerer/draconic-sorcery/draconic-resilience",
               "name": "Draconic Resilience"
             }
           }
@@ -1854,12 +1851,12 @@
       "resistances": [
         {
           "ref": {
-            "id": "srd-5.2:damage-type/fire",
+            "id": "5e-2024:damage-type/fire",
             "name": "Fire"
           },
           "origin": {
             "kind": "species",
-            "id": "srd-5.2:option/fiendish-legacy/infernal",
+            "id": "5e-2024:option/fiendish-legacy/infernal",
             "characterLevel": 1,
             "entry": "legacy"
           }
@@ -2083,7 +2080,7 @@
                     "value": 3,
                     "input": "/statistics/abilities/charisma/modifier/value",
                     "source": {
-                      "id": "srd-5.2:option/eldritch-invocations/agonizing-blast",
+                      "id": "5e-2024:option/eldritch-invocations/agonizing-blast",
                       "name": "Agonizing Blast"
                     }
                   }
@@ -2092,7 +2089,7 @@
             },
             "types": [
               {
-                "id": "srd-5.2:damage-type/force",
+                "id": "5e-2024:damage-type/force",
                 "name": "Force"
               }
             ]
@@ -2101,7 +2098,7 @@
         "type": "ranged-spell",
         "ready": true,
         "spell": {
-          "id": "srd-5.2:spell/eldritch-blast",
+          "id": "5e-2024:spell/eldritch-blast",
           "name": "Eldritch Blast"
         },
         "range": {
@@ -2131,14 +2128,14 @@
     "conditions": [
       {
         "ref": {
-          "id": "srd-5.2:condition/unconscious",
+          "id": "5e-2024:condition/unconscious",
           "name": "Unconscious"
         },
         "cause": "0 Hit Points"
       },
       {
         "ref": {
-          "id": "srd-5.2:condition/prone",
+          "id": "5e-2024:condition/prone",
           "name": "Prone"
         }
       }
@@ -2173,12 +2170,12 @@
           "constitution",
           "charisma"
         ],
-        "feat": "srd-5.2:feat/alert",
+        "feat": "5e-2024:feat/alert",
         "skills": [
-          "srd-5.2:skill/perception",
-          "srd-5.2:skill/persuasion"
+          "5e-2024:skill/perception",
+          "5e-2024:skill/persuasion"
         ],
-        "tool": "srd-5.2:tool/tinkers-tools"
+        "tool": "5e-2024:tool/tinkers-tools"
       }
     }
   }

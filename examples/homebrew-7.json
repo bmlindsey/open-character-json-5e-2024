@@ -5,11 +5,8 @@
   "ruleset": "5e-2024",
   "id": "2f7b9d14-3c5e-4a68-b1d0-7e6a5c4b3a04",
   "sources": {
-    "srd-5.2": {
-      "name": "System Reference Document 5.2.1",
-      "version": "5.2.1",
-      "url": "https://www.dndbeyond.com/srd",
-      "license": "CC-BY-4.0",
+    "5e-2024": {
+      "name": "Core Rulebooks (2024)",
       "ruleset": "5e-2024"
     },
     "tidebound": {
@@ -33,7 +30,7 @@
       "name": "Brinekin"
     },
     "creatureType": {
-      "id": "srd-5.2:creature-type/humanoid",
+      "id": "5e-2024:creature-type/humanoid",
       "name": "Humanoid"
     },
     "size": "medium"
@@ -170,7 +167,7 @@
         "maximum": 20,
         "origin": {
           "kind": "feat",
-          "id": "srd-5.2:feat/ability-score-improvement",
+          "id": "5e-2024:feat/ability-score-improvement",
           "characterLevel": 4,
           "entry": "asi-1"
         }
@@ -182,7 +179,7 @@
         "maximum": 20,
         "origin": {
           "kind": "feat",
-          "id": "srd-5.2:feat/ability-score-improvement",
+          "id": "5e-2024:feat/ability-score-improvement",
           "characterLevel": 4,
           "entry": "asi-1"
         }
@@ -211,7 +208,7 @@
     "skills": [
       {
         "ref": {
-          "id": "srd-5.2:skill/athletics",
+          "id": "5e-2024:skill/athletics",
           "name": "Athletics"
         },
         "rank": "proficient",
@@ -223,7 +220,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:skill/performance",
+          "id": "5e-2024:skill/performance",
           "name": "Performance"
         },
         "rank": "proficient",
@@ -235,7 +232,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:skill/perception",
+          "id": "5e-2024:skill/perception",
           "name": "Perception"
         },
         "rank": "proficient",
@@ -246,7 +243,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:skill/survival",
+          "id": "5e-2024:skill/survival",
           "name": "Survival"
         },
         "rank": "proficient",
@@ -259,7 +256,7 @@
     "tools": [
       {
         "ref": {
-          "id": "srd-5.2:tool/navigators-tools",
+          "id": "5e-2024:tool/navigators-tools",
           "name": "Navigator's Tools"
         },
         "rank": "proficient",
@@ -272,7 +269,7 @@
     "weapons": [
       {
         "ref": {
-          "id": "srd-5.2:weapon-group/simple",
+          "id": "5e-2024:weapon-group/simple",
           "name": "Simple"
         },
         "origin": {
@@ -283,7 +280,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:weapon-group/martial",
+          "id": "5e-2024:weapon-group/martial",
           "name": "Martial"
         },
         "origin": {
@@ -296,7 +293,7 @@
     "armor": [
       {
         "ref": {
-          "id": "srd-5.2:armor-group/light",
+          "id": "5e-2024:armor-group/light",
           "name": "Light"
         },
         "origin": {
@@ -307,7 +304,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:armor-group/medium",
+          "id": "5e-2024:armor-group/medium",
           "name": "Medium"
         },
         "origin": {
@@ -320,7 +317,7 @@
     "languages": [
       {
         "ref": {
-          "id": "srd-5.2:language/common",
+          "id": "5e-2024:language/common",
           "name": "Common"
         },
         "origin": {
@@ -329,7 +326,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:language/primordial",
+          "id": "5e-2024:language/primordial",
           "name": "Primordial"
         },
         "origin": {
@@ -338,7 +335,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:language/giant",
+          "id": "5e-2024:language/giant",
           "name": "Giant"
         },
         "origin": {
@@ -362,7 +359,7 @@
     {
       "key": "asi-1",
       "ref": {
-        "id": "srd-5.2:feat/ability-score-improvement",
+        "id": "5e-2024:feat/ability-score-improvement",
         "name": "Ability Score Improvement"
       },
       "origin": {
@@ -502,7 +499,7 @@
     "spells": [
       {
         "ref": {
-          "id": "srd-5.2:spell/fog-cloud",
+          "id": "5e-2024:spell/fog-cloud",
           "name": "Fog Cloud"
         },
         "source": "storm-whistle",
@@ -651,7 +648,7 @@
       {
         "key": "mail",
         "ref": {
-          "id": "srd-5.2:armor/chain-shirt",
+          "id": "5e-2024:armor/chain-shirt",
           "name": "Chain Shirt"
         },
         "quantity": 1,
@@ -661,7 +658,7 @@
       {
         "key": "hammer",
         "ref": {
-          "id": "srd-5.2:weapon/maul",
+          "id": "5e-2024:weapon/maul",
           "name": "Maul"
         },
         "quantity": 1,
@@ -705,7 +702,7 @@
       ],
       "statistics": {
         "creatureType": {
-          "id": "srd-5.2:creature-type/construct",
+          "id": "5e-2024:creature-type/construct",
           "name": "Construct"
         },
         "size": "medium",
@@ -792,7 +789,7 @@
         "languages": [
           {
             "ref": {
-              "id": "srd-5.2:language/common",
+              "id": "5e-2024:language/common",
               "name": "Common"
             },
             "speaks": false
@@ -807,7 +804,7 @@
           "immunities": [
             {
               "ref": {
-                "id": "srd-5.2:condition/charmed",
+                "id": "5e-2024:condition/charmed",
                 "name": "Charmed"
               }
             }
@@ -830,7 +827,7 @@
                 },
                 "types": [
                   {
-                    "id": "srd-5.2:damage-type/piercing",
+                    "id": "5e-2024:damage-type/piercing",
                     "name": "Piercing"
                   }
                 ]
@@ -858,7 +855,7 @@
                 "dice": "2d6",
                 "types": [
                   {
-                    "id": "srd-5.2:damage-type/thunder",
+                    "id": "5e-2024:damage-type/thunder",
                     "name": "Thunder"
                   }
                 ]
@@ -902,7 +899,7 @@
       ],
       "statistics": {
         "creatureType": {
-          "id": "srd-5.2:creature-type/elemental",
+          "id": "5e-2024:creature-type/elemental",
           "name": "Elemental"
         },
         "size": "large",
@@ -924,7 +921,7 @@
           "resistances": [
             {
               "ref": {
-                "id": "srd-5.2:damage-type/fire",
+                "id": "5e-2024:damage-type/fire",
                 "name": "Fire"
               }
             }
@@ -946,7 +943,7 @@
                 },
                 "types": [
                   {
-                    "id": "srd-5.2:damage-type/bludgeoning",
+                    "id": "5e-2024:damage-type/bludgeoning",
                     "name": "Bludgeoning"
                   }
                 ]
@@ -1321,7 +1318,7 @@
       }
     },
     "skills": {
-      "srd-5.2:skill/acrobatics": {
+      "5e-2024:skill/acrobatics": {
         "ability": "dexterity",
         "training": "none",
         "value": 1,
@@ -1336,7 +1333,7 @@
           ]
         }
       },
-      "srd-5.2:skill/animal-handling": {
+      "5e-2024:skill/animal-handling": {
         "ability": "wisdom",
         "training": "none",
         "value": 0,
@@ -1351,7 +1348,7 @@
           ]
         }
       },
-      "srd-5.2:skill/arcana": {
+      "5e-2024:skill/arcana": {
         "ability": "intelligence",
         "training": "none",
         "value": -1,
@@ -1366,7 +1363,7 @@
           ]
         }
       },
-      "srd-5.2:skill/athletics": {
+      "5e-2024:skill/athletics": {
         "ability": "strength",
         "training": "proficient",
         "value": 7,
@@ -1387,7 +1384,7 @@
           ]
         }
       },
-      "srd-5.2:skill/deception": {
+      "5e-2024:skill/deception": {
         "ability": "charisma",
         "training": "none",
         "value": 1,
@@ -1402,7 +1399,7 @@
           ]
         }
       },
-      "srd-5.2:skill/history": {
+      "5e-2024:skill/history": {
         "ability": "intelligence",
         "training": "none",
         "value": -1,
@@ -1417,7 +1414,7 @@
           ]
         }
       },
-      "srd-5.2:skill/insight": {
+      "5e-2024:skill/insight": {
         "ability": "wisdom",
         "training": "none",
         "value": 0,
@@ -1432,7 +1429,7 @@
           ]
         }
       },
-      "srd-5.2:skill/intimidation": {
+      "5e-2024:skill/intimidation": {
         "ability": "charisma",
         "training": "none",
         "value": 1,
@@ -1447,7 +1444,7 @@
           ]
         }
       },
-      "srd-5.2:skill/investigation": {
+      "5e-2024:skill/investigation": {
         "ability": "intelligence",
         "training": "none",
         "value": -1,
@@ -1462,7 +1459,7 @@
           ]
         }
       },
-      "srd-5.2:skill/medicine": {
+      "5e-2024:skill/medicine": {
         "ability": "wisdom",
         "training": "none",
         "value": 0,
@@ -1477,7 +1474,7 @@
           ]
         }
       },
-      "srd-5.2:skill/nature": {
+      "5e-2024:skill/nature": {
         "ability": "intelligence",
         "training": "none",
         "value": -1,
@@ -1492,7 +1489,7 @@
           ]
         }
       },
-      "srd-5.2:skill/perception": {
+      "5e-2024:skill/perception": {
         "ability": "wisdom",
         "training": "proficient",
         "value": 3,
@@ -1513,7 +1510,7 @@
           ]
         }
       },
-      "srd-5.2:skill/performance": {
+      "5e-2024:skill/performance": {
         "ability": "charisma",
         "training": "proficient",
         "value": 4,
@@ -1534,7 +1531,7 @@
           ]
         }
       },
-      "srd-5.2:skill/persuasion": {
+      "5e-2024:skill/persuasion": {
         "ability": "charisma",
         "training": "none",
         "value": 1,
@@ -1549,7 +1546,7 @@
           ]
         }
       },
-      "srd-5.2:skill/religion": {
+      "5e-2024:skill/religion": {
         "ability": "intelligence",
         "training": "none",
         "value": -1,
@@ -1564,7 +1561,7 @@
           ]
         }
       },
-      "srd-5.2:skill/sleight-of-hand": {
+      "5e-2024:skill/sleight-of-hand": {
         "ability": "dexterity",
         "training": "none",
         "value": 1,
@@ -1579,7 +1576,7 @@
           ]
         }
       },
-      "srd-5.2:skill/stealth": {
+      "5e-2024:skill/stealth": {
         "ability": "dexterity",
         "training": "none",
         "value": 1,
@@ -1594,7 +1591,7 @@
           ]
         }
       },
-      "srd-5.2:skill/survival": {
+      "5e-2024:skill/survival": {
         "ability": "wisdom",
         "training": "proficient",
         "value": 3,
@@ -1629,7 +1626,7 @@
             "label": "Perception bonus",
             "operation": "add",
             "value": 3,
-            "input": "/statistics/skills/srd-5.2:skill~1perception/value"
+            "input": "/statistics/skills/5e-2024:skill~1perception/value"
           }
         ]
       }
@@ -1698,7 +1695,7 @@
             "operation": "start",
             "value": 13,
             "source": {
-              "id": "srd-5.2:armor/chain-shirt",
+              "id": "5e-2024:armor/chain-shirt",
               "name": "Chain Shirt"
             }
           },
@@ -1813,7 +1810,7 @@
       "resistances": [
         {
           "ref": {
-            "id": "srd-5.2:damage-type/cold",
+            "id": "5e-2024:damage-type/cold",
             "name": "Cold"
           },
           "origin": {
@@ -1894,7 +1891,7 @@
             },
             "types": [
               {
-                "id": "srd-5.2:damage-type/bludgeoning",
+                "id": "5e-2024:damage-type/bludgeoning",
                 "name": "Bludgeoning"
               }
             ]
@@ -1905,11 +1902,11 @@
         "ready": true,
         "properties": [
           {
-            "id": "srd-5.2:weapon-property/heavy",
+            "id": "5e-2024:weapon-property/heavy",
             "name": "Heavy"
           },
           {
-            "id": "srd-5.2:weapon-property/two-handed",
+            "id": "5e-2024:weapon-property/two-handed",
             "name": "Two-Handed"
           }
         ],
@@ -1986,7 +1983,7 @@
         ],
         "skills": [
           {
-            "id": "srd-5.2:skill/survival",
+            "id": "5e-2024:skill/survival",
             "name": "Survival"
           }
         ],
@@ -2030,7 +2027,7 @@
         "conditions": [
           {
             "ref": {
-              "id": "srd-5.2:condition/prone",
+              "id": "5e-2024:condition/prone",
               "name": "Prone"
             },
             "cause": "Knocked over by a wave"
@@ -2046,7 +2043,7 @@
         "rollModifiers": [
           {
             "ref": {
-              "id": "srd-5.2:skill/athletics",
+              "id": "5e-2024:skill/athletics",
               "name": "Athletics"
             },
             "rolls": [
@@ -2054,7 +2051,7 @@
             ],
             "skills": [
               {
-                "id": "srd-5.2:skill/athletics",
+                "id": "5e-2024:skill/athletics",
                 "name": "Athletics"
               }
             ],
@@ -2099,7 +2096,7 @@
             ],
             "skills": [
               {
-                "id": "srd-5.2:skill/survival",
+                "id": "5e-2024:skill/survival",
                 "name": "Survival"
               }
             ],
@@ -2138,7 +2135,7 @@
             "dice": "1d8",
             "types": [
               {
-                "id": "srd-5.2:damage-type/thunder",
+                "id": "5e-2024:damage-type/thunder",
                 "name": "Thunder"
               }
             ]

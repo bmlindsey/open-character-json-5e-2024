@@ -5,11 +5,8 @@
   "ruleset": "5e-2024",
   "id": "6c1de0a4-52a5-4c0e-9a55-0d4c1c1a7e01",
   "sources": {
-    "srd-5.2": {
-      "name": "System Reference Document 5.2.1",
-      "version": "5.2.1",
-      "url": "https://www.dndbeyond.com/srd",
-      "license": "CC-BY-4.0",
+    "5e-2024": {
+      "name": "Core Rulebooks (2024)",
       "ruleset": "5e-2024"
     }
   },
@@ -18,18 +15,18 @@
   },
   "species": {
     "ref": {
-      "id": "srd-5.2:species/goliath",
+      "id": "5e-2024:species/goliath",
       "name": "Goliath"
     },
     "creatureType": {
-      "id": "srd-5.2:creature-type/humanoid",
+      "id": "5e-2024:creature-type/humanoid",
       "name": "Humanoid"
     },
     "size": "medium"
   },
   "background": {
     "ref": {
-      "id": "srd-5.2:background/soldier",
+      "id": "5e-2024:background/soldier",
       "name": "Soldier"
     }
   },
@@ -37,7 +34,7 @@
     "classes": [
       {
         "class": {
-          "id": "srd-5.2:class/fighter",
+          "id": "5e-2024:class/fighter",
           "name": "Fighter"
         },
         "level": 1
@@ -46,7 +43,7 @@
     "history": [
       {
         "class": {
-          "id": "srd-5.2:class/fighter",
+          "id": "5e-2024:class/fighter",
           "name": "Fighter"
         },
         "hitPoints": {
@@ -74,7 +71,7 @@
         "maximum": 20,
         "origin": {
           "kind": "background",
-          "id": "srd-5.2:background/soldier"
+          "id": "5e-2024:background/soldier"
         }
       },
       {
@@ -84,7 +81,7 @@
         "maximum": 20,
         "origin": {
           "kind": "background",
-          "id": "srd-5.2:background/soldier"
+          "id": "5e-2024:background/soldier"
         }
       }
     ]
@@ -95,7 +92,7 @@
         "ability": "strength",
         "origin": {
           "kind": "class",
-          "id": "srd-5.2:class/fighter",
+          "id": "5e-2024:class/fighter",
           "characterLevel": 1
         }
       },
@@ -103,7 +100,7 @@
         "ability": "constitution",
         "origin": {
           "kind": "class",
-          "id": "srd-5.2:class/fighter",
+          "id": "5e-2024:class/fighter",
           "characterLevel": 1
         }
       }
@@ -111,47 +108,47 @@
     "skills": [
       {
         "ref": {
-          "id": "srd-5.2:skill/athletics",
+          "id": "5e-2024:skill/athletics",
           "name": "Athletics"
         },
         "rank": "proficient",
         "origin": {
           "kind": "background",
-          "id": "srd-5.2:background/soldier"
+          "id": "5e-2024:background/soldier"
         }
       },
       {
         "ref": {
-          "id": "srd-5.2:skill/intimidation",
+          "id": "5e-2024:skill/intimidation",
           "name": "Intimidation"
         },
         "rank": "proficient",
         "origin": {
           "kind": "background",
-          "id": "srd-5.2:background/soldier"
+          "id": "5e-2024:background/soldier"
         }
       },
       {
         "ref": {
-          "id": "srd-5.2:skill/perception",
+          "id": "5e-2024:skill/perception",
           "name": "Perception"
         },
         "rank": "proficient",
         "origin": {
           "kind": "class",
-          "id": "srd-5.2:class/fighter",
+          "id": "5e-2024:class/fighter",
           "characterLevel": 1
         }
       },
       {
         "ref": {
-          "id": "srd-5.2:skill/survival",
+          "id": "5e-2024:skill/survival",
           "name": "Survival"
         },
         "rank": "proficient",
         "origin": {
           "kind": "class",
-          "id": "srd-5.2:class/fighter",
+          "id": "5e-2024:class/fighter",
           "characterLevel": 1
         }
       }
@@ -159,36 +156,36 @@
     "tools": [
       {
         "ref": {
-          "id": "srd-5.2:tool/dice",
+          "id": "5e-2024:tool/dice",
           "name": "Dice"
         },
         "rank": "proficient",
         "origin": {
           "kind": "background",
-          "id": "srd-5.2:background/soldier"
+          "id": "5e-2024:background/soldier"
         }
       }
     ],
     "weapons": [
       {
         "ref": {
-          "id": "srd-5.2:weapon-group/simple",
+          "id": "5e-2024:weapon-group/simple",
           "name": "Simple"
         },
         "origin": {
           "kind": "class",
-          "id": "srd-5.2:class/fighter",
+          "id": "5e-2024:class/fighter",
           "characterLevel": 1
         }
       },
       {
         "ref": {
-          "id": "srd-5.2:weapon-group/martial",
+          "id": "5e-2024:weapon-group/martial",
           "name": "Martial"
         },
         "origin": {
           "kind": "class",
-          "id": "srd-5.2:class/fighter",
+          "id": "5e-2024:class/fighter",
           "characterLevel": 1
         }
       }
@@ -196,45 +193,45 @@
     "armor": [
       {
         "ref": {
-          "id": "srd-5.2:armor-group/light",
+          "id": "5e-2024:armor-group/light",
           "name": "Light"
         },
         "origin": {
           "kind": "class",
-          "id": "srd-5.2:class/fighter",
+          "id": "5e-2024:class/fighter",
           "characterLevel": 1
         }
       },
       {
         "ref": {
-          "id": "srd-5.2:armor-group/medium",
+          "id": "5e-2024:armor-group/medium",
           "name": "Medium"
         },
         "origin": {
           "kind": "class",
-          "id": "srd-5.2:class/fighter",
+          "id": "5e-2024:class/fighter",
           "characterLevel": 1
         }
       },
       {
         "ref": {
-          "id": "srd-5.2:armor-group/heavy",
+          "id": "5e-2024:armor-group/heavy",
           "name": "Heavy"
         },
         "origin": {
           "kind": "class",
-          "id": "srd-5.2:class/fighter",
+          "id": "5e-2024:class/fighter",
           "characterLevel": 1
         }
       },
       {
         "ref": {
-          "id": "srd-5.2:armor-group/shield",
+          "id": "5e-2024:armor-group/shield",
           "name": "Shield"
         },
         "origin": {
           "kind": "class",
-          "id": "srd-5.2:class/fighter",
+          "id": "5e-2024:class/fighter",
           "characterLevel": 1
         }
       }
@@ -242,7 +239,7 @@
     "languages": [
       {
         "ref": {
-          "id": "srd-5.2:language/common",
+          "id": "5e-2024:language/common",
           "name": "Common"
         },
         "origin": {
@@ -251,7 +248,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:language/giant",
+          "id": "5e-2024:language/giant",
           "name": "Giant"
         },
         "origin": {
@@ -260,7 +257,7 @@
       },
       {
         "ref": {
-          "id": "srd-5.2:language/dwarvish",
+          "id": "5e-2024:language/dwarvish",
           "name": "Dwarvish"
         },
         "origin": {
@@ -273,23 +270,23 @@
     {
       "key": "savage",
       "ref": {
-        "id": "srd-5.2:feat/savage-attacker",
+        "id": "5e-2024:feat/savage-attacker",
         "name": "Savage Attacker"
       },
       "origin": {
         "kind": "background",
-        "id": "srd-5.2:background/soldier"
+        "id": "5e-2024:background/soldier"
       }
     },
     {
       "key": "style",
       "ref": {
-        "id": "srd-5.2:feat/defense",
+        "id": "5e-2024:feat/defense",
         "name": "Defense"
       },
       "origin": {
         "kind": "feature",
-        "id": "srd-5.2:feature/fighter/fighting-style",
+        "id": "5e-2024:feature/fighter/fighting-style",
         "characterLevel": 1
       }
     }
@@ -297,23 +294,23 @@
   "features": [
     {
       "ref": {
-        "id": "srd-5.2:feature/fighter/fighting-style",
+        "id": "5e-2024:feature/fighter/fighting-style",
         "name": "Fighting Style"
       },
       "origin": {
         "kind": "class",
-        "id": "srd-5.2:class/fighter",
+        "id": "5e-2024:class/fighter",
         "characterLevel": 1
       }
     },
     {
       "ref": {
-        "id": "srd-5.2:feature/fighter/second-wind",
+        "id": "5e-2024:feature/fighter/second-wind",
         "name": "Second Wind"
       },
       "origin": {
         "kind": "class",
-        "id": "srd-5.2:class/fighter",
+        "id": "5e-2024:class/fighter",
         "characterLevel": 1
       },
       "costs": [
@@ -325,23 +322,23 @@
     },
     {
       "ref": {
-        "id": "srd-5.2:feature/fighter/weapon-mastery",
+        "id": "5e-2024:feature/fighter/weapon-mastery",
         "name": "Weapon Mastery"
       },
       "origin": {
         "kind": "class",
-        "id": "srd-5.2:class/fighter",
+        "id": "5e-2024:class/fighter",
         "characterLevel": 1
       }
     },
     {
       "ref": {
-        "id": "srd-5.2:trait/goliath/giant-ancestry",
+        "id": "5e-2024:trait/goliath/giant-ancestry",
         "name": "Giant Ancestry"
       },
       "origin": {
         "kind": "species",
-        "id": "srd-5.2:species/goliath"
+        "id": "5e-2024:species/goliath"
       },
       "costs": [
         {
@@ -352,64 +349,64 @@
     },
     {
       "ref": {
-        "id": "srd-5.2:trait/goliath/powerful-build",
+        "id": "5e-2024:trait/goliath/powerful-build",
         "name": "Powerful Build"
       },
       "origin": {
         "kind": "species",
-        "id": "srd-5.2:species/goliath"
+        "id": "5e-2024:species/goliath"
       }
     }
   ],
   "options": [
     {
       "feature": {
-        "id": "srd-5.2:trait/goliath/giant-ancestry",
+        "id": "5e-2024:trait/goliath/giant-ancestry",
         "name": "Giant Ancestry"
       },
       "selected": [
         {
-          "id": "srd-5.2:option/giant-ancestry/stones-endurance",
+          "id": "5e-2024:option/giant-ancestry/stones-endurance",
           "name": "Stone's Endurance"
         }
       ],
       "origin": {
         "kind": "species",
-        "id": "srd-5.2:species/goliath"
+        "id": "5e-2024:species/goliath"
       }
     }
   ],
   "weaponMasteries": [
     {
       "weapon": {
-        "id": "srd-5.2:weapon/greatsword",
+        "id": "5e-2024:weapon/greatsword",
         "name": "Greatsword"
       },
       "origin": {
         "kind": "feature",
-        "id": "srd-5.2:feature/fighter/weapon-mastery",
+        "id": "5e-2024:feature/fighter/weapon-mastery",
         "characterLevel": 1
       }
     },
     {
       "weapon": {
-        "id": "srd-5.2:weapon/flail",
+        "id": "5e-2024:weapon/flail",
         "name": "Flail"
       },
       "origin": {
         "kind": "feature",
-        "id": "srd-5.2:feature/fighter/weapon-mastery",
+        "id": "5e-2024:feature/fighter/weapon-mastery",
         "characterLevel": 1
       }
     },
     {
       "weapon": {
-        "id": "srd-5.2:weapon/javelin",
+        "id": "5e-2024:weapon/javelin",
         "name": "Javelin"
       },
       "origin": {
         "kind": "feature",
-        "id": "srd-5.2:feature/fighter/weapon-mastery",
+        "id": "5e-2024:feature/fighter/weapon-mastery",
         "characterLevel": 1
       }
     }
@@ -418,12 +415,12 @@
     {
       "key": "second-wind",
       "ref": {
-        "id": "srd-5.2:feature/fighter/second-wind",
+        "id": "5e-2024:feature/fighter/second-wind",
         "name": "Second Wind"
       },
       "origin": {
         "kind": "class",
-        "id": "srd-5.2:class/fighter",
+        "id": "5e-2024:class/fighter",
         "characterLevel": 1
       },
       "maximum": {
@@ -444,12 +441,12 @@
     {
       "key": "giant-ancestry",
       "ref": {
-        "id": "srd-5.2:trait/goliath/giant-ancestry",
+        "id": "5e-2024:trait/goliath/giant-ancestry",
         "name": "Giant Ancestry"
       },
       "origin": {
         "kind": "species",
-        "id": "srd-5.2:species/goliath"
+        "id": "5e-2024:species/goliath"
       },
       "maximum": {
         "value": 2,
@@ -478,7 +475,7 @@
       {
         "key": "mail",
         "ref": {
-          "id": "srd-5.2:armor/chain-mail",
+          "id": "5e-2024:armor/chain-mail",
           "name": "Chain Mail"
         },
         "quantity": 1,
@@ -488,7 +485,7 @@
       {
         "key": "greatsword",
         "ref": {
-          "id": "srd-5.2:weapon/greatsword",
+          "id": "5e-2024:weapon/greatsword",
           "name": "Greatsword"
         },
         "quantity": 1,
@@ -498,7 +495,7 @@
       {
         "key": "flail",
         "ref": {
-          "id": "srd-5.2:weapon/flail",
+          "id": "5e-2024:weapon/flail",
           "name": "Flail"
         },
         "quantity": 1,
@@ -508,7 +505,7 @@
       {
         "key": "javelins",
         "ref": {
-          "id": "srd-5.2:weapon/javelin",
+          "id": "5e-2024:weapon/javelin",
           "name": "Javelin"
         },
         "quantity": 8,
@@ -518,7 +515,7 @@
       {
         "key": "pack",
         "ref": {
-          "id": "srd-5.2:gear/dungeoneers-pack",
+          "id": "5e-2024:gear/dungeoneers-pack",
           "name": "Dungeoneer's Pack"
         },
         "quantity": 1,
@@ -882,7 +879,7 @@
       }
     },
     "skills": {
-      "srd-5.2:skill/acrobatics": {
+      "5e-2024:skill/acrobatics": {
         "ability": "dexterity",
         "training": "none",
         "value": 1,
@@ -897,7 +894,7 @@
           ]
         }
       },
-      "srd-5.2:skill/animal-handling": {
+      "5e-2024:skill/animal-handling": {
         "ability": "wisdom",
         "training": "none",
         "value": 1,
@@ -912,7 +909,7 @@
           ]
         }
       },
-      "srd-5.2:skill/arcana": {
+      "5e-2024:skill/arcana": {
         "ability": "intelligence",
         "training": "none",
         "value": -1,
@@ -927,7 +924,7 @@
           ]
         }
       },
-      "srd-5.2:skill/athletics": {
+      "5e-2024:skill/athletics": {
         "ability": "strength",
         "training": "proficient",
         "value": 5,
@@ -948,7 +945,7 @@
           ]
         }
       },
-      "srd-5.2:skill/deception": {
+      "5e-2024:skill/deception": {
         "ability": "charisma",
         "training": "none",
         "value": 0,
@@ -963,7 +960,7 @@
           ]
         }
       },
-      "srd-5.2:skill/history": {
+      "5e-2024:skill/history": {
         "ability": "intelligence",
         "training": "none",
         "value": -1,
@@ -978,7 +975,7 @@
           ]
         }
       },
-      "srd-5.2:skill/insight": {
+      "5e-2024:skill/insight": {
         "ability": "wisdom",
         "training": "none",
         "value": 1,
@@ -993,7 +990,7 @@
           ]
         }
       },
-      "srd-5.2:skill/intimidation": {
+      "5e-2024:skill/intimidation": {
         "ability": "charisma",
         "training": "proficient",
         "value": 2,
@@ -1014,7 +1011,7 @@
           ]
         }
       },
-      "srd-5.2:skill/investigation": {
+      "5e-2024:skill/investigation": {
         "ability": "intelligence",
         "training": "none",
         "value": -1,
@@ -1029,7 +1026,7 @@
           ]
         }
       },
-      "srd-5.2:skill/medicine": {
+      "5e-2024:skill/medicine": {
         "ability": "wisdom",
         "training": "none",
         "value": 1,
@@ -1044,7 +1041,7 @@
           ]
         }
       },
-      "srd-5.2:skill/nature": {
+      "5e-2024:skill/nature": {
         "ability": "intelligence",
         "training": "none",
         "value": -1,
@@ -1059,7 +1056,7 @@
           ]
         }
       },
-      "srd-5.2:skill/perception": {
+      "5e-2024:skill/perception": {
         "ability": "wisdom",
         "training": "proficient",
         "value": 3,
@@ -1080,7 +1077,7 @@
           ]
         }
       },
-      "srd-5.2:skill/performance": {
+      "5e-2024:skill/performance": {
         "ability": "charisma",
         "training": "none",
         "value": 0,
@@ -1095,7 +1092,7 @@
           ]
         }
       },
-      "srd-5.2:skill/persuasion": {
+      "5e-2024:skill/persuasion": {
         "ability": "charisma",
         "training": "none",
         "value": 0,
@@ -1110,7 +1107,7 @@
           ]
         }
       },
-      "srd-5.2:skill/religion": {
+      "5e-2024:skill/religion": {
         "ability": "intelligence",
         "training": "none",
         "value": -1,
@@ -1125,7 +1122,7 @@
           ]
         }
       },
-      "srd-5.2:skill/sleight-of-hand": {
+      "5e-2024:skill/sleight-of-hand": {
         "ability": "dexterity",
         "training": "none",
         "value": 1,
@@ -1140,7 +1137,7 @@
           ]
         }
       },
-      "srd-5.2:skill/stealth": {
+      "5e-2024:skill/stealth": {
         "ability": "dexterity",
         "training": "none",
         "value": 1,
@@ -1155,7 +1152,7 @@
           ]
         }
       },
-      "srd-5.2:skill/survival": {
+      "5e-2024:skill/survival": {
         "ability": "wisdom",
         "training": "proficient",
         "value": 3,
@@ -1190,7 +1187,7 @@
             "label": "Perception bonus",
             "operation": "add",
             "value": 3,
-            "input": "/statistics/skills/srd-5.2:skill~1perception/value"
+            "input": "/statistics/skills/5e-2024:skill~1perception/value"
           }
         ]
       }
@@ -1223,7 +1220,7 @@
             "operation": "start",
             "value": 16,
             "source": {
-              "id": "srd-5.2:armor/chain-mail",
+              "id": "5e-2024:armor/chain-mail",
               "name": "Chain Mail"
             }
           },
@@ -1232,7 +1229,7 @@
             "operation": "add",
             "value": 1,
             "source": {
-              "id": "srd-5.2:feat/defense",
+              "id": "5e-2024:feat/defense",
               "name": "Defense"
             }
           }
@@ -1370,7 +1367,7 @@
             "operation": "multiply",
             "value": 2,
             "source": {
-              "id": "srd-5.2:trait/goliath/powerful-build",
+              "id": "5e-2024:trait/goliath/powerful-build",
               "name": "Powerful Build"
             }
           }
@@ -1419,7 +1416,7 @@
             },
             "types": [
               {
-                "id": "srd-5.2:damage-type/slashing",
+                "id": "5e-2024:damage-type/slashing",
                 "name": "Slashing"
               }
             ]
@@ -1430,17 +1427,17 @@
         "ready": true,
         "properties": [
           {
-            "id": "srd-5.2:weapon-property/heavy",
+            "id": "5e-2024:weapon-property/heavy",
             "name": "Heavy"
           },
           {
-            "id": "srd-5.2:weapon-property/two-handed",
+            "id": "5e-2024:weapon-property/two-handed",
             "name": "Two-Handed"
           }
         ],
         "reach": 5,
         "mastery": {
-          "id": "srd-5.2:mastery/graze",
+          "id": "5e-2024:mastery/graze",
           "name": "Graze"
         }
       },
@@ -1485,7 +1482,7 @@
             },
             "types": [
               {
-                "id": "srd-5.2:damage-type/bludgeoning",
+                "id": "5e-2024:damage-type/bludgeoning",
                 "name": "Bludgeoning"
               }
             ]
@@ -1496,7 +1493,7 @@
         "ready": false,
         "reach": 5,
         "mastery": {
-          "id": "srd-5.2:mastery/sap",
+          "id": "5e-2024:mastery/sap",
           "name": "Sap"
         }
       },
@@ -1541,7 +1538,7 @@
             },
             "types": [
               {
-                "id": "srd-5.2:damage-type/piercing",
+                "id": "5e-2024:damage-type/piercing",
                 "name": "Piercing"
               }
             ]
@@ -1552,7 +1549,7 @@
         "ready": false,
         "properties": [
           {
-            "id": "srd-5.2:weapon-property/thrown",
+            "id": "5e-2024:weapon-property/thrown",
             "name": "Thrown"
           }
         ],
@@ -1561,7 +1558,7 @@
           "long": 120
         },
         "mastery": {
-          "id": "srd-5.2:mastery/slow",
+          "id": "5e-2024:mastery/slow",
           "name": "Slow"
         }
       }
@@ -1569,7 +1566,7 @@
     "saveDcs": [
       {
         "ref": {
-          "id": "srd-5.2:action/unarmed-strike",
+          "id": "5e-2024:action/unarmed-strike",
           "name": "Unarmed Strike"
         },
         "name": "Grapple or Shove",

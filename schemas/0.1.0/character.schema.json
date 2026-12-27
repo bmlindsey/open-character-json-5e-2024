@@ -589,7 +589,7 @@
                 "examples": [
                   {
                     "kind": "background",
-                    "id": "srd-5.2:background/sage"
+                    "id": "5e-2024:background/sage"
                   }
                 ]
               },
@@ -671,7 +671,7 @@
                 "examples": [
                   {
                     "kind": "background",
-                    "id": "srd-5.2:background/sage"
+                    "id": "5e-2024:background/sage"
                   }
                 ]
               },
@@ -707,7 +707,7 @@
                 "examples": [
                   {
                     "kind": "background",
-                    "id": "srd-5.2:background/sage"
+                    "id": "5e-2024:background/sage"
                   }
                 ]
               },
@@ -744,7 +744,7 @@
                 "examples": [
                   {
                     "kind": "background",
-                    "id": "srd-5.2:background/sage"
+                    "id": "5e-2024:background/sage"
                   }
                 ]
               },
@@ -777,7 +777,7 @@
                 "examples": [
                   {
                     "kind": "background",
-                    "id": "srd-5.2:background/sage"
+                    "id": "5e-2024:background/sage"
                   }
                 ]
               },
@@ -809,7 +809,7 @@
                 "examples": [
                   {
                     "kind": "background",
-                    "id": "srd-5.2:background/sage"
+                    "id": "5e-2024:background/sage"
                   }
                 ]
               },
@@ -841,7 +841,7 @@
                 "examples": [
                   {
                     "kind": "background",
-                    "id": "srd-5.2:background/sage"
+                    "id": "5e-2024:background/sage"
                   }
                 ]
               },
@@ -884,7 +884,7 @@
             "examples": [
               {
                 "kind": "background",
-                "id": "srd-5.2:background/sage"
+                "id": "5e-2024:background/sage"
               }
             ]
           },
@@ -968,7 +968,7 @@
             "examples": [
               {
                 "kind": "background",
-                "id": "srd-5.2:background/sage"
+                "id": "5e-2024:background/sage"
               }
             ]
           },
@@ -1019,7 +1019,7 @@
             "description": "Kind of weapon.",
             "examples": [
               {
-                "id": "srd-5.2:weapon/dagger",
+                "id": "5e-2024:weapon/dagger",
                 "name": "Dagger"
               }
             ]
@@ -1030,7 +1030,7 @@
             "examples": [
               {
                 "kind": "background",
-                "id": "srd-5.2:background/sage"
+                "id": "5e-2024:background/sage"
               }
             ]
           },
@@ -1090,7 +1090,7 @@
                 "examples": [
                   {
                     "kind": "background",
-                    "id": "srd-5.2:background/sage"
+                    "id": "5e-2024:background/sage"
                   }
                 ]
               },
@@ -1263,7 +1263,7 @@
                 "examples": [
                   {
                     "kind": "background",
-                    "id": "srd-5.2:background/sage"
+                    "id": "5e-2024:background/sage"
                   }
                 ]
               },
@@ -1919,7 +1919,7 @@
             "examples": [
               {
                 "kind": "background",
-                "id": "srd-5.2:background/sage"
+                "id": "5e-2024:background/sage"
               }
             ]
           },
@@ -1970,7 +1970,7 @@
             "examples": [
               {
                 "kind": "background",
-                "id": "srd-5.2:background/sage"
+                "id": "5e-2024:background/sage"
               }
             ]
           },
@@ -2151,7 +2151,7 @@
             "examples": [
               {
                 "kind": "background",
-                "id": "srd-5.2:background/sage"
+                "id": "5e-2024:background/sage"
               }
             ]
           },
@@ -2215,7 +2215,7 @@
             "examples": [
               {
                 "kind": "background",
-                "id": "srd-5.2:background/sage"
+                "id": "5e-2024:background/sage"
               }
             ]
           },
@@ -2536,24 +2536,24 @@
             "$ref": "#/$defs/contentId"
           },
           "required": [
-            "srd-5.2:skill/acrobatics",
-            "srd-5.2:skill/animal-handling",
-            "srd-5.2:skill/arcana",
-            "srd-5.2:skill/athletics",
-            "srd-5.2:skill/deception",
-            "srd-5.2:skill/history",
-            "srd-5.2:skill/insight",
-            "srd-5.2:skill/intimidation",
-            "srd-5.2:skill/investigation",
-            "srd-5.2:skill/medicine",
-            "srd-5.2:skill/nature",
-            "srd-5.2:skill/perception",
-            "srd-5.2:skill/performance",
-            "srd-5.2:skill/persuasion",
-            "srd-5.2:skill/religion",
-            "srd-5.2:skill/sleight-of-hand",
-            "srd-5.2:skill/stealth",
-            "srd-5.2:skill/survival"
+            "5e-2024:skill/acrobatics",
+            "5e-2024:skill/animal-handling",
+            "5e-2024:skill/arcana",
+            "5e-2024:skill/athletics",
+            "5e-2024:skill/deception",
+            "5e-2024:skill/history",
+            "5e-2024:skill/insight",
+            "5e-2024:skill/intimidation",
+            "5e-2024:skill/investigation",
+            "5e-2024:skill/medicine",
+            "5e-2024:skill/nature",
+            "5e-2024:skill/perception",
+            "5e-2024:skill/performance",
+            "5e-2024:skill/persuasion",
+            "5e-2024:skill/religion",
+            "5e-2024:skill/sleight-of-hand",
+            "5e-2024:skill/stealth",
+            "5e-2024:skill/survival"
           ],
           "additionalProperties": {
             "type": "object",
@@ -2940,7 +2940,7 @@
             "examples": [
               {
                 "kind": "background",
-                "id": "srd-5.2:background/sage"
+                "id": "5e-2024:background/sage"
               }
             ]
           },
@@ -2996,7 +2996,7 @@
       "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*)+$",
       "description": "Identifier of a piece of rules content: <source>:<kind>/<slug>. The source must be a key of the top-level sources object.",
       "examples": [
-        "srd-5.2:spell/fire-bolt",
+        "5e-2024:spell/fire-bolt",
         "my-setting:background/lamplighter"
       ]
     },
@@ -3181,7 +3181,6 @@
               "anyOf": [
                 {
                   "enum": [
-                    "srd-5.2.1",
                     "phb-2024",
                     "dmg-2024",
                     "mm-2024",
@@ -3951,7 +3950,7 @@
           "examples": [
             {
               "kind": "background",
-              "id": "srd-5.2:background/sage"
+              "id": "5e-2024:background/sage"
             }
           ]
         },
@@ -4237,7 +4236,7 @@
                 "examples": [
                   {
                     "kind": "background",
-                    "id": "srd-5.2:background/sage"
+                    "id": "5e-2024:background/sage"
                   }
                 ]
               },
@@ -4273,7 +4272,7 @@
                 "examples": [
                   {
                     "kind": "background",
-                    "id": "srd-5.2:background/sage"
+                    "id": "5e-2024:background/sage"
                   }
                 ]
               },
@@ -4309,7 +4308,7 @@
                 "examples": [
                   {
                     "kind": "background",
-                    "id": "srd-5.2:background/sage"
+                    "id": "5e-2024:background/sage"
                   }
                 ]
               },
@@ -5324,7 +5323,7 @@
       "examples": [
         {
           "ref": {
-            "id": "srd-5.2:feature/rogue/sneak-attack",
+            "id": "5e-2024:feature/rogue/sneak-attack",
             "name": "Sneak Attack"
           },
           "value": 2,

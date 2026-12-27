@@ -89,17 +89,17 @@ Everything about a character is one of four kinds.
 A spell, feat, class or item is named by a reference:
 
 ```json
-{ "id": "srd-5.2:spell/fire-bolt", "name": "Fire Bolt" }
+{ "id": "5e-2024:spell/fire-bolt", "name": "Fire Bolt" }
 ```
 
-The `id` has the form `source:kind/slug`. It can have more parts, as in `srd-5.2:feature/fighter/second-wind`.
+The `id` has the form `source:kind/slug`. It can have more parts, as in `5e-2024:feature/fighter/second-wind`.
 
-- `source` is the book or other source. It must be listed in the record's `sources`.
+- `source` says whose content it is, such as the core rules or your own setting. It must be listed in the record's `sources`.
 - `kind` is the type of thing. It gives the Shield spell and the shield on your arm different ids.
 - `slug` is the English name in lowercase. Remove apostrophes and commas, and turn other gaps into single hyphens. More detail is under "Naming the same thing the same way" below.
 - `name` is the name to show people. It should be included, and may be in any language. When two references are compared, only the `id` counts.
 
-The source prefix `srd-5.2` is reserved for the System Reference Document 5.2 family, which includes 5.2.1. Skill ids always use it, as in `srd-5.2:skill/stealth`.
+The source prefix `5e-2024` is reserved for the official 2024 core rules. The ids of the 18 standard skills always use it, as in `5e-2024:skill/stealth`.
 
 A reader that does not recognize an id must keep it, and should show the name.
 
@@ -123,21 +123,16 @@ A reader that does not recognize an id must keep it, and should show the name.
 
 ### Recommended source prefixes
 
-Two apps can recognize the same option only if they use the same prefix for its source. These prefixes are recommended for the SRD and the three core rulebooks. Any other prefix is equally valid.
+Two apps can recognize the same option only if they use the same prefix for its source. The schema accepts any prefix, so this is advice.
 
 | Prefix | Source |
 | --- | --- |
-| `srd-5.2` | System Reference Document 5.2 family |
-| `phb-2024` | Player's Handbook (2024) |
-| `dmg-2024` | Dungeon Master's Guide (2024) |
-| `mm-2024` | Monster Manual (2024 rules, published 2025) |
+| `5e-2024` | Anything printed in the official 2024 core rules: the Player's Handbook, Dungeon Master's Guide and Monster Manual |
+| Any other prefix | Everything else, such as other books and homebrew |
 
-To choose a prefix:
+**The prefix says whose rules they are.** `5e-2024` does not say which book prints an option, or that its text may be copied. The book goes in a `citation`, described under `content` in section 6. Section 10 covers what may be shared.
 
-1. **Is it in the SRD?** Use `srd-5.2`, even if you read it in the handbook. Otherwise the same spell would have two ids.
-2. **Is it in several 2024-rules books?** Use the one published first.
-3. **Is it in any other book?** Use any prefix you like. The book's title, written as a slug, is an easy choice.
-4. **Is it homebrew?** Use any prefix that is not in the table. A distinctive one is less likely to clash with someone else's, such as the name of your setting or a web domain you control (`com.example.tides`).
+For another book, the title written as a slug is an easy choice. For homebrew, a distinctive prefix is less likely to clash with someone else's, such as the name of your setting or a web domain you control (`com.example.tides`).
 
 ### Naming the same thing the same way
 
@@ -145,16 +140,16 @@ Two records can be compared only when they use the same id for the same option. 
 
 | Instead of | Use | Why |
 | --- | --- | --- |
-| `srd-5.2:spell/light-spell` | `srd-5.2:spell/light` | The slug is only the name. The kind already says that it is a spell |
-| `srd-5.2:feat/magic-initiate-wizard` | `srd-5.2:feat/magic-initiate` | A choice made within an option is recorded as a choice, not in the id |
-| `srd-5.2:feature/second-wind` | `srd-5.2:feature/fighter/second-wind` | Including the class keeps apart features that share a name |
-| `srd-5.2:feat/example-feat`, for a feat that is not in the SRD | `phb-2024:feat/example-feat` | `srd-5.2` is only for what the SRD contains |
+| `5e-2024:spell/light-spell` | `5e-2024:spell/light` | The slug is only the name. The kind already says that it is a spell |
+| `5e-2024:feat/magic-initiate-wizard` | `5e-2024:feat/magic-initiate` | A choice made within an option is recorded as a choice, not in the id |
+| `5e-2024:feature/second-wind` | `5e-2024:feature/fighter/second-wind` | Including the class keeps apart features that share a name |
+| `players-handbook:spell/shield` | `5e-2024:spell/shield` | All the core rules share one prefix, whichever book you read |
 
 **Writing the name**
 
 - Use the name as the source prints it, singular or plural. Leave out details about the character, such as a quantity, a level or how it was gained.
 - Replace accented letters with plain ones. Write `&` as `and`, and a `+` before a number as `plus`.
-- If the SRD and the handbook use different names, use the SRD's name in the id. `name` may show the other one.
+- For the core rules, take the name from the Player's Handbook if it is there. Otherwise, use the core book that prints it.
 
 **The middle parts** say what an option belongs to:
 
@@ -170,15 +165,15 @@ Spells, feats, items and the other kinds need no middle part. A feature that imp
 
 **The id does not depend on how the option was gained.** The Light spell has the same id whether it comes from a class, a feat or an item. Its `source` or `origin` tells them apart. The class list picked for Magic Initiate goes in the `list` of its entry in `spellcasting.sources`. A feat taken twice has two entries with different keys.
 
-**Check the SRD before using `srd-5.2`.** The SRD leaves out many handbook options, including most subclasses, backgrounds and feats. A feature or trait takes the prefix of the book it is printed in, so a handbook subclass of an SRD class is `phb-2024:subclass/fighter/example-subclass`.
+**A feature or trait takes the prefix of the source that adds it.** A homebrew subclass of a core class is `tidebound:subclass/fighter/example-subclass`.
 
-**A correct id does not change from version 1.0.0 on.** Before version 1.0.0 of this specification, the id for an option may still change, and the [changelog](CHANGELOG.md) explains each change. From 1.0.0 on, an id stays the same. If an option was first in the handbook and a newer SRD adds it, its id still starts with `phb-2024`. Only an id that was wrong from the start is corrected.
+**A correct id does not change from version 1.0.0 on.** Before version 1.0.0 of this specification, the id for an option may still change, and the [changelog](CHANGELOG.md) explains each change. From 1.0.0 on, an id stays the same. Only an id that was wrong from the start is corrected.
 
 [Open Rules Reference JSON](https://github.com/bmlindsey/open-rules-reference-json-5e-2024) follows the same rule, but counts from version 1.0.0 of each collection of references. It lists an old id in `formerIds` or explains the change in the changelog.
 
-**Reprints and variants.** A reprint or a printed correction keeps the id, and the source's `version` can say which printing was used. A new version that works differently, or your own variant, gets an id under its own source. `basedOn` in `content` can name the original.
+**Reprints and variants.** A reprint or a printed correction keeps the id. For a source that is a single book, `version` can say which printing was used. A new version that works differently, or your own variant, gets an id under its own source. `basedOn` in `content` can name the original.
 
-**The id does not say where you read the rule.** The book and page go in `citation` in `content`, even when that is a different book from the one in the id.
+**The id does not say where you read the rule.** The book and page go in `citation` in `content`.
 
 ### Your own words
 
@@ -233,7 +228,7 @@ Section 5 explains how this works for spells, under `spellcasting`.
 An `origin` says what gave the character something:
 
 ```json
-{ "kind": "feat", "id": "srd-5.2:feat/magic-initiate", "characterLevel": 1, "entry": "magic-initiate" }
+{ "kind": "feat", "id": "5e-2024:feat/magic-initiate", "characterLevel": 1, "entry": "magic-initiate" }
 ```
 
 - `characterLevel` is the character's total level when it was gained.
@@ -242,7 +237,7 @@ An `origin` says what gave the character something:
 The standard kinds are `class`, `subclass`, `species`, `background`, `feat`, `feature`, `spell`, `item`, `creature`, `creation` (a general rule of character creation) and `other` (such as a GM award). Use `spell` for something a spell brought, such as a familiar:
 
 ```json
-{ "kind": "spell", "id": "srd-5.2:spell/find-familiar" }
+{ "kind": "spell", "id": "5e-2024:spell/find-familiar" }
 ```
 
 ### Keys
@@ -262,8 +257,8 @@ A calculated number has a `value`. It may also have a `derivation`, which shows 
   "value": 17,
   "derivation": {
     "steps": [
-      { "label": "Chain Mail", "operation": "start", "value": 16, "source": { "id": "srd-5.2:armor/chain-mail", "name": "Chain Mail" } },
-      { "label": "Defense", "operation": "add", "value": 1, "source": { "id": "srd-5.2:feat/defense", "name": "Defense" } }
+      { "label": "Chain Mail", "operation": "start", "value": 16, "source": { "id": "5e-2024:armor/chain-mail", "name": "Chain Mail" } },
+      { "label": "Defense", "operation": "add", "value": 1, "source": { "id": "5e-2024:feat/defense", "name": "Defense" } }
     ],
     "alternatives": [
       { "label": "Unarmored", "value": 11, "explanation": "10 plus the Dexterity modifier. Not used because the character wears armor." }
@@ -326,10 +321,12 @@ One entry for each source prefix used in the record. Each has a name and the rul
 
 ```json
 {
-  "srd-5.2": { "name": "System Reference Document 5.2.1", "version": "5.2.1", "ruleset": "5e-2024", "license": "CC-BY-4.0" },
+  "5e-2024": { "name": "Core Rulebooks (2024)", "ruleset": "5e-2024" },
   "lanternworks": { "name": "Lanternworks", "version": "1.0.0", "ruleset": "5e-2024", "homebrew": true }
 }
 ```
+
+**The core rules have one entry.** `5e-2024` covers all the core books. Do not give it a `license`, because those books are not openly licensed.
 
 **The rules edition is always clear.** Every id names its source, and every source must state its `ruleset`. A character can combine a 2024 class, an older subclass and a homebrew feat. That record has three sources, and each part shows its own edition. Older books are marked `"ruleset": "5e-2014"`. Homebrew states the edition it was written for.
 
@@ -375,7 +372,7 @@ Where the ability scores came from: how they were generated, the `base` scores, 
 
 ```json
 [
-  { "ability": "strength", "operation": "add", "value": 2, "maximum": 20, "origin": { "kind": "background", "id": "srd-5.2:background/soldier" } },
+  { "ability": "strength", "operation": "add", "value": 2, "maximum": 20, "origin": { "kind": "background", "id": "5e-2024:background/soldier" } },
   { "ability": "charisma", "operation": "subtract", "value": 1, "minimum": 1, "origin": { "kind": "other", "note": "A bargain with a hag" } }
 ]
 ```
@@ -397,7 +394,7 @@ Six lists: `savingThrows`, `skills`, `tools`, `weapons`, `armor` and `languages`
 
 There is one entry for each time a proficiency was granted, which keeps the reason for each one. A Rogue with Stealth from the class and Expertise in it has two entries, and the higher `rank` applies.
 
-Weapons and armor may name a group, such as `srd-5.2:weapon-group/martial`, or a single item. `armor` covers what the 2024 rules call armor training.
+Weapons and armor may name a group, such as `5e-2024:weapon-group/martial`, or a single item. `armor` covers what the 2024 rules call armor training.
 
 ### `feats`
 
@@ -420,8 +417,8 @@ Choices within a feature that have no section of their own, such as a species li
 
 ```json
 [
-  { "key": "agonizing-blast", "feature": { "id": "srd-5.2:feature/warlock/eldritch-invocations" }, "selected": [{ "id": "srd-5.2:option/eldritch-invocations/agonizing-blast" }], "origin": { "kind": "feature", "id": "srd-5.2:feature/warlock/eldritch-invocations", "characterLevel": 3 } },
-  { "feature": { "id": "srd-5.2:option/eldritch-invocations/agonizing-blast" }, "selected": [{ "id": "srd-5.2:spell/eldritch-blast" }], "origin": { "kind": "feature", "entry": "agonizing-blast" } }
+  { "key": "agonizing-blast", "feature": { "id": "5e-2024:feature/warlock/eldritch-invocations" }, "selected": [{ "id": "5e-2024:option/eldritch-invocations/agonizing-blast" }], "origin": { "kind": "feature", "id": "5e-2024:feature/warlock/eldritch-invocations", "characterLevel": 3 } },
+  { "feature": { "id": "5e-2024:option/eldritch-invocations/agonizing-blast" }, "selected": [{ "id": "5e-2024:spell/eldritch-blast" }], "origin": { "kind": "feature", "entry": "agonizing-blast" } }
 ]
 ```
 
@@ -559,11 +556,11 @@ The finished numbers for the character with the equipment and attunement they ha
 
 ```json
 {
-  "saveDcs": [{ "ref": { "id": "srd-5.2:action/unarmed-strike" }, "name": "Grapple or Shove", "ability": "strength", "saves": ["strength", "dexterity"], "value": 13 }],
+  "saveDcs": [{ "ref": { "id": "5e-2024:action/unarmed-strike" }, "name": "Grapple or Shove", "ability": "strength", "saves": ["strength", "dexterity"], "value": 13 }],
   "featureValues": [
-    { "ref": { "id": "srd-5.2:feature/rogue/sneak-attack" }, "value": 2, "die": "d6" },
-    { "ref": { "id": "srd-5.2:feature/barbarian/rage" }, "name": "Rage Damage", "value": 2, "when": "While raging" },
-    { "ref": { "id": "srd-5.2:feature/monk/martial-arts" }, "value": 1, "die": "d6" }
+    { "ref": { "id": "5e-2024:feature/rogue/sneak-attack" }, "value": 2, "die": "d6" },
+    { "ref": { "id": "5e-2024:feature/barbarian/rage" }, "name": "Rage Damage", "value": 2, "when": "While raging" },
+    { "ref": { "id": "5e-2024:feature/monk/martial-arts" }, "value": 1, "die": "d6" }
   ]
 }
 ```
@@ -663,7 +660,7 @@ You should include an entry with a `summary` or `mechanics` for every homebrew o
 }
 ```
 
-**Citations.** `book` is `srd-5.2.1`, `phb-2024`, `dmg-2024`, `mm-2024`, `basic-rules-2024`, or a code of your own such as `tidebound:harbor-guide`. The fields mean the same as in [Open Rules Reference JSON](https://github.com/bmlindsey/open-rules-reference-json-5e-2024), so a citation can be copied from one to the other. Leave out a page number that nobody has looked up.
+**Citations.** `book` is `phb-2024`, `dmg-2024`, `mm-2024`, `basic-rules-2024`, or a code of your own such as `tidebound:harbor-guide`. The fields mean the same as in [Open Rules Reference JSON](https://github.com/bmlindsey/open-rules-reference-json-5e-2024), so a citation can be copied from one to the other. Leave out a page number that nobody has looked up.
 
 **Mechanics.** Every field in `mechanics` is optional. Which ones to fill in depends on what the entry is:
 
@@ -753,13 +750,15 @@ With those three present, any number can be traced back to a decision. In the [l
 
 This section describes how the files here were made and what to consider when sharing your own. It is not legal advice.
 
-**What is published here.** The specification, schema, examples and tests contain names, ids and numbers of game options, and homebrew written for the examples. They contain no rules text. Every published game option they name is in SRD 5.2.1, which is available under the CC-BY-4.0 license and is credited in [`NOTICE.md`](NOTICE.md). Everything else is under the [MIT License](LICENSE).
+**What is published here.** The specification, schema, examples and tests contain names, ids and numbers of game options, and homebrew written for the examples. They contain no rules text. The names and numbers of published game options are available under the CC-BY-4.0 license, and are credited in [`NOTICE.md`](NOTICE.md). Everything else is under the [MIT License](LICENSE).
 
-**Options outside the SRD.** Most subclasses, feats and backgrounds are in books that are not openly licensed. A record can still use them. It names the option, gives the source, and holds the player's choices and the resulting numbers:
+**Options from published books.** Most books are not openly licensed. A record can still use their options. It names the option, gives the source, and holds the player's choices and the resulting numbers:
 
 ```json
-{ "id": "example-book:subclass/fighter/example-subclass", "name": "Example Subclass" }
+{ "id": "5e-2024:subclass/fighter/example-subclass", "name": "Example Subclass" }
 ```
+
+An id does not show whether the text of an option may be shared. Before you share rules text, check its license.
 
 **What you may add to your own records.** A private record may hold more, in `content`. A `summary` and `effects` must be in the writer's own words. Copied text belongs only in `description`, with its `rights`:
 
@@ -771,4 +770,4 @@ This section describes how the files here were made and what to consider when sh
 
 The rest of the record still works after the text is removed.
 
-**Names and trademarks.** The format does not use the game's trademarks in its name, and apps should not suggest that the game's publisher endorses them. The SRD permits the phrases "compatible with fifth edition" and "5E compatible".
+**Names and trademarks.** The format does not use the game's trademarks in its name, and apps should not suggest that the game's publisher endorses them. This project describes itself as "compatible with fifth edition".
